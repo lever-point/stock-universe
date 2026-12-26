@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STOCK UNIVERSE — 역발상 장기투자</title>
+<meta name="description" content="우주를 탐험하듯 미국 주식시장을 살펴보고, 시장에서 소외됐지만 펀더멘탈이 살아 있는 기업을 찾아내는 종목 공포탐욕 대시보드.">
+<meta property="og:title" content="STOCK UNIVERSE — 역발상 장기투자">
+<meta property="og:description" content="남들이 두려워할 때, 우리는 별을 본다. 104개 종목 행성의 공포탐욕과 기업 품질.">
+<meta name="theme-color" content="#05070f">
+<style>
+:root{
+  --bg:#05070f; --panel:#0b1020cc; --panel2:#101830; --line:#ffffff1c;
+  --text:#eef1f8; --muted:#9aa5bd; --faint:#6b7690;
+  --fear:#5b9dff; --neutral:#c7cede; --greed:#ff6b5e; --gold:#e8c476; --mint:#4fe3c1; --green:#52d273;
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  line-height:1.5;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(900px 500px at 85% -5%,#1b2a5e55,transparent 60%),
+   radial-gradient(800px 600px at -10% 30%,#123a4d44,transparent 60%),
+   radial-gradient(700px 500px at 110% 75%,#3a1d4d33,transparent 60%),
+   linear-gradient(#05070f,#070b18 40%,#05070f)}
+#stars i{position:absolute;border-radius:50%;background:#dfe8ff;opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.18}50%{opacity:.75}}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 64px}
+/* ---------- hero ---------- */
+.hero{position:relative;margin:0 -16px;border-radius:0 0 28px 28px;overflow:hidden;background:#08101f}
+.hero img.masters{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 38%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#05070fb8 0%,transparent 34%,transparent 55%,#05070fe8 96%)}
+.hero .top{position:absolute;top:0;left:0;right:0;padding:20px 20px 0;text-align:center}
+.brand{letter-spacing:.42em;font-size:12px;color:var(--gold);font-weight:700}
+.hero h1{margin:8px 0 4px;font-size:clamp(26px,6vw,44px);line-height:1.18;font-weight:800;text-shadow:0 2px 24px #000}
+.hero .sub{color:#d7deee;font-size:clamp(13px,3.4vw,16px);text-shadow:0 1px 12px #000}
+.masters-row{position:absolute;left:0;right:0;bottom:0;padding:0 12px 14px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.masters-row b{display:block;font-size:clamp(11px,2.8vw,14px)}
+.masters-row span{display:block;color:var(--gold);font-size:clamp(10px,2.5vw,12px)}
+.cta{display:flex;gap:10px;margin:16px 0 6px}
+.cta a{flex:1;text-align:center;text-decoration:none;padding:15px 10px;border-radius:16px;font-weight:800;font-size:15px;min-height:52px}
+.cta .gold{background:linear-gradient(135deg,#f0d48a,#d9a94e);color:#241a05;box-shadow:0 6px 24px #d9a94e44}
+.cta .ghost{background:#ffffff10;color:var(--text);border:1px solid var(--line)}
+.steps{display:flex;gap:8px;color:var(--muted);font-size:12.5px;margin:10px 2px 0;flex-wrap:wrap}
+.steps b{color:var(--text)}
+/* ---------- sections ---------- */
+section{margin-top:26px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 2px 12px}
+.sec-head .no{color:var(--gold);font-weight:800;letter-spacing:.15em;font-size:13px}
+.sec-head h2{margin:0;font-size:20px}
+.sec-head .hint{margin-left:auto;color:var(--faint);font-size:12px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;backdrop-filter:blur(6px)}
+/* market */
+.market{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.gauge{position:relative;width:190px;height:112px;flex:none;margin:0 auto}
+.gauge svg{width:100%;height:100%}
+.gauge .val{position:absolute;left:0;right:0;bottom:2px;text-align:center}
+.gauge .val b{font-size:44px;line-height:1}
+.gauge .val span{display:block;font-weight:800;margin-top:2px}
+.market .say{flex:1;min-width:230px}
+.market .say p{margin:0 0 8px;font-size:17px;font-weight:700;line-height:1.45}
+.market .say small{color:var(--muted)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+/* opportunity */
+.opp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opp-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;color:var(--text);font:inherit;cursor:pointer;min-height:104px}
+.opp-card small{color:var(--muted);display:block}
+.opp-card .big{font-size:30px;font-weight:800;margin:4px 0}
+.opp-card .sub2{color:var(--muted);font-size:12.5px}
+.grade{color:var(--green);font-weight:800}
+.toolbar{display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:#ffffff0d;color:var(--muted);border-radius:999px;
+  padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
+.chip.on{background:var(--gold);color:#241a05;border-color:transparent;font-weight:800}
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#ffffff08;
+  border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--text);font:inherit;cursor:pointer;min-height:58px}
+.cand-row .nm{flex:1;min-width:0}
+.cand-row .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cand-row .nm small{color:var(--muted)}
+.score-pill{font-weight:800;border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
+.q-pill{font-weight:800;white-space:nowrap}
+/* galaxies / planets */
+.galaxy-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.galaxy-nav::-webkit-scrollbar{display:none}
+.galaxy{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 8px}
+.galaxy-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.galaxy-head h3{margin:0;font-size:17px}
+.galaxy-head .desc{color:var(--muted);font-size:12.5px}
+.galaxy-head .gscore{margin-left:auto;font-weight:800}
+.cluster{margin:14px 0 4px}
+.cluster h4{margin:0 0 4px;color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.planets{display:flex;flex-wrap:wrap;gap:6px 2px}
+.planet{background:none;border:0;color:var(--text);font:inherit;cursor:pointer;
+  width:86px;padding:10px 2px 8px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:104px}
+.planet:active{background:#ffffff10}
+.orb{position:relative;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:radial-gradient(circle at 32% 28%,#ffffff2e,transparent 45%),#141c33}
+.orb img{width:100%;height:100%;object-fit:contain;border-radius:50%;padding:12%}
+.orb .initial{font-weight:800;color:#dfe6f5}
+.orb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;pointer-events:none}
+.planet.candidate .orb::after{border-color:var(--gold);box-shadow:0 0 14px #e8c47666}
+.planet.overheat .orb::after{border-color:var(--greed)}
+.planet.caution .orb::after{border-color:#5b9dff88;border-style:dashed}
+.planet .tk{font-size:12px;font-weight:700;line-height:1.1}
+.planet .sc{font-size:11.5px;font-weight:800;line-height:1.1}
+.planet .qg{font-size:10.5px;color:var(--green);font-weight:700;line-height:1}
+/* ranking */
+.rank{display:flex;flex-direction:column;gap:6px}
+.rank-row{display:flex;align-items:center;gap:10px;background:#ffffff06;border:1px solid #ffffff10;
+  border-radius:12px;padding:8px 12px;color:var(--text);font:inherit;cursor:pointer;text-align:left;min-height:50px;width:100%}
+.rank-row .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-row small{color:var(--muted)}
+.search{flex:1;min-width:160px;background:#ffffff0d;border:1px solid var(--line);border-radius:999px;
+  color:var(--text);padding:10px 16px;font:inherit;font-size:14px;min-height:42px}
+.search::placeholder{color:var(--faint)}
+/* detail sheet */
+.sheet-back{position:fixed;inset:0;background:#02040acc;z-index:40;display:none}
+.sheet-back.open{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#0b1122;border-top:1px solid var(--line);
+  border-radius:24px 24px 0 0;max-height:88dvh;overflow-y:auto;padding:14px 18px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(105%);transition:transform .28s ease;max-width:760px;margin:0 auto}
+.sheet.open{transform:none}
+.grab{width:44px;height:5px;border-radius:99px;background:#ffffff33;margin:0 auto 14px}
+.sheet-head{display:flex;gap:14px;align-items:center}
+.sheet-head h3{margin:0;font-size:21px}
+.sheet-head .meta{color:var(--muted);font-size:13px}
+.sheet .close{margin-left:auto;background:#ffffff12;border:1px solid var(--line);color:var(--text);
+  width:42px;height:42px;border-radius:50%;font-size:17px;cursor:pointer;flex:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.duo .box{background:#ffffff07;border:1px solid var(--line);border-radius:16px;padding:14px}
+.duo h4{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.duo .huge{font-size:36px;font-weight:800;line-height:1.05}
+.bar-row{display:grid;grid-template-columns:74px 1fr 34px;gap:8px;align-items:center;font-size:12.5px;margin:7px 0}
+.bar{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:12px}
+.kv div{background:#ffffff06;border-radius:12px;padding:10px}
+.kv small{color:var(--muted);display:block;font-size:11.5px}
+.kv b{font-size:15px}
+.note{color:var(--muted);font-size:13px}
+.flagline{margin-top:12px;padding:11px 13px;border-radius:12px;background:#e8c47618;border:1px solid #e8c47644;font-size:13.5px}
+details{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+details .note{margin-top:10px}
+footer{margin-top:28px;color:var(--faint);font-size:12px;text-align:center;line-height:1.7}
+.loading{padding:70px 0;text-align:center;color:var(--muted)}
+@media (max-width:560px){
+  .opp-grid{grid-template-columns:1fr 1fr}
+  .duo{grid-template-columns:1fr}
+  .planet{width:calc(25% - 2px)}
+  .hero img.masters{aspect-ratio:4/3.4;object-position:center 30%}
+}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="hero">
+    <img class="masters" id="mastersImg" alt="벤저민 그레이엄, 워런 버핏, 찰리 멍거, 하워드 막스의 별자리 단체 초상">
+    <div class="shade"></div>
+    <div class="top">
+      <div class="brand">STOCK UNIVERSE</div>
+      <h1>역발상 장기투자</h1>
+      <div class="sub">남들이 두려워할 때, 우리는 별을 본다</div>
+    </div>
+    <div class="masters-row" aria-label="네 거장의 원칙">
+      <div><b>벤저민 그레이엄</b><span>안전마진</span></div>
+      <div><b>워런 버핏</b><span>해자와 복리</span></div>
+      <div><b>찰리 멍거</b><span>역발상 심리</span></div>
+      <div><b>하워드 막스</b><span>사이클 · 2차적 사고</span></div>
+    </div>
+  </header>
+
+  <div class="cta">
+    <a class="gold" href="#opportunity" id="ctaCand">역발상 후보 보기</a>
+    <a class="ghost" href="#explore">행성 탐험하기</a>
+  </div>
+  <div class="steps"><span><b>1</b> 시장 온도</span><span>→</span><span><b>2</b> 역발상 후보</span><span>→</span><span><b>3</b> 행성 상세</span></div>
+
+  <main id="app"><div class="loading">우주를 불러오는 중…</div></main>
+
+  <details id="method">
+    <summary>점수 산식 · 데이터 출처 · 갱신 상태</summary>
+    <div class="note" id="methodBody"></div>
+  </details>
+
+  <footer>
+    STOCK UNIVERSE · 종목 공포탐욕은 가격 심리 지표이며, 기업 품질은 SEC 공시 재무 기반 평가입니다.<br>
+    정보 정리 목적이며 투자 권유나 금융 자문이 아닙니다. 투자 결정과 그 결과는 본인 책임입니다.
+  </footer>
+</div>
+
+<div class="sheet-back" id="sheetBack"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+
+<script src="assets/masters.js"></script>
+<script>
+"use strict";
+document.getElementById("mastersImg").src = window.MASTERS_IMG || "";
+(function stars(){
+  const box=document.getElementById("stars");let h="";
+  for(let i=0;i<130;i++){const s=(Math.random()*1.8+0.6).toFixed(1);
+    h+=`<i style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*4).toFixed(1)}s"></i>`;}
+  box.innerHTML=h;
+})();
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtScore=v=>v==null?"—":Number(v).toFixed(1);
+const labelOf=v=>v==null?"조회 실패":v<25?"극단적 공포":v<45?"공포":v<=55?"중립":v<75?"탐욕":"극단적 탐욕";
+const colorOf=v=>v==null?"var(--faint)":v<45?"var(--fear)":v<=55?"var(--neutral)":"var(--greed)";
+const hexOf=v=>v==null?"#6b7690":v<45?"#5b9dff":v<=55?"#c7cede":"#ff6b5e";
+const fmtPct=v=>v==null?"—":(v>0?"+":"")+Number(v).toFixed(2)+"%";
+const fmtPrice=v=>v==null?"—":"$"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function fmtCap(v){if(!v)return"—";const t=v/1e12,b=v/1e9;
+  return t>=1?"$"+t.toFixed(2)+"조":b>=1?"$"+b.toFixed(1)+"B":"$"+(v/1e6).toFixed(0)+"M";}
+function fmtTime(iso){if(!iso)return"—";const d=new Date(iso);
+  return d.toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"});}
+function planetSize(cap){if(!cap)return 44;const l=Math.log10(cap);return Math.round(Math.min(66,Math.max(40,40+(l-9.5)*7)));}
+function logoHTML(s,size){
+  const url=s.logoUrl||`https://images.financialmodelingprep.com/symbol/${encodeURIComponent(s.ticker)}.png`;
+  const bright=s.volumeRatio?Math.min(1.25,Math.max(.72,.72+s.volumeRatio*.35)):1;
+  return `<span class="orb" style="width:${size}px;height:${size}px;filter:brightness(${bright.toFixed(2)});box-shadow:0 0 ${Math.round(size*.42)}px ${hexOf(s.score)}55,inset -8px -10px 18px #0009">
+    <img src="${esc(url)}" alt="${esc(s.name)} 로고" loading="lazy"
+      onerror="this.outerHTML='<span class=&quot;initial&quot;>${esc(s.ticker.slice(0,2))}</span>'"></span>`;
+}
+function sparkSVG(points,color,w=260,h=64){
+  if(!points||points.length<2)return"";
+  const vals=points.map(p=>typeof p==="number"?p:p.close).filter(v=>v!=null);
+  if(vals.length<2)return"";
+  const min=Math.min(...vals),max=Math.max(...vals),rg=(max-min)||1;
+  const pts=vals.map((v,i)=>`${(i/(vals.length-1)*w).toFixed(1)},${(h-4-((v-min)/rg)*(h-10)).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
+
+let DATA=null, candFilter="all", candSort="quality", rankSort="fear", query="";
+
+fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(d=>{DATA=d;render();})
+ .catch(()=>{$("#app").innerHTML='<div class="loading">데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>';});
+
+function candidates(){return DATA.stocks.filter(s=>s.candidate);}
+function topQualityCandidate(){
+  return candidates().filter(s=>s.quality).sort((a,b)=>b.quality.score-a.quality.score)[0]||null;
+}
+
+function render(){
+  const m=DATA.market, cands=candidates(), top=topQualityCandidate();
+  const bPlus=cands.filter(s=>s.quality&&["A","B"].includes(s.quality.grade)).length;
+  $("#ctaCand").textContent=`역발상 후보 ${cands.length}종목 보기`;
+  const say=m.score<45?"시장이 두려워하고 있어요. 소외된 행성에서 기회를 찾을 때예요."
+    :m.score<=55?"시장은 중립이에요. 은하를 탐험하며 소외 행성을 찾아보세요."
+    :"시장은 탐욕 쪽이에요. 과열 행성은 조심하고 소외 행성을 찾으세요.";
+  const arc=score=>{const a=Math.PI*(1-Math.max(0,Math.min(100,score))/100);
+    return [95+78*Math.cos(a),102-78*Math.sin(a)];};
+  const [dx,dy]=arc(m.score);
+  $("#app").innerHTML=`
+  <section id="market">
+    <div class="sec-head"><span class="no">01</span><h2>시장 분위기</h2>
+      <span class="hint">${fmtTime(DATA.dataMeta?.lastSuccessAt||DATA.generatedAt)} 기준</span></div>
+    <div class="panel market">
+      <div class="gauge" aria-label="S&P 500 공포탐욕 ${fmtScore(m.score)} ${esc(m.label||labelOf(m.score))}">
+        <svg viewBox="0 0 190 112">
+          <defs><linearGradient id="gg" x1="0" x2="1">
+            <stop offset="0" stop-color="#5b9dff"/><stop offset=".5" stop-color="#c7cede"/><stop offset="1" stop-color="#ff6b5e"/>
+          </linearGradient></defs>
+          <path d="M17 102 A78 78 0 0 1 173 102" fill="none" stroke="url(#gg)" stroke-width="15" stroke-linecap="round" opacity=".9"/>
+          <circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="10" fill="#fff" stroke="#0b1020" stroke-width="3"/>
+        </svg>
+        <div class="val"><b style="color:${colorOf(m.score)}">${Math.round(m.score)}</b>
+          <span style="color:${colorOf(m.score)}">${esc(m.label||labelOf(m.score))}</span></div>
+      </div>
+      <div class="say">
+        <p>${say}</p>
+        <small>S&amp;P 500(SPY) 심리 · 전일 ${fmtPct(m.changePercent)} · 행성 ${DATA.stocks.length}개 · 은하 ${DATA.galaxies.length}개</small>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--fear)"></i>공포 0~44</span>
+          <span><i class="dot" style="background:var(--neutral)"></i>중립 45~55</span>
+          <span><i class="dot" style="background:var(--greed)"></i>탐욕 56~100</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opportunity">
+    <div class="sec-head"><span class="no">02</span><h2>투자 기회</h2>
+      <span class="hint">종목은 공포 · 섹터는 살아있음</span></div>
+    <div class="opp-grid">
+      <button class="opp-card" onclick="document.getElementById('candList').scrollIntoView({behavior:'smooth'})">
+        <small>역발상 후보</small><div class="big" style="color:var(--mint)">${cands.length}종목</div>
+        <span class="sub2">품질 B 이상 ${bPlus}종목</span></button>
+      ${top?`<button class="opp-card" onclick="openStock('${esc(top.ticker)}')">
+        <small>품질 상위 후보</small><div class="big">${esc(top.ticker)} <span class="grade">${esc(top.quality.grade)}</span></div>
+        <span class="sub2">심리 ${fmtScore(top.score)} · ${esc(top.name)}</span></button>`
+        :`<div class="opp-card"><small>품질 상위 후보</small><div class="big">—</div><span class="sub2">평가 대기 중</span></div>`}
+    </div>
+    <div class="toolbar" role="group" aria-label="후보 필터와 정렬">
+      <button class="chip on" data-chip="filter:all" onclick="setCand('filter','all')">전체 후보</button>
+      <button class="chip" data-chip="filter:bplus" onclick="setCand('filter','bplus')">품질 B 이상</button>
+      <button class="chip on" data-chip="sort:quality" onclick="setCand('sort','quality')">품질순</button>
+      <button class="chip" data-chip="sort:fear" onclick="setCand('sort','fear')">공포순</button>
+    </div>
+    <div class="cand" id="candList"></div>
+    <p class="note">역발상 후보는 심리 기준(최종 점수 35 미만 + 섹터 심리 45 이상)입니다. 품질 등급이 낮은 후보는 가치함정일 수 있으니 펀더멘탈을 함께 보세요.</p>
+  </section>
+
+  <section id="explore">
+    <div class="sec-head"><span class="no">03</span><h2>은하 탐색</h2>
+      <span class="hint">행성을 누르면 상세 정보</span></div>
+    <div class="galaxy-nav">${DATA.galaxies.map(g=>
+      `<button class="chip" onclick="document.getElementById('gal-${esc(g.key)}').scrollIntoView({behavior:'smooth'})">${esc(g.label)} ${fmtScore(g.score)}</button>`).join("")}
+    </div>
+    <div id="galaxies"></div>
+  </section>
+
+  <section id="ranking">
+    <div class="sec-head"><span class="no">04</span><h2>행성 순위</h2><span class="hint">검색 · 정렬</span></div>
+    <div class="toolbar">
+      <input class="search" id="search" type="search" placeholder="종목명 · 티커 검색" value="${esc(query)}" oninput="setQuery(this.value)">
+      <button class="chip on" data-chip="rank:fear" onclick="setRank('fear')">공포순</button>
+      <button class="chip" data-chip="rank:greed" onclick="setRank('greed')">탐욕순</button>
+    </div>
+    <div class="rank" id="rankList"></div>
+  </section>`;
+  renderCandidates(); renderGalaxies(); renderRanking(); renderMethod();
+}
+
+function markChips(){
+  document.querySelectorAll("[data-chip]").forEach(el=>{
+    const [k,v]=el.dataset.chip.split(":");
+    el.classList.toggle("on",(k==="filter"&&v===candFilter)||(k==="sort"&&v===candSort)||(k==="rank"&&v===rankSort));
+  });
+}
+function setCand(kind,val){if(kind==="filter")candFilter=val;else candSort=val;markChips();renderCandidates();}
+function setRank(v){rankSort=v;markChips();renderRanking();}
+function setQuery(v){query=v;renderRanking();}
+
+function renderCandidates(){
+  let rows=candidates();
+  if(candFilter==="bplus")rows=rows.filter(s=>s.quality&&["A","B"].includes(s.quality.grade));
+  rows.sort(candSort==="quality"
+    ?(a,b)=>((b.quality?.score??-1)-(a.quality?.score??-1))||a.score-b.score
+    :(a,b)=>a.score-b.score);
+  $("#candList").innerHTML=rows.length?rows.map(s=>`
+    <button class="cand-row" onclick="openStock('${esc(s.ticker)}')">
+      ${logoHTML(s,42)}
+      <span class="nm"><b>${esc(s.ticker)} · ${esc(s.name)}</b>
+        <small>${esc(s.cluster)} · 섹터 심리 ${fmtScore(s.sectorScore)}${s.quality?" · "+esc(s.quality.verdict):" · 품질 평가 대기"}</small></span>
+      <span class="q-pill" style="color:${s.quality?"var(--green)":"var(--faint)"}">${s.quality?"품질 "+esc(s.quality.grade):"품질 —"}</span>
+      <span class="score-pill" style="color:${colorOf(s.score)};background:${hexOf(s.score)}22">${fmtScore(s.score)} ${labelOf(s.score)}</span>
+    </button>`).join("")
+    :'<p class="note">조건에 맞는 후보가 없어요.</p>';
+}
+
+function renderGalaxies(){
+  $("#galaxies").innerHTML=DATA.galaxies.map(g=>{
+    const stocks=DATA.stocks.filter(s=>s.galaxy===g.key);
+    const clusters=[...new Set(stocks.map(s=>s.cluster))];
+    return `<div class="galaxy" id="gal-${esc(g.key)}">
+      <div class="galaxy-head"><h3>${esc(g.label)} 은하</h3><span class="desc">${esc(g.desc)} · 행성 ${stocks.length}개</span>
+        <span class="gscore" style="color:${colorOf(g.score)}">${fmtScore(g.score)} ${esc(g.scoreLabel||labelOf(g.score))}</span></div>
+      ${clusters.map(cl=>`<div class="cluster"><h4>${esc(cl)}</h4><div class="planets">
+        ${stocks.filter(s=>s.cluster===cl).map(s=>`
+          <button class="planet ${s.candidate?"candidate":s.score>=75?"overheat":s.flag?"caution":""}"
+            onclick="openStock('${esc(s.ticker)}')" aria-label="${esc(s.name)} 심리 ${fmtScore(s.score)}">
+            ${logoHTML(s,planetSize(s.marketCap))}
+            <span class="tk">${esc(s.ticker)}</span>
+            <span class="sc" style="color:${colorOf(s.score)}">${s.score==null?"조회 실패":fmtScore(s.score)+" "+labelOf(s.score)}</span>
+            ${s.quality?`<span class="qg">품질 ${esc(s.quality.grade)}</span>`:""}
+          </button>`).join("")}
+      </div></div>`).join("")}
+    </div>`;}).join("");
+}
+
+function renderRanking(){
+  const q=query.trim().toLowerCase();
+  let rows=DATA.stocks.filter(s=>s.score!=null&&(!q||s.ticker.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)));
+  rows.sort(rankSort==="fear"?(a,b)=>a.score-b.score:(a,b)=>b.score-a.score);
+  $("#rankList").innerHTML=rows.slice(0,40).map((s,i)=>`
+    <button class="rank-row" onclick="openStock('${esc(s.ticker)}')">
+      <small style="width:26px">${i+1}</small>${logoHTML(s,34)}
+      <span class="nm"><b>${esc(s.ticker)}</b> <small>${esc(s.name)} · ${esc(s.cluster)}</small></span>
+      ${s.quality?`<span class="q-pill" style="color:var(--green)">품질 ${esc(s.quality.grade)}</span>`:""}
+      <span class="score-pill" style="color:${colorOf(s.score)};background:${hexOf(s.score)}22">${fmtScore(s.score)}</span>
+    </button>`).join("")||'<p class="note">검색 결과가 없어요.</p>';
+}
+
+function barRows(items,colorFn){
+  return items.map(c=>`<div class="bar-row"><span>${esc(c.label)}</span>
+    <span class="bar"><i style="width:${Math.max(0,Math.min(100,c.score))}%;background:${colorFn(c)}"></i></span>
+    <b>${Math.round(c.score)}</b></div>`).join("");
+}
+
+function openStock(ticker){
+  const s=DATA.stocks.find(x=>x.ticker===ticker);if(!s)return;
+  const q=s.quality, rel=s.reliability||{};
+  const formula=s.stockScore!=null&&s.sectorScore!=null
+    ?`종목 심리 ${fmtScore(s.stockScore)} × 80% + 섹터 심리 ${fmtScore(s.sectorScore)} × 20% = <b>${fmtScore(s.score)}</b>`:"";
+  $("#sheet").innerHTML=`
+    <div class="grab"></div>
+    <div class="sheet-head">${logoHTML(s,58)}
+      <div><h3>${esc(s.ticker)} · ${esc(s.name)}</h3>
+        <div class="meta">${esc(s.cluster)} · ${esc(s.sectorLabel||"")} · ${fmtTime(s.asOf)} 기준</div>
+        <div><b>${fmtPrice(s.price)}</b> <span style="color:${s.changePercent>=0?"var(--greed)":"var(--fear)"}">${fmtPct(s.changePercent)}</span></div>
+      </div>
+      <button class="close" onclick="closeSheet()" aria-label="닫기">✕</button>
+    </div>
+    ${s.flag?`<div class="flagline">${s.candidate?"✦ ":""}${esc(s.flag)}</div>`:""}
+    <div class="duo">
+      <div class="box"><h4>공포탐욕 심리</h4>
+        <div class="huge" style="color:${colorOf(s.score)}">${fmtScore(s.score)} <small style="font-size:17px">${labelOf(s.score)}</small></div>
+        <p class="note">${formula}</p>
+        ${s.components?barRows(s.components,c=>hexOf(c.score)):""}
+        ${s.components?`<p class="note">${s.components.map(c=>`${esc(c.label)} ${esc(c.raw)}`).join(" · ")}</p>`:""}
+        ${sparkSVG(s.spark,hexOf(s.score))}
+        <p class="note">최근 가격 흐름</p>
+      </div>
+      <div class="box"><h4>기업 품질 ${q?"· "+esc(q.archetypeLabel||""):""}</h4>
+        ${q?`<div class="huge"><span class="grade">${esc(q.grade)}</span> <small style="font-size:17px">${fmtScore(q.score)}점</small></div>
+          <p class="note">${esc(q.verdict)} · ${esc(q.periodLabel||"")}</p>
+          ${barRows(q.categories||[],()=>"var(--mint)")}
+          <div class="kv">${(q.highlights||[]).map(h=>`<div><small>${esc(h.label)}</small><b>${esc(h.value)}</b></div>`).join("")}</div>
+          ${(q.flags||[]).length?`<p class="note">⚠ ${q.flags.map(esc).join(" · ")}</p>`:""}`
+        :`<div class="huge" style="color:var(--faint)">—</div>
+          <p class="note">아직 품질 평가가 없어요. 역발상 후보부터 우선 평가합니다.</p>`}
+        <p class="note" style="margin-top:12px">데이터 신뢰도 <b>${esc(rel.label||"—")}${rel.score!=null?" "+Math.round(rel.score)+"점":""}</b>
+          ${rel.reasons?.length?"· "+rel.reasons.map(esc).join(" · "):""}</p>
+      </div>
+    </div>
+    <div class="kv">
+      <div><small>시가총액 (행성 크기)</small><b>${fmtCap(s.marketCap)}</b></div>
+      <div><small>거래량</small><b>${s.volume?Number(s.volume).toLocaleString("ko-KR"):"—"}</b></div>
+      <div><small>거래량 강도 (밝기)</small><b>${s.volumeRatio?Number(s.volumeRatio).toFixed(2)+"배":"—"}</b></div>
+      <div><small>섹터 심리</small><b style="color:${colorOf(s.sectorScore)}">${fmtScore(s.sectorScore)} ${labelOf(s.sectorScore)}</b></div>
+    </div>`;
+  $("#sheet").classList.add("open");$("#sheetBack").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeSheet(){
+  $("#sheet").classList.remove("open");$("#sheetBack").classList.remove("open");
+  document.body.style.overflow="";
+}
+$("#sheetBack").addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+
+function renderMethod(){
+  const meta=DATA.dataMeta||{};
+  const fails=(meta.failures||[]).map(f=>f.ticker).join(", ");
+  $("#methodBody").innerHTML=`
+    <p><b>심리 점수</b> — 모멘텀(125일선 이격) 25% · RSI(14) 20% · 52주 위치 20% · 상대강도(3개월 시장 대비) 15% · 변동성 10% · 거래량 심리 10%의 가중합인 종목 심리에 섹터 ETF 심리를 20% 섞은 값입니다. 행성 색은 심리(파랑 공포 · 은색 중립 · 빨강 탐욕), 크기는 시가총액, 밝기는 거래량 강도, 금색 링은 역발상 후보를 뜻합니다.</p>
+    <p><b>역발상 후보</b> — 최종 점수 35 미만(공포)인데 섹터 심리가 45 이상(살아있음)인 종목. 섹터까지 식은 종목은 '주의'로 구분합니다.</p>
+    <p><b>기업 품질</b> — SEC 공시 재무로 수익성·현금흐름·성장성·재무·경쟁력·주주가치·밸류에이션 7축을 평가하고, 금융·바이오·성장주 등 산업 유형마다 잣대를 다르게 적용합니다. EBIT/EV·FCF/EV·PBR·F-score를 함께 봅니다. 데이터 신뢰도는 품질과 별도로 평가합니다.</p>
+    <p><b>출처 · 갱신</b> — 가격 Yahoo Finance, 재무 SEC EDGAR. 매일 아침 8시 32분(KST)쯤 자동 갱신됩니다.
+      마지막 성공 ${fmtTime(meta.lastSuccessAt)} · 시세 ${meta.pricedCount??"—"}/${meta.totalCount??DATA.stocks.length}종목 · 품질 평가 ${meta.qualityCount??"—"}종목
+      ${fails?`· 조회 실패 ${esc(fails)} (이전 값 유지)`:""}</p>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1039 @@
+{
+ "version": 1,
+ "marketProxy": {
+  "ticker": "SPY",
+  "label": "S&P 500 (SPY)"
+ },
+ "galaxies": [
+  {
+   "key": "semiconductor",
+   "label": "반도체",
+   "desc": "GPU · 메모리 · 장비",
+   "proxyTicker": "SMH"
+  },
+  {
+   "key": "ai",
+   "label": "AI·소프트웨어",
+   "desc": "AI · 클라우드 · 양자",
+   "proxyTicker": "AIQ"
+  },
+  {
+   "key": "space",
+   "label": "우주·방산",
+   "desc": "우주항공 · 위성 · 방위산업",
+   "proxyTicker": "ARKX"
+  },
+  {
+   "key": "power",
+   "label": "전력·에너지",
+   "desc": "전력망 · 원자력 · 재생에너지",
+   "proxyTicker": "XLU"
+  },
+  {
+   "key": "bio",
+   "label": "바이오·의료",
+   "desc": "제약 · 바이오 · 의료기기",
+   "proxyTicker": "IBB"
+  },
+  {
+   "key": "finance",
+   "label": "금융",
+   "desc": "은행 · 보험 · 자산운용",
+   "proxyTicker": "XLF"
+  },
+  {
+   "key": "consumer",
+   "label": "소비·산업",
+   "desc": "소비재 · 유통 · 자동차 · 로봇",
+   "proxyTicker": "XLY"
+  }
+ ],
+ "sectorProxies": [
+  {
+   "ticker": "AIQ",
+   "label": "AI·소프트웨어"
+  },
+  {
+   "ticker": "ARKQ",
+   "label": "AI·소프트웨어"
+  },
+  {
+   "ticker": "ARKX",
+   "label": "우주·방산"
+  },
+  {
+   "ticker": "BLOK",
+   "label": "금융"
+  },
+  {
+   "ticker": "CIBR",
+   "label": "AI·소프트웨어"
+  },
+  {
+   "ticker": "IBB",
+   "label": "바이오·의료"
+  },
+  {
+   "ticker": "QQQ",
+   "label": "AI·소프트웨어"
+  },
+  {
+   "ticker": "SMH",
+   "label": "반도체"
+  },
+  {
+   "ticker": "XLE",
+   "label": "전력·에너지"
+  },
+  {
+   "ticker": "XLF",
+   "label": "금융"
+  },
+  {
+   "ticker": "XLU",
+   "label": "전력·에너지"
+  },
+  {
+   "ticker": "XLY",
+   "label": "소비·산업"
+  }
+ ],
+ "stocks": [
+  {
+   "ticker": "IONQ",
+   "name": "아이온큐",
+   "galaxy": "ai",
+   "cluster": "양자컴퓨팅",
+   "sectorTicker": "ARKQ",
+   "sectorLabel": "양자·미래기술",
+   "marketCap": 16770210000
+  },
+  {
+   "ticker": "SPCX",
+   "name": "스페이스X",
+   "galaxy": "space",
+   "cluster": "우주발사",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주",
+   "marketCap": 2091483900000
+  },
+  {
+   "ticker": "NVDA",
+   "name": "엔비디아",
+   "galaxy": "semiconductor",
+   "cluster": "GPU·AI칩",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 3394560000000
+  },
+  {
+   "ticker": "RKLB",
+   "name": "로켓랩",
+   "galaxy": "space",
+   "cluster": "우주발사",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주",
+   "marketCap": 41224480000
+  },
+  {
+   "ticker": "VST",
+   "name": "비스트라",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·유틸리티",
+   "marketCap": null
+  },
+  {
+   "ticker": "SNDK",
+   "name": "샌디스크",
+   "galaxy": "semiconductor",
+   "cluster": "메모리",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체·메모리",
+   "marketCap": 104554220000
+  },
+  {
+   "ticker": "INOD",
+   "name": "이노데이터",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI",
+   "marketCap": 1147663200
+  },
+  {
+   "ticker": "TEM",
+   "name": "템퍼스AI",
+   "galaxy": "bio",
+   "cluster": "AI 신약·진단",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 14014171000
+  },
+  {
+   "ticker": "NTRA",
+   "name": "나테라",
+   "galaxy": "bio",
+   "cluster": "AI 신약·진단",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 47135168000
+  },
+  {
+   "ticker": "CRSP",
+   "name": "크리스퍼 테라퓨틱스",
+   "galaxy": "bio",
+   "cluster": "유전자·mRNA",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 3976063200
+  },
+  {
+   "ticker": "MRNA",
+   "name": "모더나",
+   "galaxy": "bio",
+   "cluster": "유전자·mRNA",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 99399190000
+  },
+  {
+   "ticker": "JNJ",
+   "name": "존슨 앤 존슨",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 612491940000
+  },
+  {
+   "ticker": "PFE",
+   "name": "화이자",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 148823170000
+  },
+  {
+   "ticker": "LLY",
+   "name": "일라이 릴리",
+   "galaxy": "bio",
+   "cluster": "비만·당뇨",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 1236581000000
+  },
+  {
+   "ticker": "NVO",
+   "name": "노보노디스크",
+   "galaxy": "bio",
+   "cluster": "비만·당뇨",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 1195096600000
+  },
+  {
+   "ticker": "RXRX",
+   "name": "리커전 파마슈티컬스",
+   "galaxy": "bio",
+   "cluster": "AI 신약·진단",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 1976076200
+  },
+  {
+   "ticker": "ISRG",
+   "name": "인튜이티브 서지컬",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 149022120000
+  },
+  {
+   "ticker": "TMO",
+   "name": "써모 피셔 사이언티픽",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 266048900000.00003
+  },
+  {
+   "ticker": "DHR",
+   "name": "다나허",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 167039310000
+  },
+  {
+   "ticker": "UNH",
+   "name": "유나이티드헬스 그룹",
+   "galaxy": "bio",
+   "cluster": "건강보험",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 304020660000
+  },
+  {
+   "ticker": "MSFT",
+   "name": "마이크로소프트",
+   "galaxy": "ai",
+   "cluster": "클라우드",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 3406841000000
+  },
+  {
+   "ticker": "ORCL",
+   "name": "오라클",
+   "galaxy": "ai",
+   "cluster": "클라우드",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 379810300000
+  },
+  {
+   "ticker": "BABA",
+   "name": "알리바바",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 214747530000
+  },
+  {
+   "ticker": "SHOP",
+   "name": "쇼피파이",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 223266250000
+  },
+  {
+   "ticker": "SPOT",
+   "name": "스포티파이",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 125822940000
+  },
+  {
+   "ticker": "CRWV",
+   "name": "코어위브",
+   "galaxy": "ai",
+   "cluster": "AI 인프라",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 30893076000
+  },
+  {
+   "ticker": "NBIS",
+   "name": "네비우스 그룹",
+   "galaxy": "ai",
+   "cluster": "AI 인프라",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 29105713000
+  },
+  {
+   "ticker": "IREN",
+   "name": "아이렌",
+   "galaxy": "ai",
+   "cluster": "AI 인프라",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 5728824700
+  },
+  {
+   "ticker": "SMCI",
+   "name": "슈퍼 마이크로 컴퓨터",
+   "galaxy": "ai",
+   "cluster": "AI 인프라",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 17495832000
+  },
+  {
+   "ticker": "VRT",
+   "name": "버티브 홀딩스",
+   "galaxy": "ai",
+   "cluster": "AI 인프라",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 67249085999.99999
+  },
+  {
+   "ticker": "PLTR",
+   "name": "팔란티어",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 498862300000
+  },
+  {
+   "ticker": "APP",
+   "name": "앱러빈",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 164388890000
+  },
+  {
+   "ticker": "BBAI",
+   "name": "빅베어 AI 홀딩스",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 866503700
+  },
+  {
+   "ticker": "CRM",
+   "name": "세일즈포스",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 123658600000
+  },
+  {
+   "ticker": "PGY",
+   "name": "파가야 테크놀로지스",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 1255373500
+  },
+  {
+   "ticker": "AMD",
+   "name": "AMD",
+   "galaxy": "semiconductor",
+   "cluster": "GPU·AI칩",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 828145700000
+  },
+  {
+   "ticker": "AVGO",
+   "name": "브로드컴",
+   "galaxy": "semiconductor",
+   "cluster": "GPU·AI칩",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 1912586000000
+  },
+  {
+   "ticker": "MRVL",
+   "name": "마벨 테크놀로지",
+   "galaxy": "semiconductor",
+   "cluster": "GPU·AI칩",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 153597170000
+  },
+  {
+   "ticker": "TSM",
+   "name": "TSMC",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 56921536000000
+  },
+  {
+   "ticker": "ASML",
+   "name": "ASML 홀딩",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 494823250000
+  },
+  {
+   "ticker": "SNPS",
+   "name": "시놉시스",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 89924766000
+  },
+  {
+   "ticker": "MU",
+   "name": "마이크론 테크놀로지",
+   "galaxy": "semiconductor",
+   "cluster": "메모리",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 904524100000
+  },
+  {
+   "ticker": "ANET",
+   "name": "아리스타 네트웍스",
+   "galaxy": "semiconductor",
+   "cluster": "네트워크·연결",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 291429030000
+  },
+  {
+   "ticker": "CRDO",
+   "name": "크레도 테크놀로지",
+   "galaxy": "semiconductor",
+   "cluster": "네트워크·연결",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 19066143000
+  },
+  {
+   "ticker": "ALAB",
+   "name": "아스테라 랩스",
+   "galaxy": "semiconductor",
+   "cluster": "네트워크·연결",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 39236830000
+  },
+  {
+   "ticker": "APH",
+   "name": "암페놀",
+   "galaxy": "semiconductor",
+   "cluster": "네트워크·연결",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 195590190000
+  },
+  {
+   "ticker": "COHR",
+   "name": "코히런트",
+   "galaxy": "semiconductor",
+   "cluster": "광통신",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 56042625000
+  },
+  {
+   "ticker": "AAOI",
+   "name": "어플라이드 옵토일렉트로닉스",
+   "galaxy": "semiconductor",
+   "cluster": "광통신",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 3213743000
+  },
+  {
+   "ticker": "POET",
+   "name": "포엣 테크놀로지스",
+   "galaxy": "semiconductor",
+   "cluster": "광통신",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 710801000
+  },
+  {
+   "ticker": "GLW",
+   "name": "코닝",
+   "galaxy": "semiconductor",
+   "cluster": "광통신",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 95382950000
+  },
+  {
+   "ticker": "FN",
+   "name": "패브리넷",
+   "galaxy": "semiconductor",
+   "cluster": "광통신",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 13394067000
+  },
+  {
+   "ticker": "INTC",
+   "name": "인텔",
+   "galaxy": "semiconductor",
+   "cluster": "CPU·모바일",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 314648000000
+  },
+  {
+   "ticker": "QCOM",
+   "name": "퀄컴",
+   "galaxy": "semiconductor",
+   "cluster": "CPU·모바일",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 176710500000
+  },
+  {
+   "ticker": "CEG",
+   "name": "컨스털레이션 에너지",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 98707055000
+  },
+  {
+   "ticker": "OKLO",
+   "name": "오클로",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 4272935999.999999
+  },
+  {
+   "ticker": "CCJ",
+   "name": "카메코",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 29313564000
+  },
+  {
+   "ticker": "NEE",
+   "name": "넥스트에라 에너지",
+   "galaxy": "power",
+   "cluster": "재생에너지",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 172461470000
+  },
+  {
+   "ticker": "FSLR",
+   "name": "퍼스트 솔라",
+   "galaxy": "power",
+   "cluster": "재생에너지",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 16460736000
+  },
+  {
+   "ticker": "NXT",
+   "name": "넥스트래커",
+   "galaxy": "power",
+   "cluster": "재생에너지",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 11538604000
+  },
+  {
+   "ticker": "RUN",
+   "name": "썬런",
+   "galaxy": "power",
+   "cluster": "재생에너지",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 1916328500
+  },
+  {
+   "ticker": "ORA",
+   "name": "오마트 테크놀로지스",
+   "galaxy": "power",
+   "cluster": "재생에너지",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 5605382300
+  },
+  {
+   "ticker": "BE",
+   "name": "블룸 에너지",
+   "galaxy": "power",
+   "cluster": "재생에너지",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 61203887000
+  },
+  {
+   "ticker": "FLNC",
+   "name": "플루언스 에너지",
+   "galaxy": "power",
+   "cluster": "ESS·전력기기",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 1221055200
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE 버노바",
+   "galaxy": "power",
+   "cluster": "ESS·전력기기",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 217609530000
+  },
+  {
+   "ticker": "ETN",
+   "name": "이튼 코퍼레이션",
+   "galaxy": "power",
+   "cluster": "ESS·전력기기",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 130940050000
+  },
+  {
+   "ticker": "CVX",
+   "name": "셰브론",
+   "galaxy": "power",
+   "cluster": "석유·가스",
+   "sectorTicker": "XLE",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 401515970000
+  },
+  {
+   "ticker": "OXY",
+   "name": "옥시덴탈 페트롤리움",
+   "galaxy": "power",
+   "cluster": "석유·가스",
+   "sectorTicker": "XLE",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 50974637000
+  },
+  {
+   "ticker": "EQT",
+   "name": "EQT",
+   "galaxy": "power",
+   "cluster": "석유·가스",
+   "sectorTicker": "XLE",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 28994215000
+  },
+  {
+   "ticker": "RBRK",
+   "name": "루브릭",
+   "galaxy": "ai",
+   "cluster": "사이버보안",
+   "sectorTicker": "CIBR",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 29164283000
+  },
+  {
+   "ticker": "FTNT",
+   "name": "포티넷",
+   "galaxy": "ai",
+   "cluster": "사이버보안",
+   "sectorTicker": "CIBR",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 143363920000
+  },
+  {
+   "ticker": "PANW",
+   "name": "팰로 앨토 네트웍스",
+   "galaxy": "ai",
+   "cluster": "사이버보안",
+   "sectorTicker": "CIBR",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 404654470000
+  },
+  {
+   "ticker": "CRWD",
+   "name": "크라우드스트라이크",
+   "galaxy": "ai",
+   "cluster": "사이버보안",
+   "sectorTicker": "CIBR",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 263956380000
+  },
+  {
+   "ticker": "META",
+   "name": "메타",
+   "galaxy": "ai",
+   "cluster": "빅테크",
+   "sectorTicker": "QQQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 1846858600000
+  },
+  {
+   "ticker": "AMZN",
+   "name": "아마존",
+   "galaxy": "ai",
+   "cluster": "빅테크",
+   "sectorTicker": "QQQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 2915438200000
+  },
+  {
+   "ticker": "GOOG",
+   "name": "알파벳",
+   "galaxy": "ai",
+   "cluster": "빅테크",
+   "sectorTicker": "QQQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 3536369000000
+  },
+  {
+   "ticker": "AAPL",
+   "name": "애플",
+   "galaxy": "ai",
+   "cluster": "빅테크",
+   "sectorTicker": "QQQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 4970151500000
+  },
+  {
+   "ticker": "XNDU",
+   "name": "제너두 퀀텀",
+   "galaxy": "ai",
+   "cluster": "양자컴퓨팅",
+   "sectorTicker": "ARKQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 1095756000
+  },
+  {
+   "ticker": "INFQ",
+   "name": "인플렉션",
+   "galaxy": "ai",
+   "cluster": "양자컴퓨팅",
+   "sectorTicker": "ARKQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 2364280300
+  },
+  {
+   "ticker": "ARQQ",
+   "name": "아킷 퀀텀",
+   "galaxy": "ai",
+   "cluster": "양자컴퓨팅",
+   "sectorTicker": "ARKQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 355705260
+  },
+  {
+   "ticker": "QUBT",
+   "name": "퀀텀 컴퓨팅",
+   "galaxy": "ai",
+   "cluster": "양자컴퓨팅",
+   "sectorTicker": "ARKQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 1377475800
+  },
+  {
+   "ticker": "QBTS",
+   "name": "디 웨이브 퀀텀",
+   "galaxy": "ai",
+   "cluster": "양자컴퓨팅",
+   "sectorTicker": "ARKQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 3986860800
+  },
+  {
+   "ticker": "RGTI",
+   "name": "리게티 컴퓨팅",
+   "galaxy": "ai",
+   "cluster": "양자컴퓨팅",
+   "sectorTicker": "ARKQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 4380767000
+  },
+  {
+   "ticker": "LAES",
+   "name": "실SQ",
+   "galaxy": "ai",
+   "cluster": "양자컴퓨팅",
+   "sectorTicker": "ARKQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 684576400
+  },
+  {
+   "ticker": "IBM",
+   "name": "IBM",
+   "galaxy": "ai",
+   "cluster": "양자컴퓨팅",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 265994800000
+  },
+  {
+   "ticker": "WULF",
+   "name": "테라울프",
+   "galaxy": "finance",
+   "cluster": "코인 채굴",
+   "sectorTicker": "BLOK",
+   "sectorLabel": "금융",
+   "marketCap": 5184352000
+  },
+  {
+   "ticker": "HUT",
+   "name": "허트 8",
+   "galaxy": "finance",
+   "cluster": "코인 채굴",
+   "sectorTicker": "BLOK",
+   "sectorLabel": "금융",
+   "marketCap": 7300684000
+  },
+  {
+   "ticker": "MARA",
+   "name": "마라 홀딩스",
+   "galaxy": "finance",
+   "cluster": "코인 채굴",
+   "sectorTicker": "BLOK",
+   "sectorLabel": "금융",
+   "marketCap": 1770447300
+  },
+  {
+   "ticker": "CIFR",
+   "name": "사이퍼 디지털",
+   "galaxy": "finance",
+   "cluster": "코인 채굴",
+   "sectorTicker": "BLOK",
+   "sectorLabel": "금융",
+   "marketCap": 3034828100
+  },
+  {
+   "ticker": "COIN",
+   "name": "코인베이스",
+   "galaxy": "finance",
+   "cluster": "코인·비트코인",
+   "sectorTicker": "BLOK",
+   "sectorLabel": "금융",
+   "marketCap": 25637098000
+  },
+  {
+   "ticker": "CRCL",
+   "name": "써클 인터넷 그룹",
+   "galaxy": "finance",
+   "cluster": "코인·비트코인",
+   "sectorTicker": "BLOK",
+   "sectorLabel": "금융",
+   "marketCap": 11847623000
+  },
+  {
+   "ticker": "MSTR",
+   "name": "스트래티지",
+   "galaxy": "finance",
+   "cluster": "코인·비트코인",
+   "sectorTicker": "BLOK",
+   "sectorLabel": "금융",
+   "marketCap": 24488105000
+  },
+  {
+   "ticker": "NU",
+   "name": "누 홀딩스",
+   "galaxy": "finance",
+   "cluster": "핀테크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 62271938000
+  },
+  {
+   "ticker": "HOOD",
+   "name": "로빈후드",
+   "galaxy": "finance",
+   "cluster": "핀테크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 67581869999.99999
+  },
+  {
+   "ticker": "SOFI",
+   "name": "소파이 테크놀로지스",
+   "galaxy": "finance",
+   "cluster": "핀테크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 16949796999.999998
+  },
+  {
+   "ticker": "TSLA",
+   "name": "테슬라",
+   "galaxy": "consumer",
+   "cluster": "자동차·EV",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비·산업",
+   "marketCap": 1547662900000
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": 279118280000
+  },
+  {
+   "ticker": "LMT",
+   "name": "록히드 마틴",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": 142007800000
+  },
+  {
+   "ticker": "BA",
+   "name": "보잉",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": 127727080000
+  },
+  {
+   "ticker": "GE",
+   "name": "GE 에어로스페이스",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": 360867160000
+  },
+  {
+   "ticker": "AVAV",
+   "name": "에어로바이런먼트",
+   "galaxy": "space",
+   "cluster": "드론",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": 7280650400
+  },
+  {
+   "ticker": "ONDS",
+   "name": "온다스",
+   "galaxy": "space",
+   "cluster": "드론",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": 3045928700
+  },
+  {
+   "ticker": "RCAT",
+   "name": "레드 캣 홀딩스",
+   "galaxy": "space",
+   "cluster": "드론",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": 382392400
+  },
+  {
+   "ticker": "RDW",
+   "name": "레드와이어",
+   "galaxy": "space",
+   "cluster": "위성·우주서비스",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": 1706495700
+  },
+  {
+   "ticker": "ASTS",
+   "name": "AST 스페이스모바일",
+   "galaxy": "space",
+   "cluster": "위성·우주서비스",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": 12807301000
+  }
+ ]
+}
