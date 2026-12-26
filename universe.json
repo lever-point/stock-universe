@@ -44,8 +44,14 @@
   {
    "key": "consumer",
    "label": "소비·산업",
-   "desc": "소비재 · 유통 · 자동차 · 로봇",
+   "desc": "소비재 · 유통 · 산업재 · 물류",
    "proxyTicker": "XLY"
+  },
+  {
+   "key": "materials",
+   "label": "소재·자원",
+   "desc": "금 · 구리 · 희토류 · 광산",
+   "proxyTicker": "XLB"
   }
  ],
  "sectorProxies": [
@@ -96,6 +102,26 @@
   {
    "ticker": "XLY",
    "label": "소비·산업"
+  },
+  {
+   "ticker": "XLB",
+   "label": "소재·자원"
+  },
+  {
+   "ticker": "XLI",
+   "label": "산업재"
+  },
+  {
+   "ticker": "XLP",
+   "label": "필수소비재"
+  },
+  {
+   "ticker": "XLRE",
+   "label": "리츠·부동산"
+  },
+  {
+   "ticker": "XLC",
+   "label": "커뮤니케이션"
   }
  ],
  "stocks": [
@@ -1034,6 +1060,258 @@
    "sectorTicker": "ARKX",
    "sectorLabel": "우주·방산",
    "marketCap": 12807301000
+  },
+  {
+   "ticker": "UPS",
+   "name": "유나이티드 파셀 서비스",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": 98000000000
+  },
+  {
+   "ticker": "NEM",
+   "name": "뉴몬트",
+   "galaxy": "materials",
+   "cluster": "금 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 119000000000
+  },
+  {
+   "ticker": "MCD",
+   "name": "맥도날드",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": 205000000000
+  },
+  {
+   "ticker": "O",
+   "name": "리얼티 인컴",
+   "galaxy": "finance",
+   "cluster": "리츠",
+   "sectorTicker": "XLRE",
+   "sectorLabel": "리츠·부동산",
+   "marketCap": 55000000000
+  },
+  {
+   "ticker": "PEP",
+   "name": "펩시코",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLP",
+   "sectorLabel": "필수소비재",
+   "marketCap": 195000000000
+  },
+  {
+   "ticker": "MA",
+   "name": "마스터카드",
+   "galaxy": "finance",
+   "cluster": "결제 네트워크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 630000000000
+  },
+  {
+   "ticker": "MS",
+   "name": "모건스탠리",
+   "galaxy": "finance",
+   "cluster": "은행·투자은행",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 270000000000
+  },
+  {
+   "ticker": "NFLX",
+   "name": "넷플릭스",
+   "galaxy": "consumer",
+   "cluster": "플랫폼·미디어",
+   "sectorTicker": "XLC",
+   "sectorLabel": "커뮤니케이션",
+   "marketCap": 282000000000
+  },
+  {
+   "ticker": "CROX",
+   "name": "크록스",
+   "galaxy": "consumer",
+   "cluster": "유통·소비",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": 8000000000
+  },
+  {
+   "ticker": "BAC",
+   "name": "뱅크오브아메리카",
+   "galaxy": "finance",
+   "cluster": "은행·투자은행",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 347000000000
+  },
+  {
+   "ticker": "UBER",
+   "name": "우버",
+   "galaxy": "consumer",
+   "cluster": "플랫폼·미디어",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": 130000000000
+  },
+  {
+   "ticker": "MNST",
+   "name": "몬스터 베버리지",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLP",
+   "sectorLabel": "필수소비재",
+   "marketCap": 85000000000
+  },
+  {
+   "ticker": "GS",
+   "name": "골드만삭스",
+   "galaxy": "finance",
+   "cluster": "은행·투자은행",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 254000000000
+  },
+  {
+   "ticker": "COST",
+   "name": "코스트코",
+   "galaxy": "consumer",
+   "cluster": "유통·소비",
+   "sectorTicker": "XLP",
+   "sectorLabel": "필수소비재",
+   "marketCap": 466000000000
+  },
+  {
+   "ticker": "STX",
+   "name": "씨게이트",
+   "galaxy": "semiconductor",
+   "cluster": "메모리",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체·메모리",
+   "marketCap": 126000000000
+  },
+  {
+   "ticker": "AXP",
+   "name": "아메리칸 익스프레스",
+   "galaxy": "finance",
+   "cluster": "결제 네트워크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 215000000000
+  },
+  {
+   "ticker": "SBUX",
+   "name": "스타벅스",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": 122000000000
+  },
+  {
+   "ticker": "V",
+   "name": "비자",
+   "galaxy": "finance",
+   "cluster": "결제 네트워크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 872000000000
+  },
+  {
+   "ticker": "KO",
+   "name": "코카콜라",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLP",
+   "sectorLabel": "필수소비재",
+   "marketCap": 404000000000
+  },
+  {
+   "ticker": "AEM",
+   "name": "애그니코 이글 마인스",
+   "galaxy": "materials",
+   "cluster": "금 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 86000000000
+  },
+  {
+   "ticker": "B",
+   "name": "배릭 마이닝",
+   "galaxy": "materials",
+   "cluster": "금 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 61000000000
+  },
+  {
+   "ticker": "DE",
+   "name": "디어",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": 173000000000
+  },
+  {
+   "ticker": "MP",
+   "name": "MP 머티리얼스",
+   "galaxy": "materials",
+   "cluster": "희토류·특수소재",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 7000000000
+  },
+  {
+   "ticker": "HUBB",
+   "name": "허벨",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": 24000000000
+  },
+  {
+   "ticker": "CRS",
+   "name": "카펜터 테크놀로지",
+   "galaxy": "materials",
+   "cluster": "희토류·특수소재",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 16000000000
+  },
+  {
+   "ticker": "BHP",
+   "name": "BHP 그룹",
+   "galaxy": "materials",
+   "cluster": "구리·광산 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 190000000000
+  },
+  {
+   "ticker": "XYL",
+   "name": "자일럼",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": 24000000000
+  },
+  {
+   "ticker": "FCX",
+   "name": "프리포트 맥모란",
+   "galaxy": "materials",
+   "cluster": "구리·광산 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 74000000000
   }
  ]
 }

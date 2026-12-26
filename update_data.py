@@ -608,7 +608,7 @@ def determine_archetype(meta, m, market_cap):
     psr = (market_cap / revenue) if (market_cap and revenue > 0) else None
     if galaxy == "finance" and "채굴" not in cluster:
         return "financial"
-    if "채굴" in cluster or cluster == "AI 인프라":
+    if "채굴" in cluster or cluster == "AI 인프라" or galaxy == "materials":
         return "capital"
     if galaxy == "bio" and (net is None or net < 0 or (psr or 0) > 8):
         return "biotech"
@@ -1068,8 +1068,8 @@ def build_data(universe, previous, prices, price_failures, quality_results,
             market_cap = int(shares * snap["price"])
         elif prev.get("marketCap") and prev.get("price") and snap["price"]:
             market_cap = int(prev["marketCap"] * snap["price"] / prev["price"])
-        elif meta.get("marketCap") and prev.get("price") is None:
-            market_cap = None  # 초기값만 있고 가격 기준이 없으면 만들지 않음
+        elif meta.get("marketCap"):
+            market_cap = meta["marketCap"]  # 신규 종목 초기 시총(행성 크기용 근사)
         sector_bars = prices.get(meta["sectorTicker"], (None, None))[0]
         rel = reliability_for(
             snap["historyDays"], True, market_cap is not None,

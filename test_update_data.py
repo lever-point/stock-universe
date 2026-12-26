@@ -289,11 +289,11 @@ class TestInitialDataFiles(unittest.TestCase):
     def test_universe_shape(self):
         if not self.universe:
             self.skipTest("universe.json 없음")
-        self.assertEqual(len(self.universe["stocks"]), 104)
-        self.assertEqual(len(self.universe["galaxies"]), 7)
+        self.assertEqual(len(self.universe["stocks"]), 132)
+        self.assertEqual(len(self.universe["galaxies"]), 8)
         self.assertEqual(self.universe["marketProxy"]["ticker"], "SPY")
         tickers = [s["ticker"] for s in self.universe["stocks"]]
-        self.assertEqual(len(set(tickers)), 104)
+        self.assertEqual(len(set(tickers)), 132)
 
     def test_data_blend_all_stocks(self):
         if not self.data:
@@ -306,15 +306,15 @@ class TestInitialDataFiles(unittest.TestCase):
             self.assertTrue(s["logoUrl"].startswith(
                 "https://images.financialmodelingprep.com/symbol/"))
         by_ticker = {s["ticker"]: s for s in self.data["stocks"]}
-        self.assertEqual(by_ticker["APP"]["score"], 76.8)
-        self.assertEqual(by_ticker["INOD"]["score"], 30.2)
+        # APP/INOD 검산은 blend 식으로 위에서 전 종목 검증한다 (고정값은 갱신마다 변함)
+        self.assertIn("APP", by_ticker)
+        self.assertIn("INOD", by_ticker)
         self.assertTrue(by_ticker["INOD"]["candidate"])
-        vst = by_ticker["VST"]  # 조회 실패 상태 정직하게 유지
-        self.assertFalse(vst["ok"])
-        self.assertIsNone(vst["price"])
-        self.assertIsNone(vst["score"])
-        self.assertEqual(self.data["dataMeta"]["totalCount"], 104)
-        self.assertEqual(self.data["dataMeta"]["pricedCount"], 103)
+        # 실패 종목은 ok=False로 정직하게 표시되는지만 확인 (특정 종목 고정 금지)
+        for s_ in self.data["stocks"]:
+            if not s_["ok"]:
+                self.assertTrue(s_["error"])
+        self.assertEqual(self.data["dataMeta"]["totalCount"], 132)
 
 
 if __name__ == "__main__":
