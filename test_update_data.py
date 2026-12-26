@@ -272,33 +272,83 @@ class TestBuildDataFailureIsolation(unittest.TestCase):
 
 
 class TestBusinessSignals(unittest.TestCase):
-    def test_classify_items(self):
+    def test_classify_money_direction(self):
+        # 방향 미확인 1.01은 매출 계약으로 단정하지 않는다 (배지 없음)
         self.assertEqual(u.classify_signal_filing("8-K", "1.01,9.01", None),
-                         ("contract", "계약 체결", "positive"))
-        # 해지가 체결보다 우선 (가치함정 경고)
-        self.assertEqual(u.classify_signal_filing("8-K", "1.01,1.02", None)[0],
-                         "termination")
-        self.assertEqual(u.classify_signal_filing("8-K", "2.01", None)[0],
-                         "acquisition")
-        self.assertIsNone(u.classify_signal_filing("8-K", "2.02,7.01",
-                                                   "quarterly financial results"))
-        self.assertEqual(
-            u.classify_signal_filing("8-K", "8.01",
-                                     "The company was awarded a contract.")[0],
-            "order")
-        self.assertEqual(
-            u.classify_signal_filing("6-K", "",
-                                     "entered into a supply agreement")[0],
-            "business")
+                         ("other", "기타 계약", "neutral"))
+        self.assertEqual(u.classify_signal_filing("8-K", "1.01,1.02", None),
+                         ("termination", "계약 해지", "negative"))
+        self.assertEqual(u.classify_signal_filing("8-K", "2.01", None),
+                         ("acquisition", "인수 완료", "neutral"))
+        self.assertEqual(u.classify_signal_filing("8-K", "2.03", None),
+                         ("financing", "자금조달", "negative"))
+        self.assertEqual(u.classify_signal_filing("8-K", "3.02", None),
+                         ("issuance", "주식 발행", "negative"))
+        self.assertIsNone(u.classify_signal_filing(
+            "8-K", "2.02,7.01", "quarterly financial results"))
         self.assertIsNone(u.classify_signal_filing("6-K", "", "monthly report"))
         self.assertIsNone(u.classify_signal_filing("10-Q", "1.01", "contract"))
-        # 신용·대출 약정만인 1.01은 수주 신호가 아니다
-        self.assertIsNone(u.classify_signal_filing(
-            "8-K", "1.01,1.02",
-            "entered into a revolving credit agreement and term loan facility"))
+
+    def test_audit_examples(self):
+        # 2026-12-27 점검 6종목: 진짜 매출 계약은 QBTS 하나뿐이었다.
         self.assertEqual(u.classify_signal_filing(
-            "8-K", "1.01",
-            "entered into a supply agreement with a customer")[0], "contract")
+            "8-K", "7.01,9.01",
+            "QuantumCT has entered into an agreement to purchase a D-Wave "
+            "17-qubit gate-model quantum computer for $15 million, becoming "
+            "the company's first gate-model system customer"),
+            ("revenue", "매출 계약", "positive"))
+        self.assertEqual(u.classify_signal_filing(
+            "8-K", "1.01,9.01",
+            "entered into a HALEU Supply Agreement with Centrus. Oklo has "
+            "committed to purchase specified quantities of enrichment "
+            "services on a take-or-pay basis. The agreement requires Oklo "
+            "to make two prepayments in an aggregate amount of $35 million, "
+            "credited against future purchases")[0], "purchase")
+        self.assertEqual(u.classify_signal_filing(
+            "6-K", "",
+            "CREDIT FACILITY. The Borrowers entered into a Bridge Facility "
+            "Agreement with Citibank. The Facility Agreement provides for a "
+            "senior secured term loan facility in an aggregate principal "
+            "amount of $3.5 billion")[0], "financing")
+        self.assertEqual(u.classify_signal_filing(
+            "8-K", "7.01,9.01",
+            "joint press release announcing a definitive agreement pursuant "
+            "to which the Company will acquire Braze")[0], "acquisition")
+        self.assertEqual(u.classify_signal_filing(
+            "8-K", "1.01,8.01,9.01",
+            "entered into a Business Combination Agreement. The Bidder has "
+            "launched a voluntary public cash tender offer to the "
+            "shareholders of Steyr Motors for the acquisition of all "
+            "shares")[0], "acquisition")
+        self.assertEqual(u.classify_signal_filing(
+            "8-K", "8.01,9.01",
+            "Firefly Share Issuance. 10,000,000 shares of the Company's "
+            "Class A common stock that the Company issued to Firefly "
+            "pursuant to the Intellectual Property License Agreement")[0],
+            "issuance")
+        # 신용 약정 해지만이면 빨강 계약 해지가 아니다
+        self.assertEqual(u.classify_signal_filing(
+            "8-K", "1.02",
+            "the revolving credit agreement and term loan facility were "
+            "terminated")[1], "자금조달 종료")
+        # 전력 공급 계약은 매출 계약 (Vistra-Amazon 20년 공급)
+        self.assertEqual(u.classify_signal_filing(
+            "8-K", "7.01,9.01",
+            "the Company has entered into a 20-year agreement with Amazon, "
+            "pursuant to which the Company has agreed to supply Amazon with "
+            "a total of 1,872 MW of carbon-free energy")[0], "revenue")
+        # 주식 공모(인수 계약서)는 주식 발행 (Red Cat 공모)
+        self.assertEqual(u.classify_signal_filing(
+            "8-K", "8.01,9.01",
+            "entered into an underwriting agreement related to the offer "
+            "and sale of shares of the Company's common stock")[0],
+            "issuance")
+        # 자사주 매입(ASR)은 사업 신호가 아니다
+        self.assertIsNone(u.classify_signal_filing(
+            "8-K", "1.01,2.03,9.01",
+            "entered into accelerated share repurchase agreements. The "
+            "Company will repurchase an aggregate of $25 billion of the "
+            "Company's common stock as part of a share repurchase program"))
 
     def test_scale_extraction(self):
         self.assertEqual(u.extract_signal_scale("a $1.2 billion contract award"),
@@ -306,14 +356,15 @@ class TestBusinessSignals(unittest.TestCase):
         self.assertEqual(
             u.extract_signal_scale("purchase order valued at $250 million"),
             "공시 금액 $250M")
-        # 계약 문맥 없는 금액은 규모로 쓰지 않는다
+        self.assertEqual(u.extract_signal_scale(
+            "agreement to purchase a quantum computer for $15 million, "
+            "becoming the first customer"), "공시 금액 $15M")
+        self.assertEqual(u.extract_signal_scale(
+            "term loan facility in an aggregate principal amount of "
+            "$3.5 billion"), "공시 금액 $3.5B")
+        # 신호 문맥 없는 금액은 규모로 쓰지 않는다
         self.assertEqual(u.extract_signal_scale("revenue was $9 billion"),
                          "규모 비공개")
-        # 대출 약정 금액도 계약 규모가 아니다
-        self.assertEqual(
-            u.extract_signal_scale(
-                "$20.0 billion term loan facility under a credit agreement"),
-            "규모 비공개")
         self.assertEqual(u.extract_signal_scale(None), "규모 비공개")
         self.assertEqual(u.extract_signal_scale(""), "규모 비공개")
 
@@ -328,20 +379,29 @@ class TestBusinessSignals(unittest.TestCase):
             "items": ["1.01,9.01", "7.01", "1.01", "", ""],
             "primaryDocument": ["a.htm", "b.htm", "c.htm", "d.htm", "e.htm"],
         }}}
-        texts = {"b.htm": "quarterly results only",
-                 "e.htm": "signed a distribution agreement worth $80 million"}
+        texts = {"a.htm": "entered into a customer agreement to supply "
+                          "products to the customer",
+                 "b.htm": "quarterly results only",
+                 "e.htm": "signed a distribution agreement worth $80 million "
+                          "to distribute the company's products"}
         now = datetime(2026, 12, 26, tzinfo=timezone.utc)
         signals = u.extract_business_signals(
             payload, 1234, now,
             fetch_text=lambda url: texts.get(url.rsplit("/", 1)[-1], ""))
         # 7.01 키워드 없음 제외, 1년 지난 공시 제외, 10-Q 제외
         self.assertEqual([s["label"] for s in signals],
-                         ["계약 체결", "계약·사업 공시"])
+                         ["매출 계약", "매출 계약"])
+        self.assertEqual([s["tone"] for s in signals],
+                         ["positive", "positive"])
         self.assertEqual(signals[0]["scale"], "규모 비공개")
         self.assertEqual(signals[1]["scale"], "공시 금액 $80M")
         self.assertTrue(signals[0]["url"].startswith(
             "https://www.sec.gov/Archives/edgar/data/1234/"))
         self.assertTrue(u.has_recent_signal(signals, now))
+        self.assertTrue(u.has_recent_signal(signals, now,
+                                            tones={"positive"}))
+        self.assertFalse(u.has_recent_signal(signals, now,
+                                             tones={"negative"}))
         old = datetime(2027, 6, 1, tzinfo=timezone.utc)
         self.assertFalse(u.has_recent_signal(signals, old))
 
@@ -357,8 +417,8 @@ class TestBusinessSignals(unittest.TestCase):
         prices = {"SPY": (make_bars([500.0] * 200), "USD"),
                   "AIQ": (make_bars([50.0 + i * 0.1 for i in range(200)]), "USD"),
                   "AAA": (make_bars([100 + i for i in range(200)]), "USD")}
-        prev_signal = [{"date": "2026-12-20", "form": "8-K", "item": "1.01",
-                        "kind": "contract", "label": "계약 체결",
+        prev_signal = [{"date": "2026-12-20", "form": "8-K", "item": "7.01",
+                        "kind": "revenue", "label": "매출 계약",
                         "tone": "positive", "scale": "규모 비공개",
                         "url": "https://example.com", "accession": "x"}]
         previous = {"stocks": [{"ticker": "AAA",
@@ -378,6 +438,8 @@ class TestBusinessSignals(unittest.TestCase):
         self.assertEqual(failed["stocks"][0]["candidate"],
                          base["stocks"][0]["candidate"])
         self.assertEqual(failed["dataMeta"]["signalRecentCount"], 1)
+        self.assertEqual(failed["dataMeta"]["signalGoodCount"], 1)
+        self.assertEqual(failed["dataMeta"]["signalBadCount"], 0)
         self.assertEqual(failed["dataMeta"]["signalFailures"][0]["ticker"],
                          "AAA")
 

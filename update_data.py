@@ -84,13 +84,15 @@ METHODOLOGY = {
     ),
     "reliability": "가격 이력 일수, 재무 평가 여부/기간, 갱신 성공 여부로 매기는 데이터 신뢰도. 기업 품질과 별개다.",
     "businessSignals": (
-        "계약·수주·사업 변화 신호는 SEC EDGAR 공시 기준이다: 8-K Item 1.01(계약 체결)·"
-        "1.02(계약 해지)·2.01(인수 완료), 8.01/7.01은 계약·수주 키워드로 거른 것만, "
-        "외국 기업은 6-K에서 같은 기준으로 수집한다(신용·대출 약정만인 공시는 제외). "
-        "심리·품질 점수와 후보 판정에는 "
-        "섞지 않고 최근 90일 신호만 행성 위성 배지로, 최근 1년 기록은 상세 타임라인으로 "
-        "보여준다. 보도자료로만 발표하고 SEC에 내지 않은 계약은 잡히지 않으며, "
-        "규모가 공시되지 않으면 '규모 비공개'로 표시하고 추정하지 않는다."
+        "사업 신호는 SEC EDGAR 공시(8-K/6-K)를 돈 방향으로 나눈다: 매출 계약(고객이 "
+        "돈을 냄, 초록 좋은 신호) / 매입 약정·인수(회사가 돈을 냄, 중립이라 상세에만 표시) / "
+        "자금조달·주식 발행·계약 해지(빨강 주의 신호). 방향을 확인할 수 없는 계약은 "
+        "'기타 계약' 중립으로 두고 배지를 붙이지 않는다. ✦ 위성 배지는 최근 90일 매출 "
+        "계약에만, 빨강 ! 배지는 최근 90일 계약 해지에만 붙는다. 자금조달·주식 발행은 "
+        "후보 목록·상세에서 빨강 주의로 표시하고, 최근 1년 기록은 상세 타임라인에 "
+        "종류별로 남는다. 심리·품질 점수와 후보 판정에는 섞지 않는다. "
+        "보도자료로만 발표하고 SEC에 내지 않은 계약은 잡히지 않으며, 규모가 공시되지 "
+        "않으면 '규모 비공개'로 표시하고 추정하지 않는다."
     ),
     "sources": ["Yahoo Finance chart API (일봉/거래량)",
                 "SEC EDGAR (company_tickers, companyfacts, submissions 8-K/6-K)"],
@@ -160,60 +162,131 @@ def blend(stock_score, sector_score):
 
 # ------------------------------------------------- 계약·수주·사업 변화 신호
 # 심리/품질 점수에 섞지 않는 별도 축. SEC 공시(8-K/6-K)만 쓴다.
+# 2026-12-27 점검: '계약 체결' 하나로 뭉뚱그리면 대출·인수·주식 발행까지
+# 좋은 신호처럼 보인다. 돈 방향으로 나눠 매출 계약만 초록 ✦ 배지를 붙이고,
+# 해지·자금조달·주식 발행은 빨강 주의 신호, 매입·인수는 상세에만 남긴다.
 SIGNAL_RECENT_DAYS = 90     # 위성 배지가 붙는 기간
 SIGNAL_HISTORY_DAYS = 365   # 상세 타임라인에 남는 기간
 SIGNAL_MAX_PER_STOCK = 8
 SIGNAL_MAX_DOC_FETCHES = 6   # 종목당 원문 확인 상한 (SEC 요청량 제한)
 
-# 8-K Item → (kind, 라벨, tone). 우선순위는 해지 > 체결 > 인수.
-SIGNAL_ITEMS = [
-    ("1.02", "termination", "계약 해지", "negative"),
-    ("1.01", "contract", "계약 체결", "positive"),
-    ("2.01", "acquisition", "인수 완료", "neutral"),
-]
-# 8-K 7.01/8.01·6-K는 원문에 강한 계약·수주 표현이 있을 때만 신호로 인정한다.
-# (실적 보도자료에 흔한 'agreement' 한 단어만으로는 인정하지 않는다)
-SIGNAL_KEYWORD_PATTERNS = [
-    r"entered into (?:a |an |the )?(?:definitive |material )?(?:\w+ ){0,3}agreement",
-    r"awarded (?:a |an |the )?(?:[\w$.,]+ ){0,4}(?:contract|order|award)",
-    r"(?:contract|order) award",
-    r"purchase order",
-    r"supply agreement",
-    r"master (?:services|supply) agreement",
-    r"statement of work",
-    r"collaboration agreement",
-    r"partnership agreement",
-    r"license agreement",
-    r"distribution agreement",
-    r"customer agreement",
-    r"new (?:customer )?orders?\b",
-    r"order backlog",
-    r"backlog (?:of|reached|grew|increased)",
-    r"selected by .{0,60} to (?:provide|supply|deliver)",
-    r"signed (?:a |an |the )?(?:[\w$.,]+ ){0,4}(?:contract|agreement)",
-    r"definitive agreement",
-]
-_SIGNAL_KEYWORD_RE = re.compile("|".join(SIGNAL_KEYWORD_PATTERNS), re.IGNORECASE)
+# kind -> (라벨, tone). tone: positive=초록 좋은 신호, negative=빨강 주의 신호,
+# neutral=배지 없이 상세 타임라인에만 표시.
+SIGNAL_CATEGORIES = {
+    "revenue": ("매출 계약", "positive"),
+    "purchase": ("매입 약정", "neutral"),
+    "acquisition": ("인수", "neutral"),
+    "financing": ("자금조달", "negative"),
+    "issuance": ("주식 발행", "negative"),
+    "termination": ("계약 해지", "negative"),
+    "other": ("기타 계약", "neutral"),
+}
+# 원문 없이도 Item만으로 후보가 되는 8-K 항목
+SIGNAL_ITEM_KINDS = {"1.01", "1.02", "2.01", "2.03", "3.02"}
+
+_SIGNAL_PATTERNS = {
+    # 고객이 회사에 돈을 내는 계약만 매출 계약이다.
+    "revenue": [
+        r"awarded (?:a |an |the )?(?:[\w$.,]+ ){0,5}(?:contract|order|award)",
+        r"(?:contract|order) award",
+        r"received (?:a |an |the )?(?:[\w$.,]+ ){0,4}(?:purchase order|order|contract)",
+        r"new (?:customer )?orders?\b.{0,50}(?:from|totaling|valued|worth)",
+        r"order backlog|backlog (?:of|reached|grew|increased|totaled)",
+        r"selected by .{0,80} to (?:provide|supply|deliver|support)",
+        r"customer agreement",
+        r"agreement to purchase .{0,140}(?:customer|from the company)",
+        r"purchas\w+ .{0,80} from the company",
+        r"first (?:[\w-]+ )?customer|signed (?:its |a |an )?(?:first )?customer",
+        r"entered into .{0,90}agreement with .{0,70}customer",
+        r"supply agreement (?:to supply|for the supply of .{0,70} to (?:the )?(?:customer|client))",
+        r"(?:will|to) (?:supply|provide|deliver) .{0,90} to (?:the )?(?:customer|client|u\.s\.|department of)",
+        # 전력·에너지 공급 계약 (예: Vistra가 Amazon에 20년 공급). 공급받는
+        # 쪽이 회사인 문장("agreed to supply the Company")은 매입이라 제외한다.
+        r"(?:has|have) agreed to supply|agreed to supply (?!the company|us\b)",
+        r"power purchase agreement .{0,140}(?:supply|sell|provide)",
+        r"(?:supply|sell) .{0,90}(?:mw|megawatts?|energy|power) .{0,60}(?:to|for) (?:the )?(?:customer|client)",
+        r"services agreement (?:to provide|with .{0,70}customer)",
+        r"granted (?:a |an )?.{0,50}license to|license agreement .{0,120}(?:royalt|upfront payment to the company)",
+        r"will receive .{0,70}(?:upfront|milestone) payment",
+        r"distribution agreement .{0,90}(?:company's products|distribute .{0,50}products)",
+        r"(?:\$|USD\s?)[\d,.]+ (?:billion|million) (?:contract|order)",
+        r"contract (?:valued at|worth) (?:\$|USD)",
+        r"purchase order (?:valued|worth|totaling|from)",
+        r"government contract|contract with (?:the )?(?:u\.s\. )?(?:department|army|navy|air force|government)",
+    ],
+    # 회사가 돈을 내고 사오는 약정. 사업 진전일 수 있으나 매출이 아니다.
+    "purchase": [
+        r"committed .{0,70}to purchase|commitment to purchase|purchase commitment|minimum purchase",
+        r"take-or-pay .{0,90}(?:purchase|deliveries)",
+        r"prepayments? .{0,100}(?:supply agreement|future purchases|credited against)",
+        r"supply agreement .{0,180}(?:prepayment|to purchase|purchase specified)",
+        r"entered into .{0,110}(?:supply|procurement) agreement .{0,180}(?:purchase|prepay)",
+        r"agreed to purchase .{0,90}(?:fuel|uranium|equipment|materials|services|capacity|power|electricity|gpus?|chips?)",
+        r"purchase obligation",
+        r"will purchase .{0,70}(?:from|fuel|equipment|materials|capacity)",
+    ],
+    "acquisition": [
+        r"will acquire|agreed to acquire|agreement to acquire|acquisition of",
+        r"acquire (?:all|the outstanding|the shares|the stock|the assets|the business)",
+        r"merger agreement|business combination agreement",
+        r"tender offer .{0,120}(?:acquisition|all .{0,50}shares)",
+        r"stock purchase agreement|share purchase agreement|asset purchase agreement",
+        r"completed .{0,50}acquisition|consummated .{0,50}acquisition|acquisition .{0,30}of all",
+        r"definitive agreement .{0,110}(?:acquire|acquisition|merger)",
+    ],
+    "financing": [
+        r"credit agreement|credit facility|bridge facility|loan agreement|loan facility",
+        r"term loan|revolving (?:credit )?facility|senior secured (?:term )?loan",
+        r"indenture|notes offering|offering of .{0,50}(?:notes|debentures)",
+        r"issued .{0,60}(?:senior )?(?:secured |unsecured )?(?:notes|debentures)",
+        r"convertible (?:senior )?notes|debt financing|note purchase agreement",
+        r"securitization facility|accounts receivable securitization",
+        r"borrowed .{0,60}under .{0,40}(?:credit|loan|facility)",
+        r"principal amount of .{0,40}(?:loan|facility|notes)",
+    ],
+    "issuance": [
+        r"share issuance|issuance of .{0,70}shares|issued .{0,70}shares of",
+        r"shares .{0,50}issued to|may elect to issue .{0,70}shares",
+        r"offering of .{0,50}(?:common stock|shares)|public offering .{0,70}shares",
+        r"equity distribution agreement|at-the-market (?:offering|program|sales)",
+        r"sale of .{0,50}shares of common stock",
+        r"offer and sale of .{0,60}shares|underwriting agreement .{0,160}(?:shares of|common stock)",
+    ],
+    "termination": [
+        r"(?:company|parties|registrant) terminated .{0,70}agreement",
+        r"notice of termination|termination (?:of the|notice).{0,70}agreement",
+        r"agreement .{0,50}(?:was|has been) terminated",
+        r"terminated the .{0,60}agreement",
+    ],
+}
+_SIGNAL_RES = {kind: [re.compile(p, re.IGNORECASE) for p in pats]
+               for kind, pats in _SIGNAL_PATTERNS.items()}
+# 자사주 매입·인사·보상·임대 계약은 사업 신호가 아니다. 본문 앞부분이
+# 이런 내용뿐이면 제외한다 (예: Salesforce 자사주 매입 ASR이 자금조달로
+# 오분류되는 것 방지). 인수·매출 계약이 앞에 함께 있으면 제외하지 않는다.
+_SIGNAL_EXCLUDE_RE = re.compile(
+    r"share repurchase|stock repurchase|employment agreement|severance"
+    r"|retention agreement|compensation (?:plan|agreement)|lease agreement"
+    r"|retirement plan|pension plan", re.IGNORECASE)
+# 방향을 알 수 없는 일반 계약 표현 (배지 없음)
+_SIGNAL_GENERIC_RE = re.compile(
+    r"entered into (?:a |an |the )?(?:definitive |material )?(?:\w+ ){0,3}agreement"
+    r"|signed (?:a |an |the )?(?:[\w$.,]+ ){0,4}(?:contract|agreement)"
+    r"|(?:supply|collaboration|partnership|license|distribution|services) agreement"
+    r"|definitive agreement|joint venture|statement of work",
+    re.IGNORECASE)
 _SIGNAL_AMOUNT_RE = re.compile(
     r"(?:\$|USD\s?|US\$)\s?([\d,]+(?:\.\d+)?)\s*(billion|million|trillion|bn|mn)\b",
     re.IGNORECASE)
 _SIGNAL_CONTEXT_WORDS = ("contract", "order", "agreement", "award", "backlog",
-                         "acquisition", "purchase price", "transaction value",
-                         "deal value", "total value")
-# 신용·대출 약정만인 1.01/1.02는 수주·사업 계약이 아니므로 제외한다.
-_SIGNAL_FINANCING_RE = re.compile(
-    r"credit agreement|loan (?:facility|agreement)|revolving (?:credit )?facility"
-    r"|term loan|indenture|note purchase agreement|underwriting agreement"
-    r"|equity distribution agreement|at-the-market", re.IGNORECASE)
-_SIGNAL_BUSINESS_RE = re.compile(
-    r"supply|customer|purchase order|collaboration|partnership|license"
-    r"|distribution|services agreement|merger agreement|acquisition"
-    r"|contract award|backlog|statement of work|joint venture"
-    r"|development agreement|manufacturing agreement|offtake", re.IGNORECASE)
+                         "purchase", "customer", "acquisition", "merger",
+                         "tender", "loan", "facility", "credit", "notes",
+                         "prepayment", "consideration", "principal")
 _SIGNAL_SCALE_CUE_RE = re.compile(
-    r"valued at|worth|total (?:value|consideration)|aggregate (?:value|consideration)"
+    r"valued at|worth|total (?:value|consideration|amount)|aggregate (?:value|consideration|amount|principal)"
     r"|purchase price|consideration of|up to|totaling|contract value"
-    r"|order (?:value|worth)|backlog of", re.IGNORECASE)
+    r"|order (?:value|worth)|backlog of|principal amount|amount of"
+    r"|for (?:\$|USD\s?|US\$)|in the amount of", re.IGNORECASE)
 
 
 def strip_html(text):
@@ -225,30 +298,52 @@ def strip_html(text):
     return re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
 
 
+def _signal_body(text):
+    """8-K 머리말(회사명·주소 등)을 건너뛰고 Item 본문부터 본다."""
+    if not text:
+        return ""
+    idx = text.find("Item ", 400)
+    return text[idx:] if idx > 0 else text
+
+
+def _category_scores(text):
+    """종류별 패턴 점수. 본문 앞쪽에서 맞으면 가중치를 더 준다."""
+    body = _signal_body(text)
+    scores = {}
+    for kind, regexes in _SIGNAL_RES.items():
+        score = 0
+        for rx in regexes:
+            m = rx.search(body)
+            if m:
+                score += 3 if m.start() < 2000 else 2
+        if score:
+            scores[kind] = score
+    return scores
+
+
 def signal_keyword_hit(text):
-    return bool(text) and bool(_SIGNAL_KEYWORD_RE.search(text))
+    return bool(text) and bool(_category_scores(text)
+                               or _SIGNAL_GENERIC_RE.search(_signal_body(text)))
 
 
 def extract_signal_scale(text):
-    """계약·수주 문맥 문장 안의 공시 금액만 뽑는다. 없으면 '규모 비공개'.
+    """신호 문맥 문장 안의 공시 금액만 뽑는다. 없으면 '규모 비공개'.
 
     금액 없는 계약을 금액 있는 것처럼 만들지 않는다 (추정 금지).
     """
     if not text:
         return "규모 비공개"
     best = None
-    for sentence in re.split(r"(?<=[.!?])\s+", text):
+    for sentence in re.split(r"(?<=[.!?])\s+", _signal_body(text)):
         low = sentence.lower()
         if not any(word in low for word in _SIGNAL_CONTEXT_WORDS):
             continue
-        if _SIGNAL_FINANCING_RE.search(sentence):
+        if "repurchase" in low or "buyback" in low:
             continue
-        # 금액이 계약 규모를 뜻한다는 단서가 있을 때만 인정한다.
-        # (예: "$1.2 billion contract", "valued at $500 million")
         amount_before_noun = re.search(
             r"(?:\$|USD\s?|US\$)\s?[\d,]+(?:\.\d+)?\s*"
             r"(?:billion|million|trillion|bn|mn)\s+"
-            r"(?:\w+\s+){0,2}?(?:contract|order|agreement|award|backlog)",
+            r"(?:\w+\s+){0,2}?(?:contract|order|agreement|award|backlog|loan|facility|notes|purchase)",
             sentence, re.IGNORECASE)
         if not amount_before_noun and not _SIGNAL_SCALE_CUE_RE.search(sentence):
             continue
@@ -272,23 +367,78 @@ def extract_signal_scale(text):
 def classify_signal_filing(form, items, text):
     """공시 1건 → (kind, 라벨, tone) 또는 None(신호 아님).
 
-    text는 원문 평문(없으면 None). 1.01/1.02/2.01은 Item만으로 확정하고,
-    7.01/8.01/6-K는 키워드가 있어야 인정한다.
+    돈 방향으로 나눈다: 매출 계약(초록) / 매입 약정·인수(중립, 상세만) /
+    자금조달·주식 발행·계약 해지(빨강 주의). 방향을 확인할 수 없는
+    1.01 계약은 '기타 계약' 중립으로 두고 배지를 붙이지 않는다.
     """
     form = (form or "").upper()
     item_set = {i.strip() for i in (items or "").split(",") if i.strip()}
-    if form.startswith("8-K"):
-        for item, kind, label, tone in SIGNAL_ITEMS:
-            if item in item_set:
-                if (text and _SIGNAL_FINANCING_RE.search(text)
-                        and not _SIGNAL_BUSINESS_RE.search(text)):
-                    return None
-                return kind, label, tone
-        if item_set & {"7.01", "8.01"} and signal_keyword_hit(text):
-            return "order", "계약·수주 공시", "positive"
+    if not (form.startswith("8-K") or form.startswith("6-K")):
         return None
-    if form.startswith("6-K") and signal_keyword_hit(text):
-        return "business", "계약·사업 공시", "positive"
+    scores = _category_scores(text) if text else {}
+    if text and "2.01" not in item_set:
+        head = _signal_body(text)[:2000]
+        business_head = any(
+            rx.search(head) for kind in ("revenue", "purchase", "acquisition")
+            for rx in _SIGNAL_RES[kind])
+        if _SIGNAL_EXCLUDE_RE.search(head) and not business_head:
+            return None
+
+    if form.startswith("8-K") and "1.02" in item_set:
+        # 신용 약정 해지만이면 계약 해지(빨강)가 아니라 자금조달 종료로 본다.
+        business = any(scores.get(k) for k in
+                       ("revenue", "purchase", "acquisition", "termination"))
+        if scores.get("financing") and not business:
+            return "financing", "자금조달 종료", "neutral"
+        return "termination", "계약 해지", "negative"
+    if form.startswith("8-K") and "2.01" in item_set:
+        body = _signal_body(text or "")
+        if (re.search(r"completed .{0,50}(?:disposition|sale of)"
+                      r"|sold (?:the )?(?:assets|business|subsidiary)",
+                      body, re.IGNORECASE)
+                and not scores.get("acquisition")):
+            return "other", "자산 매각", "neutral"
+        return "acquisition", "인수 완료", "neutral"
+
+    # 1.01(주요 계약)이 함께 있으면 그 계약의 방향이 본론이고,
+    # 딸려온 자금조달(2.03)·주식 발행(3.02)은 보조로 본다.
+    weights = {"revenue": 1.3, "purchase": 1.3, "acquisition": 1.3,
+               "financing": 1.0, "issuance": 1.0, "termination": 1.1}
+    if "1.01" in item_set:
+        weights["financing"] = weights["issuance"] = 0.6
+    ranked = sorted(
+        ((score * weights.get(kind, 1.0), score, kind)
+         for kind, score in scores.items() if kind != "termination"),
+        reverse=True)
+    # 자금조달·주식 발행 패턴이 하나만 걸린 1.01도, 사업 계약 표현이
+    # 전혀 없으면 그 방향으로 확정한다 (가중치 때문에 기타로 새지 않게).
+    business = any(scores.get(k) for k in
+                   ("revenue", "purchase", "acquisition"))
+    if ranked and (ranked[0][0] >= 3.4
+                   or (ranked[0][1] >= 3 and not business
+                       and ranked[0][2] in ("financing", "issuance"))):
+        kind = ranked[0][2]
+        label, tone = SIGNAL_CATEGORIES[kind]
+        return kind, label, tone
+    if scores.get("termination", 0) >= 3 and (item_set & {"7.01", "8.01"}
+                                               or form.startswith("6-K")):
+        return "termination", "계약 해지", "negative"
+
+    # Item만으로 확정되는 경우 (원문이 없거나 방향 표현이 없을 때)
+    if form.startswith("8-K"):
+        if "2.03" in item_set and "1.01" not in item_set:
+            return "financing", "자금조달", "negative"
+        if "3.02" in item_set and "1.01" not in item_set:
+            return "issuance", "주식 발행", "negative"
+        if "1.01" in item_set:
+            return "other", "기타 계약", "neutral"
+        if item_set & {"8.01"} and text and _SIGNAL_GENERIC_RE.search(
+                _signal_body(text)):
+            return "other", "기타 계약", "neutral"
+        return None
+    # 6-K: 방향 표현이 있을 때만 (위에서 처리), 일반 계약 표현은 중립으로
+    if text and _SIGNAL_GENERIC_RE.search(_signal_body(text)):
+        return "other", "기타 계약", "neutral"
     return None
 
 
@@ -301,8 +451,8 @@ def filing_url(cik, accession, primary_document):
 def extract_business_signals(payload, cik, now_dt, fetch_text=None):
     """SEC submissions JSON → 사업 신호 목록 (최신순, 최대 8건).
 
-    fetch_text(url) -> 원문 평문. 키워드 판정과 규모 추출에 쓴다.
-    원문 확인에 실패해도 Item 확정 신호(1.01/1.02/2.01)는 남긴다.
+    fetch_text(url) -> 원문 평문. 돈 방향 분류와 규모 추출에 쓴다.
+    원문 확인에 실패해도 Item 확정 신호는 방향 미확인(중립)으로 남긴다.
     """
     recent = ((payload.get("filings") or {}).get("recent") or {})
     forms = recent.get("form") or []
@@ -323,10 +473,9 @@ def extract_business_signals(payload, cik, now_dt, fetch_text=None):
         items = (recent.get("items") or [""] * len(forms))[i] or ""
         primary = (recent.get("primaryDocument") or [""] * len(forms))[i] or ""
         item_set = {x.strip() for x in items.split(",") if x.strip()}
-        needs_keyword = not (form_u.startswith("8-K")
-                             and item_set & {k for k, *_ in SIGNAL_ITEMS})
-        if needs_keyword and not (form_u.startswith("6-K")
-                                  or item_set & {"7.01", "8.01"}):
+        candidate = bool(form_u.startswith("6-K")
+                         or item_set & (SIGNAL_ITEM_KINDS | {"7.01", "8.01"}))
+        if not candidate:
             continue
         url = filing_url(cik, accession, primary) if primary else None
         text = None
@@ -358,9 +507,34 @@ def extract_business_signals(payload, cik, now_dt, fetch_text=None):
     return signals
 
 
-def has_recent_signal(signals, now_dt):
+def has_recent_signal(signals, now_dt, tones=None):
+    """최근 90일 신호 여부. tones를 주면 그 tone만 센다 (배지용)."""
     cutoff = (now_dt - timedelta(days=SIGNAL_RECENT_DAYS)).strftime("%Y-%m-%d")
-    return any((s.get("date") or "") >= cutoff for s in signals or [])
+    return any((s.get("date") or "") >= cutoff
+               and (tones is None or s.get("tone") in tones)
+               for s in signals or [])
+
+
+def signal_meta_counts(stocks, now_dt):
+    """최근 90일 집계. 행성 배지는 매출 계약(초록)과 계약 해지(빨강)만 붙인다.
+
+    자금조달·주식 발행은 흔한 공시라 배지까지 붙이면 지도가 시끄러워진다.
+    후보 목록·상세에서 빨강 주의로만 표시하고 caution으로 따로 센다.
+    """
+    cutoff = (now_dt - timedelta(days=SIGNAL_RECENT_DAYS)).strftime("%Y-%m-%d")
+
+    def count(pred):
+        return sum(1 for s in stocks
+                   if any(pred(sig) and (sig.get("date") or "") >= cutoff
+                          for sig in s.get("businessSignals") or []))
+    good = count(lambda sig: sig.get("kind") == "revenue")
+    bad = count(lambda sig: sig.get("kind") == "termination")
+    caution = count(lambda sig: sig.get("tone") == "negative")
+    badge = count(lambda sig: sig.get("kind") in ("revenue", "termination"))
+    return {"signalRecentCount": badge, "signalGoodCount": good,
+            "signalBadCount": bad, "signalCautionCount": caution,
+            "signalStockCount": sum(1 for s in stocks
+                                    if s.get("businessSignals"))}
 
 
 def rsi_wilder(closes, period=14):
@@ -1413,9 +1587,7 @@ def build_data(universe, previous, prices, price_failures, quality_results,
 
     priced = sum(1 for s in stocks if s.get("price") is not None and s.get("ok"))
     quality_count = sum(1 for s in stocks if s.get("quality"))
-    signal_recent_count = sum(
-        1 for s in stocks if has_recent_signal(s.get("businessSignals"), now_dt))
-    signal_stock_count = sum(1 for s in stocks if s.get("businessSignals"))
+    signal_counts = signal_meta_counts(stocks, now_dt)
     # 종목 실패만 failures에 (프록시 실패는 별도 표기 유지하되 중복 제거)
     seen = set()
     unique_failures = []
@@ -1435,8 +1607,7 @@ def build_data(universe, previous, prices, price_failures, quality_results,
             "pricedCount": priced,
             "qualityCount": quality_count,
             "totalCount": len(stocks),
-            "signalRecentCount": signal_recent_count,
-            "signalStockCount": signal_stock_count,
+            **signal_counts,
             "signalCheckedCount": len(signal_results),
             "signalFailures": [{"ticker": t, "error": e}
                                for t, e in sorted(signal_errors.items())],
@@ -1493,18 +1664,14 @@ def run_signals_only(universe_path, data_path):
             stock["businessSignals"] = []
     data["methodology"] = METHODOLOGY
     meta = data.setdefault("dataMeta", {})
-    meta["signalRecentCount"] = sum(
-        1 for s in data["stocks"]
-        if has_recent_signal(s.get("businessSignals"), now_dt))
-    meta["signalStockCount"] = sum(
-        1 for s in data["stocks"] if s.get("businessSignals"))
+    meta.update(signal_meta_counts(data["stocks"], now_dt))
     meta["signalCheckedCount"] = len(signal_results)
     meta["signalFailures"] = [{"ticker": t, "error": e}
                               for t, e in sorted(signal_errors.items())]
     meta["signalUpdatedAt"] = iso_now()
     _write_data(data, data_path)
     print(f"사업 신호 갱신: 확인 {len(signal_results)}종목, "
-          f"최근 90일 신호 {meta['signalRecentCount']}종목, "
+          f"최근 90일 배지 신호 {meta['signalRecentCount']}종목(매출 계약 {meta['signalGoodCount']}·계약 해지 {meta['signalBadCount']}·주의 전체 {meta['signalCautionCount']}), "
           f"실패 {sorted(signal_errors)}")
     return 0
 
@@ -1608,15 +1775,33 @@ def offline_test():
     score, components = compute_components(bars, spy)
     assert score is not None and len(components) == 6
     assert abs(sum(c["weight"] for c in components) - 100) == 0
-    # 사업 신호: Item 확정 / 키워드 필터 / 규모 비공개
-    assert classify_signal_filing("8-K", "1.01,9.01", None)[0] == "contract"
+    # 사업 신호: 돈 방향 분류 (매출만 초록, 대출·인수·발행은 매출 아님)
+    assert classify_signal_filing("8-K", "1.01,9.01", None) == \
+        ("other", "기타 계약", "neutral")
     assert classify_signal_filing("8-K", "1.01,1.02", None)[0] == "termination"
-    assert classify_signal_filing("8-K", "2.01", None)[0] == "acquisition"
+    assert classify_signal_filing("8-K", "2.01", None) == \
+        ("acquisition", "인수 완료", "neutral")
     assert classify_signal_filing("8-K", "7.01", "quarterly results") is None
     assert classify_signal_filing(
-        "8-K", "7.01", "awarded a $500 million contract")[0] == "order"
+        "8-K", "7.01", "awarded a $500 million contract")[0] == "revenue"
     assert classify_signal_filing(
-        "6-K", "", "entered into a supply agreement")[0] == "business"
+        "6-K", "", "entered into a Bridge Facility Agreement for a "
+        "senior secured term loan facility")[0] == "financing"
+    assert classify_signal_filing(
+        "8-K", "7.01", "definitive agreement pursuant to which the "
+        "Company will acquire Braze")[0] == "acquisition"
+    assert classify_signal_filing(
+        "8-K", "8.01", "shares of Class A common stock that the Company "
+        "issued to Firefly")[0] == "issuance"
+    assert classify_signal_filing(
+        "8-K", "1.01", "entered into a HALEU Supply Agreement. The Company "
+        "has committed to purchase specified quantities on a take-or-pay "
+        "basis and will make prepayments credited against future purchases"
+    )[0] == "purchase"
+    assert classify_signal_filing(
+        "8-K", "7.01", "QuantumCT has entered into an agreement to purchase "
+        "a quantum computer for $15 million, becoming the company's first "
+        "gate-model system customer")[0] == "revenue"
     assert extract_signal_scale("a $1.2 billion contract award") == "공시 금액 $1.2B"
     assert extract_signal_scale("revenue was $9 billion") == "규모 비공개"
     assert extract_signal_scale(None) == "규모 비공개"
