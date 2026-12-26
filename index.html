@@ -70,6 +70,8 @@ section{margin-top:26px}
 .opp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opp-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;color:var(--text);font:inherit;cursor:pointer;min-height:104px}
 .opp-card small{color:var(--muted);display:block}
+.opp-card .orb{margin:8px auto 4px}
+.opp-card.top .orb::after{border-color:var(--gold);box-shadow:0 0 14px #e8c47666}
 .opp-card .big{font-size:30px;font-weight:800;margin:4px 0}
 .opp-card .sub2{color:var(--muted);font-size:12.5px}
 .grade{color:var(--green);font-weight:800}
@@ -296,8 +298,8 @@ function render(){
       <button class="opp-card" onclick="document.getElementById('candList').scrollIntoView({behavior:'smooth'})">
         <small>역발상 후보</small><div class="big" style="color:var(--mint)">${cands.length}종목</div>
         <span class="sub2">품질 B 이상 ${bPlus}종목</span></button>
-      ${top?`<button class="opp-card" onclick="openStock('${esc(top.ticker)}')">
-        <small>품질 상위 후보</small><div class="big">${esc(top.ticker)} <span class="grade">${esc(top.quality.grade)}</span></div>
+      ${top?`<button class="opp-card top" onclick="openStock('${esc(top.ticker)}')">
+        <small>품질 상위 후보</small>${logoHTML(top,60)}<div class="big">${esc(top.ticker)} <span class="grade">${esc(top.quality.grade)}</span></div>
         <span class="sub2">심리 ${fmtScore(top.score)} · ${esc(top.name)}</span></button>`
         :`<div class="opp-card"><small>품질 상위 후보</small><div class="big">—</div><span class="sub2">평가 대기 중</span></div>`}
     </div>
