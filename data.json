@@ -49,9 +49,10 @@
   },
   "quality": "SEC EDGAR companyfacts 최근 4분기(TTM) 재무로 7축(수익성/현금흐름/성장성/재무/경쟁력/주주가치/밸류에이션)을 평가한다. 산업 유형(금융/바이오/성장/자본집약/유틸리티/에너지/일반)별로 잣대를 달리하고, EBIT/EV·FCF/EV·PBR·F-score 등을 highlights로 보여준다. 후보 종목을 우선하고 평가가 7일 이상 지난 종목을 돌아가며 갱신한다.",
   "reliability": "가격 이력 일수, 재무 평가 여부/기간, 갱신 성공 여부로 매기는 데이터 신뢰도. 기업 품질과 별개다.",
+  "businessSignals": "계약·수주·사업 변화 신호는 SEC EDGAR 공시 기준이다: 8-K Item 1.01(계약 체결)·1.02(계약 해지)·2.01(인수 완료), 8.01/7.01은 계약·수주 키워드로 거른 것만, 외국 기업은 6-K에서 같은 기준으로 수집한다(신용·대출 약정만인 공시는 제외). 심리·품질 점수와 후보 판정에는 섞지 않고 최근 90일 신호만 행성 위성 배지로, 최근 1년 기록은 상세 타임라인으로 보여준다. 보도자료로만 발표하고 SEC에 내지 않은 계약은 잡히지 않으며, 규모가 공시되지 않으면 '규모 비공개'로 표시하고 추정하지 않는다.",
   "sources": [
    "Yahoo Finance chart API (일봉/거래량)",
-   "SEC EDGAR (company_tickers, companyfacts)"
+   "SEC EDGAR (company_tickers, companyfacts, submissions 8-K/6-K)"
   ],
   "disclaimer": "정보 제공용이며 투자 권유·추천이 아니다. 점수는 과거 가격·공시 기반 휴리스틱이다."
  },
@@ -941,7 +942,53 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-05",
+     "form": "8-K",
+     "item": "2.01,2.02,3.02,7.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449779/ionq-20261103.htm",
+     "accession": "0001193125-26-449779"
+    },
+    {
+     "date": "2026-10-16",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526424230/ionq-20261014.htm",
+     "accession": "0001193125-26-424230"
+    },
+    {
+     "date": "2026-10-13",
+     "form": "8-K",
+     "item": "1.01,3.02,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526419609/ionq-20261009.htm",
+     "accession": "0001193125-26-419609"
+    },
+    {
+     "date": "2026-01-26",
+     "form": "8-K",
+     "item": "1.01,2.02,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526021616/d10479d8k.htm",
+     "accession": "0001193125-26-021616"
+    }
+   ]
   },
   {
    "ticker": "SPCX",
@@ -1658,7 +1705,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-08-14",
+     "form": "8-K",
+     "item": "2.01,3.02,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026056945/spcx-20260814.htm",
+     "accession": "0001628280-26-056945"
+    },
+    {
+     "date": "2026-06-26",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026045763/spcx-closing8xkjune2026.htm",
+     "accession": "0001628280-26-045763"
+    },
+    {
+     "date": "2026-06-16",
+     "form": "8-K",
+     "item": "1.01,3.02,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026043411/spaceexplorationtechnologi.htm",
+     "accession": "0001628280-26-043411"
+    }
+   ]
   },
   {
    "ticker": "NVDA",
@@ -2436,7 +2518,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-09-03",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $11.9B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/nvda-20260902.htm",
+     "accession": "0001045810-26-000078"
+    },
+    {
+     "date": "2026-08-17",
+     "form": "8-K",
+     "item": "1.01,2.03,7.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm",
+     "accession": "0001045810-26-000069"
+    },
+    {
+     "date": "2026-06-18",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119312526275783/d48176d8k.htm",
+     "accession": "0001193125-26-275783"
+    }
+   ]
   },
   {
    "ticker": "RKLB",
@@ -3152,7 +3269,75 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-17",
+     "form": "8-K",
+     "item": "1.01,2.01,2.03,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm",
+     "accession": "0001753926-26-002444"
+    },
+    {
+     "date": "2026-12-15",
+     "form": "8-K",
+     "item": "7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002424/g086076_8k.htm",
+     "accession": "0001753926-26-002424"
+    },
+    {
+     "date": "2026-09-15",
+     "form": "8-K",
+     "item": "7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001769/g085951_8k.htm",
+     "accession": "0001753926-26-001769"
+    },
+    {
+     "date": "2026-08-13",
+     "form": "8-K",
+     "item": "7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001463/g085846_8k.htm",
+     "accession": "0001753926-26-001463"
+    },
+    {
+     "date": "2026-08-13",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001454/g085841_8k.htm",
+     "accession": "0001753926-26-001454"
+    },
+    {
+     "date": "2026-06-29",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001085/g085783_8k.htm",
+     "accession": "0001753926-26-001085"
+    }
+   ]
   },
   {
    "ticker": "VST",
@@ -3869,7 +4054,97 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-21",
+     "form": "8-K",
+     "item": "7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm",
+     "accession": "0001140361-26-048913"
+    },
+    {
+     "date": "2026-11-05",
+     "form": "8-K",
+     "item": "2.01,2.03,3.02,7.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126042013/ef20084950_8k.htm",
+     "accession": "0001140361-26-042013"
+    },
+    {
+     "date": "2026-09-24",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126037577/ef20082680_8k.htm",
+     "accession": "0001140361-26-037577"
+    },
+    {
+     "date": "2026-07-16",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126028619/ef20077984_8k.htm",
+     "accession": "0001140361-26-028619"
+    },
+    {
+     "date": "2026-06-30",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126026944/ef20077059_8k.htm",
+     "accession": "0001140361-26-026944"
+    },
+    {
+     "date": "2026-04-28",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126017445/ef20071492_8k.htm",
+     "accession": "0001140361-26-017445"
+    },
+    {
+     "date": "2026-01-27",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312526024837/d102638d8k.htm",
+     "accession": "0001193125-26-024837"
+    },
+    {
+     "date": "2026-01-05",
+     "form": "8-K",
+     "item": "1.01,3.02,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312526002589/d62722d8k.htm",
+     "accession": "0001193125-26-002589"
+    }
+   ]
   },
   {
    "ticker": "SNDK",
@@ -4647,7 +4922,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-09-11",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/2023554/000119312526389293/d138343d8k.htm",
+     "accession": "0001193125-26-389293"
+    },
+    {
+     "date": "2026-03-25",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $1.0B",
+     "url": "https://www.sec.gov/Archives/edgar/data/2023554/000119312526122705/d136592d8k.htm",
+     "accession": "0001193125-26-122705"
+    }
+   ]
   },
   {
    "ticker": "INOD",
@@ -5425,7 +5724,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-08-06",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/903651/000110465926092133/tm2622364d1_8k.htm",
+     "accession": "0001104659-26-092133"
+    },
+    {
+     "date": "2026-03-24",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/903651/000110465926033893/tm269624d1_8k.htm",
+     "accession": "0001104659-26-033893"
+    }
+   ]
   },
   {
    "ticker": "TEM",
@@ -6141,7 +6464,75 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-01",
+     "form": "8-K",
+     "item": "2.01,2.03,3.03,7.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526483808/d165481d8k.htm",
+     "accession": "0001193125-26-483808"
+    },
+    {
+     "date": "2026-11-25",
+     "form": "8-K",
+     "item": "1.01,2.03,8.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526478564/d51820d8k.htm",
+     "accession": "0001193125-26-478564"
+    },
+    {
+     "date": "2026-11-18",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526466240/d138111d8k.htm",
+     "accession": "0001193125-26-466240"
+    },
+    {
+     "date": "2026-10-23",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $55M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526429533/d135568d8k.htm",
+     "accession": "0001193125-26-429533"
+    },
+    {
+     "date": "2026-07-20",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526309073/d128960d8k.htm",
+     "accession": "0001193125-26-309073"
+    },
+    {
+     "date": "2026-05-13",
+     "form": "8-K",
+     "item": "1.01,1.02,2.03,3.02,8.01,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312526220115/d117982d8k.htm",
+     "accession": "0001193125-26-220115"
+    }
+   ]
   },
   {
    "ticker": "NTRA",
@@ -6857,7 +7248,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "CRSP",
@@ -7638,7 +8030,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-01-12",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526009880/crsp-20260112.htm",
+     "accession": "0001193125-26-009880"
+    }
+   ]
   },
   {
    "ticker": "MRNA",
@@ -8354,7 +8759,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-09-30",
+     "form": "8-K",
+     "item": "5.02,7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1682852/000119312526408289/d18337d8k.htm",
+     "accession": "0001193125-26-408289"
+    },
+    {
+     "date": "2026-03-05",
+     "form": "8-K",
+     "item": "1.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000047/mrna-20260303.htm",
+     "accession": "0001682852-26-000047"
+    }
+   ]
   },
   {
    "ticker": "JNJ",
@@ -9070,7 +9499,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "PFE",
@@ -9786,7 +10216,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-18",
+     "form": "8-K",
+     "item": "7.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000087/pfe-20260618.htm",
+     "accession": "0000078003-26-000087"
+    }
+   ]
   },
   {
    "ticker": "LLY",
@@ -10502,7 +10945,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "NVO",
@@ -11218,7 +11662,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "RXRX",
@@ -11934,7 +12379,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-10-15",
+     "form": "8-K",
+     "item": "1.01,2.02,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000128/rxrx-20261015.htm",
+     "accession": "0001601830-26-000128"
+    },
+    {
+     "date": "2026-09-21",
+     "form": "8-K",
+     "item": "1.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000112/rxrx-20260915.htm",
+     "accession": "0001601830-26-000112"
+    }
+   ]
   },
   {
    "ticker": "ISRG",
@@ -12650,7 +13119,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "TMO",
@@ -13366,7 +13836,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-02-12",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/97745/000114036126005014/ef20065513_8k.htm",
+     "accession": "0001140361-26-005014"
+    }
+   ]
   },
   {
    "ticker": "DHR",
@@ -14082,7 +14565,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-10-13",
+     "form": "8-K",
+     "item": "5.02,8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/313616/000031361626000193/dhr-20261009.htm",
+     "accession": "0000313616-26-000193"
+    },
+    {
+     "date": "2026-08-03",
+     "form": "8-K",
+     "item": "5.02,7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/313616/000119312526330652/d161342d8k.htm",
+     "accession": "0001193125-26-330652"
+    },
+    {
+     "date": "2026-04-29",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/313616/000119312526191608/d107133d8k.htm",
+     "accession": "0001193125-26-191608"
+    }
+   ]
   },
   {
    "ticker": "UNH",
@@ -14798,7 +15316,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-15",
+     "form": "8-K",
+     "item": "7.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000288/unh-20261215.htm",
+     "accession": "0000731766-26-000288"
+    }
+   ]
   },
   {
    "ticker": "MSFT",
@@ -15514,7 +16045,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-04",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm",
+     "accession": "0001193125-26-447173"
+    }
+   ]
   },
   {
    "ticker": "ORCL",
@@ -16230,7 +16774,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-04",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm",
+     "accession": "0001193125-26-447507"
+    },
+    {
+     "date": "2026-02-05",
+     "form": "8-K",
+     "item": "1.01,3.03,5.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526039344/d63638d8k.htm",
+     "accession": "0001193125-26-039344"
+    },
+    {
+     "date": "2026-02-04",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526037840/d23732d8k.htm",
+     "accession": "0001193125-26-037840"
+    }
+   ]
   },
   {
    "ticker": "BABA",
@@ -16946,7 +17525,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "SHOP",
@@ -17662,7 +18242,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "SPOT",
@@ -18378,7 +18959,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-10-22",
+     "form": "6-K",
+     "item": null,
+     "kind": "business",
+     "label": "계약·사업 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026066889/spot-20260930x6xk.htm",
+     "accession": "0001628280-26-066889"
+    },
+    {
+     "date": "2026-08-04",
+     "form": "6-K",
+     "item": null,
+     "kind": "business",
+     "label": "계약·사업 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026052543/spot-20260630x6xk.htm",
+     "accession": "0001628280-26-052543"
+    }
+   ]
   },
   {
    "ticker": "CRWV",
@@ -19094,7 +19699,97 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-14",
+     "form": "8-K",
+     "item": "1.01,2.03,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm",
+     "accession": "0001769628-26-000496"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm",
+     "accession": "0001769628-26-000490"
+    },
+    {
+     "date": "2026-09-17",
+     "form": "8-K",
+     "item": "7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000429/crwv-20260917.htm",
+     "accession": "0001769628-26-000429"
+    },
+    {
+     "date": "2026-08-10",
+     "form": "8-K",
+     "item": "1.01,2.03,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000357/crwv-20260807.htm",
+     "accession": "0001769628-26-000357"
+    },
+    {
+     "date": "2026-06-18",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000291/crwv-20260618.htm",
+     "accession": "0001769628-26-000291"
+    },
+    {
+     "date": "2026-05-18",
+     "form": "8-K",
+     "item": "1.01,2.03,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000236/crwv-20260515.htm",
+     "accession": "0001769628-26-000236"
+    },
+    {
+     "date": "2026-04-21",
+     "form": "8-K",
+     "item": "1.01,2.03,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000183/crwv-20260416.htm",
+     "accession": "0001769628-26-000183"
+    },
+    {
+     "date": "2026-04-14",
+     "form": "8-K",
+     "item": "1.01,2.03,3.02,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000164/crwv-20260409.htm",
+     "accession": "0001769628-26-000164"
+    }
+   ]
   },
   {
    "ticker": "NBIS",
@@ -19874,7 +20569,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-10-22",
+     "form": "6-K",
+     "item": null,
+     "kind": "business",
+     "label": "계약·사업 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926117978/tm2628078d1_6k.htm",
+     "accession": "0001104659-26-117978"
+    }
+   ]
   },
   {
    "ticker": "IREN",
@@ -20656,7 +21364,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-01",
+     "form": "8-K",
+     "item": "1.01,2.03",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126023427/ef20075181_8k.htm",
+     "accession": "0001140361-26-023427"
+    },
+    {
+     "date": "2026-05-26",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $1.6B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000030/iren-20260519.htm",
+     "accession": "0001878848-26-000030"
+    },
+    {
+     "date": "2026-03-04",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126007905/ny20064909x3_8k.htm",
+     "accession": "0001140361-26-007905"
+    }
+   ]
   },
   {
    "ticker": "SMCI",
@@ -21372,7 +22115,53 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-15",
+     "form": "8-K",
+     "item": "1.01,3.03,5.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000119312526270430/d151436d8k.htm",
+     "accession": "0001193125-26-270430"
+    },
+    {
+     "date": "2026-06-12",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000119312526269703/d45696d8k.htm",
+     "accession": "0001193125-26-269703"
+    },
+    {
+     "date": "2026-01-26",
+     "form": "8-K",
+     "item": "1.01,5.08,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000004/smci-20260121.htm",
+     "accession": "0001375365-26-000004"
+    },
+    {
+     "date": "2026-01-02",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000001/smci-20251229.htm",
+     "accession": "0001375365-26-000001"
+    }
+   ]
   },
   {
    "ticker": "VRT",
@@ -22088,7 +22877,53 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-10-27",
+     "form": "8-K",
+     "item": "2.01,7.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "공시 금액 $1.4B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026067393/vrt-20261027.htm",
+     "accession": "0001628280-26-067393"
+    },
+    {
+     "date": "2026-09-24",
+     "form": "8-K",
+     "item": "7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026063311/vrt-20260924.htm",
+     "accession": "0001628280-26-063311"
+    },
+    {
+     "date": "2026-09-02",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $1.4B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1674101/000119312526379306/d472406d8k.htm",
+     "accession": "0001193125-26-379306"
+    },
+    {
+     "date": "2026-03-03",
+     "form": "8-K",
+     "item": "1.01,1.02,2.03,7.01,8.01,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1674101/000119312526088484/d105148d8k.htm",
+     "accession": "0001193125-26-088484"
+    }
+   ]
   },
   {
    "ticker": "PLTR",
@@ -22804,7 +23639,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "APP",
@@ -23582,7 +24418,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-16",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm",
+     "accession": "0001193125-26-498548"
+    }
+   ]
   },
   {
    "ticker": "BBAI",
@@ -24363,7 +25212,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-07-31",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1836981/000119312526328866/d104731d8k.htm",
+     "accession": "0001193125-26-328866"
+    }
+   ]
   },
   {
    "ticker": "CRM",
@@ -25141,7 +26003,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-10-20",
+     "form": "8-K",
+     "item": "7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526425881/d516983d8k.htm",
+     "accession": "0001193125-26-425881"
+    },
+    {
+     "date": "2026-03-12",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526104282/d887348d8k.htm",
+     "accession": "0001193125-26-104282"
+    }
+   ]
   },
   {
    "ticker": "PGY",
@@ -25857,7 +26743,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-05-07",
+     "form": "8-K",
+     "item": "2.02,5.02,7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1883085/000188308526000027/pgy-20260507.htm",
+     "accession": "0001883085-26-000027"
+    }
+   ]
   },
   {
    "ticker": "AMD",
@@ -26573,7 +27472,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-02-24",
+     "form": "8-K",
+     "item": "1.01,3.02,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/amd-20260223.htm",
+     "accession": "0000002488-26-000045"
+    }
+   ]
   },
   {
    "ticker": "AVGO",
@@ -27351,7 +28263,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "MRVL",
@@ -28067,7 +28980,53 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-02",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1835632/000119312526442717/d352474d8k.htm",
+     "accession": "0001193125-26-442717"
+    },
+    {
+     "date": "2026-10-23",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $500M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1835632/000119312526430424/d147430d8k.htm",
+     "accession": "0001193125-26-430424"
+    },
+    {
+     "date": "2026-08-19",
+     "form": "8-K",
+     "item": "1.01,3.02,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/d412696d8k.htm",
+     "accession": "0001193125-26-356217"
+    },
+    {
+     "date": "2026-04-15",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1835632/000119312526157134/d123910d8k.htm",
+     "accession": "0001193125-26-157134"
+    }
+   ]
   },
   {
    "ticker": "TSM",
@@ -28783,7 +29742,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "ASML",
@@ -29499,7 +30459,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "SNPS",
@@ -30215,7 +31176,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-05-27",
+     "form": "8-K",
+     "item": "1.01,5.02,7.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526241920/d96543d8k.htm",
+     "accession": "0001193125-26-241920"
+    }
+   ]
   },
   {
    "ticker": "MU",
@@ -30931,7 +31905,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "ANET",
@@ -31647,7 +32622,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "CRDO",
@@ -32425,7 +33401,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-04-13",
+     "form": "8-K",
+     "item": "3.02,7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026024892/crdo-20260413.htm",
+     "accession": "0001628280-26-024892"
+    }
+   ]
   },
   {
    "ticker": "ALAB",
@@ -33141,7 +34130,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-02-10",
+     "form": "8-K",
+     "item": "1.01,3.02,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1736297/000110465926012606/tm265461d1_8k.htm",
+     "accession": "0001104659-26-012606"
+    }
+   ]
   },
   {
    "ticker": "APH",
@@ -33857,7 +34859,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-03-30",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926036361/tm2610090d1_8k.htm",
+     "accession": "0001104659-26-036361"
+    },
+    {
+     "date": "2026-03-24",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926033968/tm267510d9_8k.htm",
+     "accession": "0001104659-26-033968"
+    },
+    {
+     "date": "2026-01-12",
+     "form": "8-K",
+     "item": "2.01,7.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465926002737/tm262701d1_8k.htm",
+     "accession": "0001104659-26-002737"
+    }
+   ]
   },
   {
    "ticker": "COHR",
@@ -34573,7 +35610,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-03-02",
+     "form": "8-K",
+     "item": "3.02,7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $2.0B",
+     "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526084366/d42735d8k.htm",
+     "accession": "0001193125-26-084366"
+    }
+   ]
   },
   {
    "ticker": "AAOI",
@@ -35354,7 +36404,97 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-17",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1158114/000110465926129055/tm2629531d2_8k.htm",
+     "accession": "0001104659-26-129055"
+    },
+    {
+     "date": "2026-11-12",
+     "form": "8-K",
+     "item": "1.01,1.02,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008616/aaoi_8k.htm",
+     "accession": "0001683168-26-008616"
+    },
+    {
+     "date": "2026-09-15",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826007160/aaoi_8k.htm",
+     "accession": "0001683168-26-007160"
+    },
+    {
+     "date": "2026-09-10",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826007057/aaoi_8k.htm",
+     "accession": "0001683168-26-007057"
+    },
+    {
+     "date": "2026-09-01",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826006862/aaoi_8k.htm",
+     "accession": "0001683168-26-006862"
+    },
+    {
+     "date": "2026-08-24",
+     "form": "8-K",
+     "item": "1.01,5.02,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826006693/aaoi_8k.htm",
+     "accession": "0001683168-26-006693"
+    },
+    {
+     "date": "2026-08-21",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1158114/000110465926099688/tm2623389d2_8k.htm",
+     "accession": "0001104659-26-099688"
+    },
+    {
+     "date": "2026-07-01",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826005221/aaoi_8k.htm",
+     "accession": "0001683168-26-005221"
+    }
+   ]
   },
   {
    "ticker": "POET",
@@ -36134,7 +37274,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "GLW",
@@ -36850,7 +37991,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-09-11",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/24741/000119312526389321/d154232d8k.htm",
+     "accession": "0001193125-26-389321"
+    },
+    {
+     "date": "2026-05-06",
+     "form": "8-K",
+     "item": "3.02,7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $500M",
+     "url": "https://www.sec.gov/Archives/edgar/data/24741/000120677426000273/glw4631061-8k.htm",
+     "accession": "0001206774-26-000273"
+    }
+   ]
   },
   {
    "ticker": "FN",
@@ -37566,7 +38731,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-08-17",
+     "form": "8-K",
+     "item": "1.01,2.02,2.03,5.02,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1408710/000140871026000026/fn-20260811.htm",
+     "accession": "0001408710-26-000026"
+    }
+   ]
   },
   {
    "ticker": "INTC",
@@ -38347,7 +39525,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-08-12",
+     "form": "8-K",
+     "item": "7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312526346806/d117670d8k.htm",
+     "accession": "0001193125-26-346806"
+    },
+    {
+     "date": "2026-04-08",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $14.2B",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000072/intc-20260408.htm",
+     "accession": "0000050863-26-000072"
+    }
+   ]
   },
   {
    "ticker": "QCOM",
@@ -39063,7 +40265,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-07-31",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/804328/000110465926089234/tm2621612d2_8k.htm",
+     "accession": "0001104659-26-089234"
+    }
+   ]
   },
   {
    "ticker": "CEG",
@@ -39779,7 +40994,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-02",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868275/000110465926069482/tm2616531d1_8k.htm",
+     "accession": "0001104659-26-069482"
+    },
+    {
+     "date": "2026-01-15",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000009/ceg-20260115.htm",
+     "accession": "0001868275-26-000009"
+    },
+    {
+     "date": "2026-01-07",
+     "form": "8-K",
+     "item": "1.01,2.01,2.03,3.02,5.02,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868275/000110465926001780/tm2532248d1_8k.htm",
+     "accession": "0001104659-26-001780"
+    }
+   ]
   },
   {
    "ticker": "OKLO",
@@ -40561,7 +41811,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-17",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1849056/000184905626000055/oklo-20261111.htm",
+     "accession": "0001849056-26-000055"
+    },
+    {
+     "date": "2026-09-11",
+     "form": "8-K",
+     "item": "1.01,1.02,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1849056/000110465926106897/tm2625056d1_8k.htm",
+     "accession": "0001104659-26-106897"
+    },
+    {
+     "date": "2026-05-13",
+     "form": "8-K",
+     "item": "1.01,1.02,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1849056/000110465926060385/tm2614461d1_8k.htm",
+     "accession": "0001104659-26-060385"
+    }
+   ]
   },
   {
    "ticker": "CCJ",
@@ -41276,7 +42561,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-06",
+     "form": "6-K",
+     "item": null,
+     "kind": "business",
+     "label": "계약·사업 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312526451174/d58993d6k.htm",
+     "accession": "0001193125-26-451174"
+    }
+   ]
   },
   {
    "ticker": "NEE",
@@ -41991,7 +43289,53 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-05",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000084/nee-20261105.htm",
+     "accession": "0000753308-26-000084"
+    },
+    {
+     "date": "2026-09-14",
+     "form": "8-K",
+     "item": "7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/753308/000110465926107537/tm2625368d1_8k.htm",
+     "accession": "0001104659-26-107537"
+    },
+    {
+     "date": "2026-08-25",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/753308/000110465926100476/tm2623831d1_8k.htm",
+     "accession": "0001104659-26-100476"
+    },
+    {
+     "date": "2026-05-18",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/753308/000110465926063001/tm2614888d1_8k.htm",
+     "accession": "0001104659-26-063001"
+    }
+   ]
   },
   {
    "ticker": "FSLR",
@@ -42706,7 +44050,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $500M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000215/fslr-20261127.htm",
+     "accession": "0001274494-26-000215"
+    },
+    {
+     "date": "2026-02-19",
+     "form": "8-K",
+     "item": "1.01,1.02,2.03,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000016/fslr-20260213.htm",
+     "accession": "0001274494-26-000016"
+    }
+   ]
   },
   {
    "ticker": "NXT",
@@ -43421,7 +44789,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-05-28",
+     "form": "8-K",
+     "item": "3.02,7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $365M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1852131/000185213126000020/nxt-20260528.htm",
+     "accession": "0001852131-26-000020"
+    }
+   ]
   },
   {
    "ticker": "RUN",
@@ -44136,7 +45517,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "ORA",
@@ -44851,7 +46233,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-10",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1296445/000121390026128164/ea0315026-8k_ormat.htm",
+     "accession": "0001213900-26-128164"
+    },
+    {
+     "date": "2026-12-02",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $290M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1296445/000143774926038675/ora20261202_8k.htm",
+     "accession": "0001437749-26-038675"
+    }
+   ]
   },
   {
    "ticker": "BE",
@@ -45566,7 +46972,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-04-13",
+     "form": "8-K",
+     "item": "1.01,3.02,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1664703/000162828026024896/be-20260413.htm",
+     "accession": "0001628280-26-024896"
+    }
+   ]
   },
   {
    "ticker": "FLNC",
@@ -46281,7 +47700,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-02",
+     "form": "8-K",
+     "item": "5.02,7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868941/000110465926120941/tm2628729d1_8k.htm",
+     "accession": "0001104659-26-120941"
+    },
+    {
+     "date": "2026-09-01",
+     "form": "8-K",
+     "item": "5.02,8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868941/000186894126000037/flnc-20260827.htm",
+     "accession": "0001868941-26-000037"
+    },
+    {
+     "date": "2026-05-15",
+     "form": "8-K",
+     "item": "3.02,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868941/000110465926062654/tm2614667d1_8k.htm",
+     "accession": "0001104659-26-062654"
+    }
+   ]
   },
   {
    "ticker": "GEV",
@@ -46996,7 +48450,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-02-04",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1996810/000114036126003735/ef20064707_8k.htm",
+     "accession": "0001140361-26-003735"
+    }
+   ]
   },
   {
    "ticker": "ETN",
@@ -47711,7 +49178,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-11",
+     "form": "8-K",
+     "item": "7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551182/000095014226001733/eh260792115_8k.htm",
+     "accession": "0000950142-26-001733"
+    },
+    {
+     "date": "2026-03-10",
+     "form": "8-K",
+     "item": "1.02,2.03,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551182/000114036126008836/ef20067414_8k.htm",
+     "accession": "0001140361-26-008836"
+    }
+   ]
   },
   {
    "ticker": "CVX",
@@ -48426,7 +49917,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "OXY",
@@ -49141,7 +50633,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-01-02",
+     "form": "8-K",
+     "item": "2.01,7.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "공시 금액 $9.7B",
+     "url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026000153/oxy-20260102.htm",
+     "accession": "0001628280-26-000153"
+    }
+   ]
   },
   {
    "ticker": "EQT",
@@ -49856,7 +51361,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-10-26",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/33213/000121390026112242/ea0309601-8k425_eqtcorp.htm",
+     "accession": "0001213900-26-112242"
+    },
+    {
+     "date": "2026-10-07",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/33213/000110465926114364/tm2627066d1_8k.htm",
+     "accession": "0001104659-26-114364"
+    }
+   ]
   },
   {
    "ticker": "RBRK",
@@ -50571,7 +52100,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "FTNT",
@@ -51286,7 +52816,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "PANW",
@@ -52001,7 +53532,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-18",
+     "form": "8-K",
+     "item": "2.02,3.02,7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $4.5B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/panw-20261117.htm",
+     "accession": "0001327567-26-000030"
+    },
+    {
+     "date": "2026-04-13",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526151637/d49517d8k.htm",
+     "accession": "0001193125-26-151637"
+    },
+    {
+     "date": "2026-02-11",
+     "form": "8-K",
+     "item": "1.01,2.03,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526045600/d40626d8k.htm",
+     "accession": "0001193125-26-045600"
+    }
+   ]
   },
   {
    "ticker": "CRWD",
@@ -52716,7 +54282,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-23",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_8k.htm",
+     "accession": "0001104659-26-130785"
+    }
+   ]
   },
   {
    "ticker": "META",
@@ -53431,7 +55010,64 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-12",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526458525/d177728d8k.htm",
+     "accession": "0001193125-26-458525"
+    },
+    {
+     "date": "2026-11-05",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450074/d166273d8k.htm",
+     "accession": "0001193125-26-450074"
+    },
+    {
+     "date": "2026-10-29",
+     "form": "8-K",
+     "item": "1.01,3.03,5.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm",
+     "accession": "0001193125-26-438017"
+    },
+    {
+     "date": "2026-10-21",
+     "form": "8-K",
+     "item": "1.01,2.02,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-20261019.htm",
+     "accession": "0001628280-26-066700"
+    },
+    {
+     "date": "2026-05-04",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526204128/d134616d8k.htm",
+     "accession": "0001193125-26-204128"
+    }
+   ]
   },
   {
    "ticker": "AMZN",
@@ -54146,7 +55782,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-04-14",
+     "form": "8-K",
+     "item": "7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926042880/tm2611746d1_8k.htm",
+     "accession": "0001104659-26-042880"
+    },
+    {
+     "date": "2026-02-27",
+     "form": "8-K",
+     "item": "1.01,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_8k.htm",
+     "accession": "0001104659-26-021050"
+    }
+   ]
   },
   {
    "ticker": "GOOG",
@@ -54861,7 +56521,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-05",
+     "form": "8-K",
+     "item": "1.01,3.03,5.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526259830/d36818d8k.htm",
+     "accession": "0001193125-26-259830"
+    },
+    {
+     "date": "2026-06-04",
+     "form": "8-K",
+     "item": "1.01,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526257724/d83560d8k.htm",
+     "accession": "0001193125-26-257724"
+    }
+   ]
   },
   {
    "ticker": "AAPL",
@@ -55576,7 +57260,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "XNDU",
@@ -56292,7 +57977,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-05-21",
+     "form": "6-K",
+     "item": null,
+     "kind": "business",
+     "label": "계약·사업 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/2097163/000121390026059832/ea0291791-6k_xanadu.htm",
+     "accession": "0001213900-26-059832"
+    }
+   ]
   },
   {
    "ticker": "INFQ",
@@ -57008,7 +58706,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-22",
+     "form": "8-K",
+     "item": "7.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/2007825/000162828026080778/infq-20261222.htm",
+     "accession": "0001628280-26-080778"
+    },
+    {
+     "date": "2026-02-17",
+     "form": "8-K",
+     "item": "1.01,2.01,3.02,3.03,5.01,5.02,5.03,5.05,5.06,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $126M",
+     "url": "https://www.sec.gov/Archives/edgar/data/2007825/000119312526053097/d900344d8k.htm",
+     "accession": "0001193125-26-053097"
+    },
+    {
+     "date": "2026-02-12",
+     "form": "8-K",
+     "item": "5.07,7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/2007825/000119312526048986/d104917d8k.htm",
+     "accession": "0001193125-26-048986"
+    }
+   ]
   },
   {
    "ticker": "ARQQ",
@@ -57723,7 +59456,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "QUBT",
@@ -58504,7 +60238,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-23",
+     "form": "8-K",
+     "item": "1.01,2.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $68M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026070872/ea0295466-8k_quantum.htm",
+     "accession": "0001213900-26-070872"
+    },
+    {
+     "date": "2026-04-17",
+     "form": "8-K/A",
+     "item": "2.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026045225/ea0286749-8ka1_quantum.htm",
+     "accession": "0001213900-26-045225"
+    },
+    {
+     "date": "2026-02-03",
+     "form": "8-K",
+     "item": "2.01,7.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026011452/ea0275383-8k_quantum.htm",
+     "accession": "0001213900-26-011452"
+    }
+   ]
   },
   {
    "ticker": "QBTS",
@@ -59284,7 +61053,64 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-16",
+     "form": "8-K",
+     "item": "7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000196/qbts-20261216.htm",
+     "accession": "0001907982-26-000196"
+    },
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "item": "7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000194/qbts-20261204.htm",
+     "accession": "0001907982-26-000194"
+    },
+    {
+     "date": "2026-09-09",
+     "form": "8-K/A",
+     "item": "1.01,3.02,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000144/qbts-20260904.htm",
+     "accession": "0001907982-26-000144"
+    },
+    {
+     "date": "2026-09-08",
+     "form": "8-K",
+     "item": "1.01,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000141/qbts-20260904.htm",
+     "accession": "0001907982-26-000141"
+    },
+    {
+     "date": "2026-01-07",
+     "form": "8-K",
+     "item": "1.01,3.02,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000010/qbts-20260106.htm",
+     "accession": "0001907982-26-000010"
+    }
+   ]
   },
   {
    "ticker": "RGTI",
@@ -60066,7 +61892,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-09-08",
+     "form": "8-K",
+     "item": "1.01,3.02,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $100M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926105662/tm2624940d1_8k.htm",
+     "accession": "0001104659-26-105662"
+    },
+    {
+     "date": "2026-04-21",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926045994/tm2612288d1_8k.htm",
+     "accession": "0001104659-26-045994"
+    }
+   ]
   },
   {
    "ticker": "LAES",
@@ -60781,7 +62631,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-17",
+     "form": "6-K",
+     "item": null,
+     "kind": "business",
+     "label": "계약·사업 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1951222/000121390026130319/ea0315741-6k_sealsq.htm",
+     "accession": "0001213900-26-130319"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "6-K",
+     "item": null,
+     "kind": "business",
+     "label": "계약·사업 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $50M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1951222/000121390026128070/ea0314731-6k_sealsq.htm",
+     "accession": "0001213900-26-128070"
+    },
+    {
+     "date": "2026-12-04",
+     "form": "6-K",
+     "item": null,
+     "kind": "business",
+     "label": "계약·사업 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1951222/000121390026126690/ea0314523-6k_sealsq.htm",
+     "accession": "0001213900-26-126690"
+    }
+   ]
   },
   {
    "ticker": "IBM",
@@ -61496,7 +63381,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "WULF",
@@ -62279,7 +64165,64 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-16",
+     "form": "8-K",
+     "item": "7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm",
+     "accession": "0001628280-26-079803"
+    },
+    {
+     "date": "2026-11-04",
+     "form": "8-K",
+     "item": "1.01,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm",
+     "accession": "0001628280-26-069810"
+    },
+    {
+     "date": "2026-04-16",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465926044387/tm2611661d9_8k.htm",
+     "accession": "0001104659-26-044387"
+    },
+    {
+     "date": "2026-03-16",
+     "form": "8-K",
+     "item": "1.01,2.03,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000095014226000720/eh260751501_8k.htm",
+     "accession": "0000950142-26-000720"
+    },
+    {
+     "date": "2025-12-29",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925124839/tm2534384d1_8k.htm",
+     "accession": "0001104659-25-124839"
+    }
+   ]
   },
   {
    "ticker": "HUT",
@@ -62994,7 +64937,53 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-01",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $25M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm",
+     "accession": "0001104659-26-133026"
+    },
+    {
+     "date": "2026-06-10",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926071952/tm2617190d1_8k.htm",
+     "accession": "0001104659-26-071952"
+    },
+    {
+     "date": "2026-05-01",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926053247/tm2613163d1_8k.htm",
+     "accession": "0001104659-26-053247"
+    },
+    {
+     "date": "2025-12-31",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465925125613/hut-20251222x8k.htm",
+     "accession": "0001104659-25-125613"
+    }
+   ]
   },
   {
    "ticker": "MARA",
@@ -63777,7 +65766,86 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-30",
+     "form": "8-K",
+     "item": "1.01,2.01,2.03,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $1.5B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226003169/eh260859260_8k.htm",
+     "accession": "0000950142-26-003169"
+    },
+    {
+     "date": "2026-11-17",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $1.5B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226003100/eh260856708_8k.htm",
+     "accession": "0000950142-26-003100"
+    },
+    {
+     "date": "2026-11-16",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $1.5B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226003046/eh260855638_8k.htm",
+     "accession": "0000950142-26-003046"
+    },
+    {
+     "date": "2026-09-25",
+     "form": "8-K",
+     "item": "1.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $600M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226002607/eh260835247_8k.htm",
+     "accession": "0000950142-26-002607"
+    },
+    {
+     "date": "2026-07-09",
+     "form": "8-K",
+     "item": "1.01,2.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $600M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226002012/eh260804074_8k.htm",
+     "accession": "0000950142-26-002012"
+    },
+    {
+     "date": "2026-04-30",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1507605/000119312526193982/d54802d8k.htm",
+     "accession": "0001193125-26-193982"
+    },
+    {
+     "date": "2026-02-26",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226000532/eh260744046_8k.htm",
+     "accession": "0000950142-26-000532"
+    }
+   ]
   },
   {
    "ticker": "CIFR",
@@ -64559,7 +66627,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-15",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326008994/dp248453_8k.htm",
+     "accession": "0000950103-26-008994"
+    },
+    {
+     "date": "2026-03-25",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326004609/dp244113_8k.htm",
+     "accession": "0000950103-26-004609"
+    },
+    {
+     "date": "2026-02-11",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326001966/dp241421_8k.htm",
+     "accession": "0000950103-26-001966"
+    }
+   ]
   },
   {
    "ticker": "COIN",
@@ -65333,7 +67436,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "CRCL",
@@ -66109,7 +68213,64 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-12-22",
+     "form": "8-K",
+     "item": "3.02,7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000331/crcl-20261222.htm",
+     "accession": "0001876042-26-000331"
+    },
+    {
+     "date": "2026-09-22",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $100M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000276/crcl-20260917.htm",
+     "accession": "0001876042-26-000276"
+    },
+    {
+     "date": "2026-09-08",
+     "form": "8-K",
+     "item": "1.01,3.02,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000267/crcl-20260904.htm",
+     "accession": "0001876042-26-000267"
+    },
+    {
+     "date": "2026-07-02",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $3.0B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000205/crcl-20260629.htm",
+     "accession": "0001876042-26-000205"
+    },
+    {
+     "date": "2026-05-11",
+     "form": "8-K",
+     "item": "2.02,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $3.0B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000148/crcl-20260511.htm",
+     "accession": "0001876042-26-000148"
+    }
+   ]
   },
   {
    "ticker": "MSTR",
@@ -66886,7 +69047,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-03-23",
+     "form": "8-K",
+     "item": "1.01,1.02,5.03,8.01,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526118810/d93392d8k.htm",
+     "accession": "0001193125-26-118810"
+    }
+   ]
   },
   {
    "ticker": "NU",
@@ -67601,7 +69775,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-12",
+     "form": "6-K",
+     "item": null,
+     "kind": "business",
+     "label": "계약·사업 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1691493/000129281426005272/nufs3q26_6k.htm",
+     "accession": "0001292814-26-005272"
+    }
+   ]
   },
   {
    "ticker": "HOOD",
@@ -68316,7 +70503,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-03-24",
+     "form": "8-K",
+     "item": "1.01,2.03,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000045/hood-20260320.htm",
+     "accession": "0001783879-26-000045"
+    }
+   ]
   },
   {
    "ticker": "SOFI",
@@ -69031,7 +71231,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "TSLA",
@@ -69746,7 +71947,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "RTX",
@@ -70461,7 +72663,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "LMT",
@@ -71176,7 +73379,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "BA",
@@ -71891,7 +74095,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "GE",
@@ -72606,7 +74811,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "AVAV",
@@ -73321,7 +75527,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-08-07",
+     "form": "8-K",
+     "item": "5.02,7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926092413/tm2622497d1_8k.htm",
+     "accession": "0001104659-26-092413"
+    }
+   ]
   },
   {
    "ticker": "ONDS",
@@ -74036,7 +76255,97 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-09-14",
+     "form": "8-K",
+     "item": "1.01,2.01,3.02,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $105M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026099531/ea0304980-8k_ondas.htm",
+     "accession": "0001213900-26-099531"
+    },
+    {
+     "date": "2026-08-10",
+     "form": "8-K",
+     "item": "2.01,3.02,8.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1646188/000119312526341399/onds-20260810.htm",
+     "accession": "0001193125-26-341399"
+    },
+    {
+     "date": "2026-07-06",
+     "form": "8-K",
+     "item": "1.01,2.01,3.02,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026075227/ea0296702-8k_ondas.htm",
+     "accession": "0001213900-26-075227"
+    },
+    {
+     "date": "2026-05-21",
+     "form": "8-K",
+     "item": "2.01,3.02,7.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026059869/ea0291809-8k_ondas.htm",
+     "accession": "0001213900-26-059869"
+    },
+    {
+     "date": "2026-05-18",
+     "form": "8-K",
+     "item": "1.01,3.02,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026058161/ea0291248-8k_ondas.htm",
+     "accession": "0001213900-26-058161"
+    },
+    {
+     "date": "2026-04-24",
+     "form": "8-K",
+     "item": "2.01,3.02,8.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026047289/ea0286979-8k_ondas.htm",
+     "accession": "0001213900-26-047289"
+    },
+    {
+     "date": "2026-04-01",
+     "form": "8-K",
+     "item": "2.01,3.02,8.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026038053/ea0284326-8k_ondas.htm",
+     "accession": "0001213900-26-038053"
+    },
+    {
+     "date": "2026-03-23",
+     "form": "8-K",
+     "item": "1.01,3.02,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026032684/ea0282923-8k_ondas.htm",
+     "accession": "0001213900-26-032684"
+    }
+   ]
   },
   {
    "ticker": "RCAT",
@@ -74813,7 +77122,75 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-10-23",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/748268/000149315226048228/form8-k.htm",
+     "accession": "0001493152-26-048228"
+    },
+    {
+     "date": "2026-05-20",
+     "form": "8-K",
+     "item": "2.01,3.02,7.01,9.01",
+     "kind": "acquisition",
+     "label": "인수 완료",
+     "tone": "neutral",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/748268/000110465926064095/tm2615163d1_8k.htm",
+     "accession": "0001104659-26-064095"
+    },
+    {
+     "date": "2026-05-18",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/748268/000110465926063175/tm2614920d1_8k.htm",
+     "accession": "0001104659-26-063175"
+    },
+    {
+     "date": "2026-05-14",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/748268/000110465926061333/tm2614279d7_8k.htm",
+     "accession": "0001104659-26-061333"
+    },
+    {
+     "date": "2026-05-11",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "공시 금액 $10M",
+     "url": "https://www.sec.gov/Archives/edgar/data/748268/000149315226022095/form8-k.htm",
+     "accession": "0001493152-26-022095"
+    },
+    {
+     "date": "2026-03-31",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/748268/000162828026022154/rcat-20260330.htm",
+     "accession": "0001628280-26-022154"
+    }
+   ]
   },
   {
    "ticker": "RDW",
@@ -75593,7 +77970,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-09",
+     "form": "8-K",
+     "item": "1.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $500M",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000078/rdw-20260609.htm",
+     "accession": "0001819810-26-000078"
+    },
+    {
+     "date": "2026-02-26",
+     "form": "8-K/A",
+     "item": "1.01,1.02,2.02,2.03,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000019/rdw-20260220.htm",
+     "accession": "0001819810-26-000019"
+    },
+    {
+     "date": "2026-02-25",
+     "form": "8-K",
+     "item": "1.01,1.02,2.02,2.03,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000017/rdw-20260220.htm",
+     "accession": "0001819810-26-000017"
+    }
+   ]
   },
   {
    "ticker": "ASTS",
@@ -76374,7 +78786,53 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-18",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226053080/form8-k.htm",
+     "accession": "0001493152-26-053080"
+    },
+    {
+     "date": "2026-11-17",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226052865/form8-k.htm",
+     "accession": "0001493152-26-052865"
+    },
+    {
+     "date": "2026-07-20",
+     "form": "8-K",
+     "item": "1.01,2.03,3.02,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226033912/form8-k.htm",
+     "accession": "0001493152-26-033912"
+    },
+    {
+     "date": "2026-02-17",
+     "form": "8-K",
+     "item": "1.01,2.03,3.02,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226007126/form8-k.htm",
+     "accession": "0001493152-26-007126"
+    }
+   ]
   },
   {
    "ticker": "UPS",
@@ -77089,7 +79547,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-08-18",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1090727/000110465926098351/tm2622353d8_8k.htm",
+     "accession": "0001104659-26-098351"
+    },
+    {
+     "date": "2026-08-12",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1090727/000110465926094502/tm2622353d5_8k.htm",
+     "accession": "0001104659-26-094502"
+    }
+   ]
   },
   {
    "ticker": "NEM",
@@ -77804,7 +80286,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-08-13",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1164727/000110465926095968/tm2623048d1_8k.htm",
+     "accession": "0001104659-26-095968"
+    }
+   ]
   },
   {
    "ticker": "MCD",
@@ -78519,7 +81014,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "O",
@@ -79234,7 +81730,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-07-13",
+     "form": "8-K",
+     "item": "1.01,1.02,2.03,8.01,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/726728/000110465926083103/tm2619513d3_8k.htm",
+     "accession": "0001104659-26-083103"
+    }
+   ]
   },
   {
    "ticker": "PEP",
@@ -79949,7 +82458,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "MA",
@@ -80664,7 +83174,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-08",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000119312526261669/d128075d8k.htm",
+     "accession": "0001193125-26-261669"
+    }
+   ]
   },
   {
    "ticker": "MS",
@@ -81379,7 +83902,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "NFLX",
@@ -82094,7 +84618,31 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-02-27",
+     "form": "8-K",
+     "item": "1.02",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312526082247/d120618d8k.htm",
+     "accession": "0001193125-26-082247"
+    },
+    {
+     "date": "2026-01-20",
+     "form": "8-K",
+     "item": "1.01,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312526015951/d37713d8k.htm",
+     "accession": "0001193125-26-015951"
+    }
+   ]
   },
   {
    "ticker": "CROX",
@@ -82809,7 +85357,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "BAC",
@@ -83524,7 +86073,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "UBER",
@@ -84239,7 +86789,42 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-09-15",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000486/e26383_uber-8k.htm",
+     "accession": "0001552781-26-000486"
+    },
+    {
+     "date": "2026-07-16",
+     "form": "8-K",
+     "item": "1.01,2.03,7.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000382/e26302_uber-8k.htm",
+     "accession": "0001552781-26-000382"
+    },
+    {
+     "date": "2026-02-09",
+     "form": "8-K",
+     "item": "7.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000043/e26049_uber-8k.htm",
+     "accession": "0001552781-26-000043"
+    }
+   ]
   },
   {
    "ticker": "MNST",
@@ -84954,7 +87539,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "GS",
@@ -85669,7 +88255,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "COST",
@@ -86384,7 +88971,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "STX",
@@ -87099,7 +89687,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "AXP",
@@ -87814,7 +90403,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "SBUX",
@@ -88529,7 +91119,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "V",
@@ -89244,7 +91835,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-05-12",
+     "form": "8-K",
+     "item": "1.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000119312526219432/d64238d8k.htm",
+     "accession": "0001193125-26-219432"
+    }
+   ]
   },
   {
    "ticker": "KO",
@@ -89959,7 +92563,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "AEM",
@@ -90674,7 +93279,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "B",
@@ -91389,7 +93995,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "DE",
@@ -92104,7 +94711,20 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-07-15",
+     "form": "8-K",
+     "item": "8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926083910/de-20260710x8k.htm",
+     "accession": "0001104659-26-083910"
+    }
+   ]
   },
   {
    "ticker": "MP",
@@ -92819,7 +95439,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "HUBB",
@@ -93534,7 +96155,53 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-06-09",
+     "form": "8-K",
+     "item": "7.01,8.01,9.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/48898/000119312526263819/d143835d8k.htm",
+     "accession": "0001193125-26-263819"
+    },
+    {
+     "date": "2026-06-08",
+     "form": "8-K",
+     "item": "1.01,2.03,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/48898/000119312526261758/d103727d8k.htm",
+     "accession": "0001193125-26-261758"
+    },
+    {
+     "date": "2026-05-15",
+     "form": "8-K",
+     "item": "1.01,2.03,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/48898/000119312526227142/d147999d8k.htm",
+     "accession": "0001193125-26-227142"
+    },
+    {
+     "date": "2026-05-04",
+     "form": "8-K",
+     "item": "1.01,7.01,8.01,9.01",
+     "kind": "contract",
+     "label": "계약 체결",
+     "tone": "positive",
+     "scale": "공시 금액 $3.0B",
+     "url": "https://www.sec.gov/Archives/edgar/data/48898/000119312526204099/d133302d8k.htm",
+     "accession": "0001193125-26-204099"
+    }
+   ]
   },
   {
    "ticker": "CRS",
@@ -94249,7 +96916,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "BHP",
@@ -94964,7 +97632,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "XYL",
@@ -95679,7 +98348,8 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": []
   },
   {
    "ticker": "FCX",
@@ -96394,7 +99064,53 @@
    ],
    "asOf": "2026-12-24T00:00:00.000Z",
    "ok": true,
-   "error": null
+   "error": null,
+   "businessSignals": [
+    {
+     "date": "2026-11-24",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000055/fcx-20261124.htm",
+     "accession": "0000831259-26-000055"
+    },
+    {
+     "date": "2026-11-18",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000053/fcx-20261117.htm",
+     "accession": "0000831259-26-000053"
+    },
+    {
+     "date": "2026-11-16",
+     "form": "8-K",
+     "item": "8.01",
+     "kind": "order",
+     "label": "계약·수주 공시",
+     "tone": "positive",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/831259/000119312526462249/d161102d8k.htm",
+     "accession": "0001193125-26-462249"
+    },
+    {
+     "date": "2026-05-20",
+     "form": "8-K",
+     "item": "1.01,1.02,2.03,9.01",
+     "kind": "termination",
+     "label": "계약 해지",
+     "tone": "negative",
+     "scale": "규모 비공개",
+     "url": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000027/fcx-20260514.htm",
+     "accession": "0000831259-26-000027"
+    }
+   ]
   }
  ],
  "dataMeta": {
@@ -96403,6 +99119,11 @@
   "pricedCount": 132,
   "qualityCount": 27,
   "totalCount": 132,
-  "failures": []
+  "failures": [],
+  "signalRecentCount": 39,
+  "signalStockCount": 86,
+  "signalCheckedCount": 132,
+  "signalFailures": [],
+  "signalUpdatedAt": "2026-12-26T10:36:45.000Z"
  }
 }

@@ -10,19 +10,24 @@ Yahoo Finance 일봉 + SEC EDGAR 재무로 data.json을 재생성한다.
     python3 update_data.py --offline-test   # 네트워크 없이 순수 함수 검증
     python3 update_data.py --skip-quality   # 가격/점수만 갱신
     python3 update_data.py --quality-limit 30
+    python3 update_data.py --signals-only   # 계약·수주 신호만 갱신
 
 설계 원칙:
 - 종목 하나가 실패해도 전체가 죽지 않는다. 실패 종목은 이전 data.json 값을
   유지하고 dataMeta.failures에 기록한다 (VST/SPCX 등).
 - 점수 산식은 기존 Space판과 동일하다 (아래 METHODOLOGY 참조).
 - 기업 품질(quality)과 데이터 신뢰도(reliability)는 별개 축이다.
+- 계약·수주·사업 변화 신호(businessSignals)는 심리/품질 점수에 섞지 않는다.
+  SEC 공시(8-K/6-K) 기준 위성 배지·타임라인으로만 따로 표시한다.
 """
 from __future__ import annotations
 
 import argparse
+import html as html_lib
 import json
 import math
 import os
+import re
 import statistics
 import sys
 import time
@@ -39,7 +44,8 @@ except ImportError:  # pragma: no cover
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO_URL_TEMPLATE = "https://images.financialmodelingprep.com/symbol/{ticker}.png"
 # SEC fair-access 정책상 연락 가능한 식별자가 필요하다. 실제 연락처로 교체할 것.
-SEC_USER_AGENT = "StockUniverse admin@lever-point.github.io"
+# (github.io가 들어간 UA는 SEC가 403으로 막는 것을 2026-12-26 확인)
+SEC_USER_AGENT = "Stock Universe Research admin@lever-point.io"
 YAHOO_USER_AGENT = "Mozilla/5.0 (compatible; StockUniverse/1.0; +https://lever-point.github.io)"
 
 METHODOLOGY = {
@@ -77,7 +83,17 @@ METHODOLOGY = {
         "highlights로 보여준다. 후보 종목을 우선하고 평가가 7일 이상 지난 종목을 돌아가며 갱신한다."
     ),
     "reliability": "가격 이력 일수, 재무 평가 여부/기간, 갱신 성공 여부로 매기는 데이터 신뢰도. 기업 품질과 별개다.",
-    "sources": ["Yahoo Finance chart API (일봉/거래량)", "SEC EDGAR (company_tickers, companyfacts)"],
+    "businessSignals": (
+        "계약·수주·사업 변화 신호는 SEC EDGAR 공시 기준이다: 8-K Item 1.01(계약 체결)·"
+        "1.02(계약 해지)·2.01(인수 완료), 8.01/7.01은 계약·수주 키워드로 거른 것만, "
+        "외국 기업은 6-K에서 같은 기준으로 수집한다(신용·대출 약정만인 공시는 제외). "
+        "심리·품질 점수와 후보 판정에는 "
+        "섞지 않고 최근 90일 신호만 행성 위성 배지로, 최근 1년 기록은 상세 타임라인으로 "
+        "보여준다. 보도자료로만 발표하고 SEC에 내지 않은 계약은 잡히지 않으며, "
+        "규모가 공시되지 않으면 '규모 비공개'로 표시하고 추정하지 않는다."
+    ),
+    "sources": ["Yahoo Finance chart API (일봉/거래량)",
+                "SEC EDGAR (company_tickers, companyfacts, submissions 8-K/6-K)"],
     "disclaimer": "정보 제공용이며 투자 권유·추천이 아니다. 점수는 과거 가격·공시 기반 휴리스틱이다.",
 }
 
@@ -140,6 +156,211 @@ def blend(stock_score, sector_score):
     if stock_score is None or sector_score is None:
         return None
     return r1(stock_score * 0.8 + sector_score * 0.2)
+
+
+# ------------------------------------------------- 계약·수주·사업 변화 신호
+# 심리/품질 점수에 섞지 않는 별도 축. SEC 공시(8-K/6-K)만 쓴다.
+SIGNAL_RECENT_DAYS = 90     # 위성 배지가 붙는 기간
+SIGNAL_HISTORY_DAYS = 365   # 상세 타임라인에 남는 기간
+SIGNAL_MAX_PER_STOCK = 8
+SIGNAL_MAX_DOC_FETCHES = 6   # 종목당 원문 확인 상한 (SEC 요청량 제한)
+
+# 8-K Item → (kind, 라벨, tone). 우선순위는 해지 > 체결 > 인수.
+SIGNAL_ITEMS = [
+    ("1.02", "termination", "계약 해지", "negative"),
+    ("1.01", "contract", "계약 체결", "positive"),
+    ("2.01", "acquisition", "인수 완료", "neutral"),
+]
+# 8-K 7.01/8.01·6-K는 원문에 강한 계약·수주 표현이 있을 때만 신호로 인정한다.
+# (실적 보도자료에 흔한 'agreement' 한 단어만으로는 인정하지 않는다)
+SIGNAL_KEYWORD_PATTERNS = [
+    r"entered into (?:a |an |the )?(?:definitive |material )?(?:\w+ ){0,3}agreement",
+    r"awarded (?:a |an |the )?(?:[\w$.,]+ ){0,4}(?:contract|order|award)",
+    r"(?:contract|order) award",
+    r"purchase order",
+    r"supply agreement",
+    r"master (?:services|supply) agreement",
+    r"statement of work",
+    r"collaboration agreement",
+    r"partnership agreement",
+    r"license agreement",
+    r"distribution agreement",
+    r"customer agreement",
+    r"new (?:customer )?orders?\b",
+    r"order backlog",
+    r"backlog (?:of|reached|grew|increased)",
+    r"selected by .{0,60} to (?:provide|supply|deliver)",
+    r"signed (?:a |an |the )?(?:[\w$.,]+ ){0,4}(?:contract|agreement)",
+    r"definitive agreement",
+]
+_SIGNAL_KEYWORD_RE = re.compile("|".join(SIGNAL_KEYWORD_PATTERNS), re.IGNORECASE)
+_SIGNAL_AMOUNT_RE = re.compile(
+    r"(?:\$|USD\s?|US\$)\s?([\d,]+(?:\.\d+)?)\s*(billion|million|trillion|bn|mn)\b",
+    re.IGNORECASE)
+_SIGNAL_CONTEXT_WORDS = ("contract", "order", "agreement", "award", "backlog",
+                         "acquisition", "purchase price", "transaction value",
+                         "deal value", "total value")
+# 신용·대출 약정만인 1.01/1.02는 수주·사업 계약이 아니므로 제외한다.
+_SIGNAL_FINANCING_RE = re.compile(
+    r"credit agreement|loan (?:facility|agreement)|revolving (?:credit )?facility"
+    r"|term loan|indenture|note purchase agreement|underwriting agreement"
+    r"|equity distribution agreement|at-the-market", re.IGNORECASE)
+_SIGNAL_BUSINESS_RE = re.compile(
+    r"supply|customer|purchase order|collaboration|partnership|license"
+    r"|distribution|services agreement|merger agreement|acquisition"
+    r"|contract award|backlog|statement of work|joint venture"
+    r"|development agreement|manufacturing agreement|offtake", re.IGNORECASE)
+_SIGNAL_SCALE_CUE_RE = re.compile(
+    r"valued at|worth|total (?:value|consideration)|aggregate (?:value|consideration)"
+    r"|purchase price|consideration of|up to|totaling|contract value"
+    r"|order (?:value|worth)|backlog of", re.IGNORECASE)
+
+
+def strip_html(text):
+    """공시 원문 HTML → 평문 (태그 제거, 공백 정규화)."""
+    if not text:
+        return ""
+    text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", text)
+    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
+
+
+def signal_keyword_hit(text):
+    return bool(text) and bool(_SIGNAL_KEYWORD_RE.search(text))
+
+
+def extract_signal_scale(text):
+    """계약·수주 문맥 문장 안의 공시 금액만 뽑는다. 없으면 '규모 비공개'.
+
+    금액 없는 계약을 금액 있는 것처럼 만들지 않는다 (추정 금지).
+    """
+    if not text:
+        return "규모 비공개"
+    best = None
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        low = sentence.lower()
+        if not any(word in low for word in _SIGNAL_CONTEXT_WORDS):
+            continue
+        if _SIGNAL_FINANCING_RE.search(sentence):
+            continue
+        # 금액이 계약 규모를 뜻한다는 단서가 있을 때만 인정한다.
+        # (예: "$1.2 billion contract", "valued at $500 million")
+        amount_before_noun = re.search(
+            r"(?:\$|USD\s?|US\$)\s?[\d,]+(?:\.\d+)?\s*"
+            r"(?:billion|million|trillion|bn|mn)\s+"
+            r"(?:\w+\s+){0,2}?(?:contract|order|agreement|award|backlog)",
+            sentence, re.IGNORECASE)
+        if not amount_before_noun and not _SIGNAL_SCALE_CUE_RE.search(sentence):
+            continue
+        for num, unit in _SIGNAL_AMOUNT_RE.findall(sentence):
+            try:
+                value = float(num.replace(",", ""))
+            except ValueError:
+                continue
+            mult = {"billion": 1e9, "bn": 1e9, "million": 1e6, "mn": 1e6,
+                    "trillion": 1e12}[unit.lower()]
+            amount = value * mult
+            if 1e6 <= amount <= 2e12 and (best is None or amount > best):
+                best = amount
+    if best is None:
+        return "규모 비공개"
+    if best >= 1e9:
+        return f"공시 금액 ${best / 1e9:.1f}B"
+    return f"공시 금액 ${best / 1e6:.0f}M"
+
+
+def classify_signal_filing(form, items, text):
+    """공시 1건 → (kind, 라벨, tone) 또는 None(신호 아님).
+
+    text는 원문 평문(없으면 None). 1.01/1.02/2.01은 Item만으로 확정하고,
+    7.01/8.01/6-K는 키워드가 있어야 인정한다.
+    """
+    form = (form or "").upper()
+    item_set = {i.strip() for i in (items or "").split(",") if i.strip()}
+    if form.startswith("8-K"):
+        for item, kind, label, tone in SIGNAL_ITEMS:
+            if item in item_set:
+                if (text and _SIGNAL_FINANCING_RE.search(text)
+                        and not _SIGNAL_BUSINESS_RE.search(text)):
+                    return None
+                return kind, label, tone
+        if item_set & {"7.01", "8.01"} and signal_keyword_hit(text):
+            return "order", "계약·수주 공시", "positive"
+        return None
+    if form.startswith("6-K") and signal_keyword_hit(text):
+        return "business", "계약·사업 공시", "positive"
+    return None
+
+
+def filing_url(cik, accession, primary_document):
+    acc = (accession or "").replace("-", "")
+    return (f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc}/"
+            f"{primary_document}")
+
+
+def extract_business_signals(payload, cik, now_dt, fetch_text=None):
+    """SEC submissions JSON → 사업 신호 목록 (최신순, 최대 8건).
+
+    fetch_text(url) -> 원문 평문. 키워드 판정과 규모 추출에 쓴다.
+    원문 확인에 실패해도 Item 확정 신호(1.01/1.02/2.01)는 남긴다.
+    """
+    recent = ((payload.get("filings") or {}).get("recent") or {})
+    forms = recent.get("form") or []
+    cutoff = (now_dt - timedelta(days=SIGNAL_HISTORY_DAYS)).strftime("%Y-%m-%d")
+    signals = []
+    seen_accessions = set()
+    doc_fetches = 0
+    for i, form in enumerate(forms):
+        form_u = (form or "").upper()
+        if not (form_u.startswith("8-K") or form_u.startswith("6-K")):
+            continue
+        date = (recent.get("filingDate") or [""] * len(forms))[i] or ""
+        if date < cutoff:
+            continue
+        accession = (recent.get("accessionNumber") or [""] * len(forms))[i] or ""
+        if accession in seen_accessions:
+            continue
+        items = (recent.get("items") or [""] * len(forms))[i] or ""
+        primary = (recent.get("primaryDocument") or [""] * len(forms))[i] or ""
+        item_set = {x.strip() for x in items.split(",") if x.strip()}
+        needs_keyword = not (form_u.startswith("8-K")
+                             and item_set & {k for k, *_ in SIGNAL_ITEMS})
+        if needs_keyword and not (form_u.startswith("6-K")
+                                  or item_set & {"7.01", "8.01"}):
+            continue
+        url = filing_url(cik, accession, primary) if primary else None
+        text = None
+        if fetch_text and url and doc_fetches < SIGNAL_MAX_DOC_FETCHES:
+            doc_fetches += 1
+            try:
+                text = fetch_text(url)
+            except Exception:  # noqa: BLE001 - 원문 실패는 신호별로 격리
+                text = None
+        classified = classify_signal_filing(form_u, items, text)
+        if not classified:
+            continue
+        kind, label, tone = classified
+        seen_accessions.add(accession)
+        signals.append({
+            "date": date,
+            "form": form_u,
+            "item": ",".join(sorted(item_set)) or None,
+            "kind": kind,
+            "label": label,
+            "tone": tone,
+            "scale": extract_signal_scale(text),
+            "url": url,
+            "accession": accession,
+        })
+        if len(signals) >= SIGNAL_MAX_PER_STOCK:
+            break
+    signals.sort(key=lambda s: s["date"], reverse=True)
+    return signals
+
+
+def has_recent_signal(signals, now_dt):
+    cutoff = (now_dt - timedelta(days=SIGNAL_RECENT_DAYS)).strftime("%Y-%m-%d")
+    return any((s.get("date") or "") >= cutoff for s in signals or [])
 
 
 def rsi_wilder(closes, period=14):
@@ -943,6 +1164,57 @@ def fetch_company_facts(cik):
     return http_get_json(url, SEC_USER_AGENT, timeout=40)
 
 
+def http_get_text(url, user_agent, timeout=25, max_bytes=2_000_000):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": user_agent, "Accept": "text/html,application/xhtml+xml"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read(max_bytes)
+    return raw.decode("utf-8", errors="ignore")
+
+
+def fetch_submissions(cik):
+    url = f"https://data.sec.gov/submissions/CIK{cik:010d}.json"
+    return http_get_json(url, SEC_USER_AGENT, timeout=40)
+
+
+def collect_business_signals(universe, cik_map, now_dt):
+    """전 종목 사업 신호 수집. (성공 dict, 실패 dict) 반환.
+
+    SEC 요청 간격을 지켜 수집한다 (fair-access 초당 10회 제한 이하).
+    종목 하나가 실패해도 전체가 죽지 않는다.
+    """
+    results, errors = {}, {}
+
+    def fetch_text(url):
+        time.sleep(0.2)
+        return strip_html(http_get_text(url, SEC_USER_AGENT))
+
+    def collect_one(meta):
+        ticker = meta["ticker"]
+        cik = cik_map.get(ticker.upper())
+        if cik is None:
+            return ticker, None, "SEC 등록 없음 (외국 ADR 등)"
+        try:
+            time.sleep(0.2)
+            payload = fetch_submissions(cik)
+            return ticker, extract_business_signals(
+                payload, cik, now_dt, fetch_text=fetch_text), None
+        except Exception as exc:  # noqa: BLE001
+            return ticker, None, str(exc)[:120]
+
+    # 워커 3개 × 요청 간격 0.2초 = SEC fair-access(초당 10회) 이하 유지
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = [pool.submit(collect_one, meta)
+                   for meta in universe["stocks"]]
+        for fut in as_completed(futures):
+            ticker, signals, error = fut.result()
+            if error:
+                errors[ticker] = error
+            else:
+                results[ticker] = signals
+    return results, errors
+
+
 # ---------------------------------------------------------------- 갱신 본체
 def iso_now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
@@ -970,11 +1242,16 @@ def quality_due(stock, now, max_age_days=7):
 
 
 def build_data(universe, previous, prices, price_failures, quality_results,
-               quality_errors, now_iso, now_dt):
+               quality_errors, now_iso, now_dt,
+               signal_results=None, signal_errors=None):
     """순수 조립 함수: 수집 결과를 data.json 구조로. 테스트 가능.
 
     prices: {ticker: (bars, currency)} / quality_results: {ticker: (quality, metrics)}
+    signal_results: {ticker: [사업 신호]} — 없거나 실패한 종목은 이전 신호 유지.
+    점수·후보 판정에는 신호를 섞지 않는다.
     """
+    signal_results = signal_results or {}
+    signal_errors = signal_errors or {}
     prev_stocks = {s["ticker"]: s for s in previous.get("stocks", [])}
     market_ticker = (universe.get("marketProxy") or {}).get("ticker", "SPY")
     spy_bars = prices.get(market_ticker, (None, None))[0]
@@ -1011,6 +1288,8 @@ def build_data(universe, previous, prices, price_failures, quality_results,
         financial_fetched = rel_prev.get("financialFetchedAt")
         financial_period = rel_prev.get("financialPeriod")
         quality_error = quality_errors.get(ticker)
+        # 사업 신호: 수집 성공 시 교체, 실패/미수집 시 이전 값 유지
+        signals = signal_results.get(ticker, prev.get("businessSignals") or [])
         shares = None
         if ticker in quality_results:
             quality, metrics = quality_results[ticker]
@@ -1034,14 +1313,14 @@ def build_data(universe, previous, prices, price_failures, quality_results,
                 "score": None, "stockScore": None, "sectorScore": sector_score,
                 "label": None, "flag": None, "candidate": False,
                 "components": [], "spark": [], "scoreHistory": [],
-                "priceHistory": [], "asOf": None,
+                "priceHistory": [], "asOf": None, "businessSignals": signals,
             }
             entry.update({
                 "name": meta["name"], "galaxy": meta["galaxy"],
                 "cluster": meta["cluster"], "sectorTicker": meta["sectorTicker"],
                 "sectorLabel": meta["sectorLabel"],
                 "logoUrl": LOGO_URL_TEMPLATE.format(ticker=ticker),
-                "quality": quality, "ok": False,
+                "quality": quality, "businessSignals": signals, "ok": False,
                 "error": price_failures.get(ticker, "fetch failed"),
             })
             if entry.get("sectorScore") is None:
@@ -1089,6 +1368,7 @@ def build_data(universe, previous, prices, price_failures, quality_results,
             "sectorScore": sector_score, "label": score_label(final),
             "flag": flag, "candidate": candidate,
             "components": snap["components"], "quality": quality,
+            "businessSignals": signals,
             "reliability": rel, "spark": snap["spark"],
             "scoreHistory": score_history(bars, spy_by_date, sector_bars),
             "priceHistory": price_history(bars),
@@ -1133,6 +1413,9 @@ def build_data(universe, previous, prices, price_failures, quality_results,
 
     priced = sum(1 for s in stocks if s.get("price") is not None and s.get("ok"))
     quality_count = sum(1 for s in stocks if s.get("quality"))
+    signal_recent_count = sum(
+        1 for s in stocks if has_recent_signal(s.get("businessSignals"), now_dt))
+    signal_stock_count = sum(1 for s in stocks if s.get("businessSignals"))
     # 종목 실패만 failures에 (프록시 실패는 별도 표기 유지하되 중복 제거)
     seen = set()
     unique_failures = []
@@ -1152,6 +1435,11 @@ def build_data(universe, previous, prices, price_failures, quality_results,
             "pricedCount": priced,
             "qualityCount": quality_count,
             "totalCount": len(stocks),
+            "signalRecentCount": signal_recent_count,
+            "signalStockCount": signal_stock_count,
+            "signalCheckedCount": len(signal_results),
+            "signalFailures": [{"ticker": t, "error": e}
+                               for t, e in sorted(signal_errors.items())],
             "failures": unique_failures,
         },
     }
@@ -1170,7 +1458,59 @@ def select_quality_targets(universe, previous, now_dt, limit):
     return [meta for _, _, meta in due[:limit]]
 
 
-def run_update(universe_path, data_path, skip_quality=False, quality_limit=30):
+def _write_data(data, data_path):
+    tmp_path = data_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    os.replace(tmp_path, data_path)
+
+
+def _fetch_cik_map():
+    try:
+        return fetch_sec_cik_map()
+    except Exception as exc:  # noqa: BLE001
+        print(f"  SEC ticker map 실패: {exc}", file=sys.stderr)
+        return {}
+
+
+def run_signals_only(universe_path, data_path):
+    """가격/품질은 그대로 두고 사업 신호만 수집해 data.json에 반영."""
+    universe = load_json(universe_path, None)
+    data = load_json(data_path, None)
+    if not universe or not data:
+        print("universe.json/data.json을 읽을 수 없음", file=sys.stderr)
+        return 1
+    now_dt = datetime.now(timezone.utc)
+    cik_map = _fetch_cik_map()
+    print(f"사업 신호 수집: {len(universe['stocks'])}종목 (SEC 8-K/6-K 공시 기준)")
+    signal_results, signal_errors = collect_business_signals(
+        universe, cik_map, now_dt)
+    for stock in data.get("stocks", []):
+        if stock["ticker"] in signal_results:
+            stock["businessSignals"] = signal_results[stock["ticker"]]
+        elif "businessSignals" not in stock:
+            stock["businessSignals"] = []
+    data["methodology"] = METHODOLOGY
+    meta = data.setdefault("dataMeta", {})
+    meta["signalRecentCount"] = sum(
+        1 for s in data["stocks"]
+        if has_recent_signal(s.get("businessSignals"), now_dt))
+    meta["signalStockCount"] = sum(
+        1 for s in data["stocks"] if s.get("businessSignals"))
+    meta["signalCheckedCount"] = len(signal_results)
+    meta["signalFailures"] = [{"ticker": t, "error": e}
+                              for t, e in sorted(signal_errors.items())]
+    meta["signalUpdatedAt"] = iso_now()
+    _write_data(data, data_path)
+    print(f"사업 신호 갱신: 확인 {len(signal_results)}종목, "
+          f"최근 90일 신호 {meta['signalRecentCount']}종목, "
+          f"실패 {sorted(signal_errors)}")
+    return 0
+
+
+def run_update(universe_path, data_path, skip_quality=False, quality_limit=30,
+               skip_signals=False):
     universe = load_json(universe_path, None)
     if not universe:
         print(f"universe.json을 읽을 수 없음: {universe_path}", file=sys.stderr)
@@ -1187,15 +1527,14 @@ def run_update(universe_path, data_path, skip_quality=False, quality_limit=30):
     prices, price_failures = fetch_all_prices(tickers)
     print(f"  성공 {len(prices)} / 실패 {len(price_failures)} {sorted(price_failures)}")
 
+    cik_map = {}
+    if not skip_quality or not skip_signals:
+        cik_map = _fetch_cik_map()
+
     quality_results, quality_errors = {}, {}
     if not skip_quality:
         targets = select_quality_targets(universe, previous, now_dt, quality_limit)
         print(f"기업 품질 평가 대상: {len(targets)}종목 (후보 우선, 7일+ 경과)")
-        try:
-            cik_map = fetch_sec_cik_map()
-        except Exception as exc:  # noqa: BLE001
-            cik_map = {}
-            print(f"  SEC ticker map 실패: {exc}", file=sys.stderr)
         prev_stocks = {s["ticker"]: s for s in previous.get("stocks", [])}
         for meta in targets:
             ticker = meta["ticker"]
@@ -1225,16 +1564,24 @@ def run_update(universe_path, data_path, skip_quality=False, quality_limit=30):
                 quality_errors[ticker] = str(exc)[:120]
         print(f"  품질 성공 {len(quality_results)} / 불가 {len(quality_errors)}")
 
+    signal_results, signal_errors = {}, {}
+    if not skip_signals:
+        print(f"사업 신호 수집: {len(universe['stocks'])}종목 (SEC 8-K/6-K 공시 기준)")
+        signal_results, signal_errors = collect_business_signals(
+            universe, cik_map, now_dt)
+        print(f"  신호 확인 {len(signal_results)}종목 / 실패 {sorted(signal_errors)}")
+
     data = build_data(universe, previous, prices, price_failures,
-                      quality_results, quality_errors, now_iso, now_dt)
-    tmp_path = data_path + ".tmp"
-    with open(tmp_path, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, ensure_ascii=False, indent=1)
-        fh.write("\n")
-    os.replace(tmp_path, data_path)
+                      quality_results, quality_errors, now_iso, now_dt,
+                      signal_results=signal_results,
+                      signal_errors=signal_errors)
+    data["dataMeta"]["signalUpdatedAt"] = now_iso if not skip_signals else \
+        (previous.get("dataMeta") or {}).get("signalUpdatedAt")
+    _write_data(data, data_path)
     meta = data["dataMeta"]
     print(f"data.json 갱신: 가격 {meta['pricedCount']}/{meta['totalCount']}, "
-          f"품질 {meta['qualityCount']}, 실패 {[f['ticker'] for f in meta['failures']]}")
+          f"품질 {meta['qualityCount']}, 최근 신호 {meta['signalRecentCount']}종목, "
+          f"실패 {[f['ticker'] for f in meta['failures']]}")
     return 0
 
 
@@ -1261,7 +1608,19 @@ def offline_test():
     score, components = compute_components(bars, spy)
     assert score is not None and len(components) == 6
     assert abs(sum(c["weight"] for c in components) - 100) == 0
-    print("offline-test OK: 점수 산식/라벨/후보 판정/RSI/APP·INOD 검산 통과")
+    # 사업 신호: Item 확정 / 키워드 필터 / 규모 비공개
+    assert classify_signal_filing("8-K", "1.01,9.01", None)[0] == "contract"
+    assert classify_signal_filing("8-K", "1.01,1.02", None)[0] == "termination"
+    assert classify_signal_filing("8-K", "2.01", None)[0] == "acquisition"
+    assert classify_signal_filing("8-K", "7.01", "quarterly results") is None
+    assert classify_signal_filing(
+        "8-K", "7.01", "awarded a $500 million contract")[0] == "order"
+    assert classify_signal_filing(
+        "6-K", "", "entered into a supply agreement")[0] == "business"
+    assert extract_signal_scale("a $1.2 billion contract award") == "공시 금액 $1.2B"
+    assert extract_signal_scale("revenue was $9 billion") == "규모 비공개"
+    assert extract_signal_scale(None) == "규모 비공개"
+    print("offline-test OK: 점수 산식/라벨/후보 판정/RSI/APP·INOD 검산/사업 신호 통과")
     return 0
 
 
@@ -1271,6 +1630,10 @@ def main(argv=None):
                         help="네트워크 없이 순수 함수 검증만 실행")
     parser.add_argument("--skip-quality", action="store_true",
                         help="SEC 기업 품질 평가 건너뛰기")
+    parser.add_argument("--skip-signals", action="store_true",
+                        help="계약·수주 사업 신호 수집 건너뛰기")
+    parser.add_argument("--signals-only", action="store_true",
+                        help="사업 신호만 수집해 기존 data.json에 반영")
     parser.add_argument("--quality-limit", type=int, default=30,
                         help="한 번에 평가할 최대 종목 수 (기본 30)")
     parser.add_argument("--universe", default=os.path.join(BASE_DIR, "universe.json"))
@@ -1278,9 +1641,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.offline_test:
         return offline_test()
+    if args.signals_only:
+        return run_signals_only(args.universe, args.data)
     return run_update(args.universe, args.data,
                       skip_quality=args.skip_quality,
-                      quality_limit=args.quality_limit)
+                      quality_limit=args.quality_limit,
+                      skip_signals=args.skip_signals)
 
 
 if __name__ == "__main__":

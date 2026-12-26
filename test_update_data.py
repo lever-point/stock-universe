@@ -271,6 +271,117 @@ class TestBuildDataFailureIsolation(unittest.TestCase):
         self.assertEqual(data["galaxies"][0]["stockCount"], 2)
 
 
+class TestBusinessSignals(unittest.TestCase):
+    def test_classify_items(self):
+        self.assertEqual(u.classify_signal_filing("8-K", "1.01,9.01", None),
+                         ("contract", "계약 체결", "positive"))
+        # 해지가 체결보다 우선 (가치함정 경고)
+        self.assertEqual(u.classify_signal_filing("8-K", "1.01,1.02", None)[0],
+                         "termination")
+        self.assertEqual(u.classify_signal_filing("8-K", "2.01", None)[0],
+                         "acquisition")
+        self.assertIsNone(u.classify_signal_filing("8-K", "2.02,7.01",
+                                                   "quarterly financial results"))
+        self.assertEqual(
+            u.classify_signal_filing("8-K", "8.01",
+                                     "The company was awarded a contract.")[0],
+            "order")
+        self.assertEqual(
+            u.classify_signal_filing("6-K", "",
+                                     "entered into a supply agreement")[0],
+            "business")
+        self.assertIsNone(u.classify_signal_filing("6-K", "", "monthly report"))
+        self.assertIsNone(u.classify_signal_filing("10-Q", "1.01", "contract"))
+        # 신용·대출 약정만인 1.01은 수주 신호가 아니다
+        self.assertIsNone(u.classify_signal_filing(
+            "8-K", "1.01,1.02",
+            "entered into a revolving credit agreement and term loan facility"))
+        self.assertEqual(u.classify_signal_filing(
+            "8-K", "1.01",
+            "entered into a supply agreement with a customer")[0], "contract")
+
+    def test_scale_extraction(self):
+        self.assertEqual(u.extract_signal_scale("a $1.2 billion contract award"),
+                         "공시 금액 $1.2B")
+        self.assertEqual(
+            u.extract_signal_scale("purchase order valued at $250 million"),
+            "공시 금액 $250M")
+        # 계약 문맥 없는 금액은 규모로 쓰지 않는다
+        self.assertEqual(u.extract_signal_scale("revenue was $9 billion"),
+                         "규모 비공개")
+        # 대출 약정 금액도 계약 규모가 아니다
+        self.assertEqual(
+            u.extract_signal_scale(
+                "$20.0 billion term loan facility under a credit agreement"),
+            "규모 비공개")
+        self.assertEqual(u.extract_signal_scale(None), "규모 비공개")
+        self.assertEqual(u.extract_signal_scale(""), "규모 비공개")
+
+    def test_extract_from_submissions(self):
+        payload = {"filings": {"recent": {
+            "form": ["8-K", "8-K", "8-K", "10-Q", "6-K"],
+            "filingDate": ["2026-12-20", "2026-11-01", "2025-01-01",
+                           "2026-12-01", "2026-12-10"],
+            "accessionNumber": ["0001-26-000001", "0001-26-000002",
+                                "0001-25-000003", "0001-26-000004",
+                                "0001-26-000005"],
+            "items": ["1.01,9.01", "7.01", "1.01", "", ""],
+            "primaryDocument": ["a.htm", "b.htm", "c.htm", "d.htm", "e.htm"],
+        }}}
+        texts = {"b.htm": "quarterly results only",
+                 "e.htm": "signed a distribution agreement worth $80 million"}
+        now = datetime(2026, 12, 26, tzinfo=timezone.utc)
+        signals = u.extract_business_signals(
+            payload, 1234, now,
+            fetch_text=lambda url: texts.get(url.rsplit("/", 1)[-1], ""))
+        # 7.01 키워드 없음 제외, 1년 지난 공시 제외, 10-Q 제외
+        self.assertEqual([s["label"] for s in signals],
+                         ["계약 체결", "계약·사업 공시"])
+        self.assertEqual(signals[0]["scale"], "규모 비공개")
+        self.assertEqual(signals[1]["scale"], "공시 금액 $80M")
+        self.assertTrue(signals[0]["url"].startswith(
+            "https://www.sec.gov/Archives/edgar/data/1234/"))
+        self.assertTrue(u.has_recent_signal(signals, now))
+        old = datetime(2027, 6, 1, tzinfo=timezone.utc)
+        self.assertFalse(u.has_recent_signal(signals, old))
+
+    def test_signal_failure_keeps_previous_and_scores_unchanged(self):
+        universe = {
+            "marketProxy": {"ticker": "SPY"},
+            "galaxies": [{"key": "ai", "label": "AI", "desc": "d",
+                          "proxyTicker": "AIQ"}],
+            "stocks": [{"ticker": "AAA", "name": "에이", "galaxy": "ai",
+                        "cluster": "c", "sectorTicker": "AIQ",
+                        "sectorLabel": "AI", "marketCap": 1000}],
+        }
+        prices = {"SPY": (make_bars([500.0] * 200), "USD"),
+                  "AIQ": (make_bars([50.0 + i * 0.1 for i in range(200)]), "USD"),
+                  "AAA": (make_bars([100 + i for i in range(200)]), "USD")}
+        prev_signal = [{"date": "2026-12-20", "form": "8-K", "item": "1.01",
+                        "kind": "contract", "label": "계약 체결",
+                        "tone": "positive", "scale": "규모 비공개",
+                        "url": "https://example.com", "accession": "x"}]
+        previous = {"stocks": [{"ticker": "AAA",
+                                "businessSignals": prev_signal}],
+                    "galaxies": [], "market": {}}
+        now = datetime(2026, 12, 26, tzinfo=timezone.utc)
+        base = u.build_data(universe, previous, prices, {}, {}, {},
+                            "2026-12-26T00:00:00.000Z", now)
+        failed = u.build_data(universe, previous, prices, {}, {}, {},
+                              "2026-12-26T00:00:00.000Z", now,
+                              signal_results={},
+                              signal_errors={"AAA": "boom"})
+        # 수집 실패 시 이전 신호 유지, 점수·후보 판정은 신호와 무관하게 동일
+        self.assertEqual(failed["stocks"][0]["businessSignals"], prev_signal)
+        self.assertEqual(failed["stocks"][0]["score"],
+                         base["stocks"][0]["score"])
+        self.assertEqual(failed["stocks"][0]["candidate"],
+                         base["stocks"][0]["candidate"])
+        self.assertEqual(failed["dataMeta"]["signalRecentCount"], 1)
+        self.assertEqual(failed["dataMeta"]["signalFailures"][0]["ticker"],
+                         "AAA")
+
+
 class TestInitialDataFiles(unittest.TestCase):
     """초기 universe.json/data.json 정합성 (파일이 있을 때만)."""
 
@@ -315,6 +426,12 @@ class TestInitialDataFiles(unittest.TestCase):
             if not s_["ok"]:
                 self.assertTrue(s_["error"])
         self.assertEqual(self.data["dataMeta"]["totalCount"], 132)
+        for s in self.data["stocks"]:
+            self.assertIsInstance(s.get("businessSignals"), list, s["ticker"])
+            for sig in s["businessSignals"]:
+                self.assertIn(sig["form"], ("8-K", "8-K/A", "6-K", "6-K/A"))
+                self.assertTrue(sig["url"].startswith(
+                    "https://www.sec.gov/Archives/edgar/data/"))
 
 
 if __name__ == "__main__":
