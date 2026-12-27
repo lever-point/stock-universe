@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,62.3 11.6,56.8 23.2,57.6 34.8,55.8 46.5,47.8 58.1,41.6 69.7,46.8 81.3,45.4 92.9,43.7 104.5,44.3 116.1,56.2 127.7,50.2 139.4,65.1 151.0,48.8 162.6,58.9 174.2,55.9 185.8,42.5 197.4,31.9 209.0,29.5 220.6,31.6 232.3,34.5 243.9,21.4 255.5,11.0 267.1,6.0 278.7,29.3 290.3,45.6 301.9,50.5 313.5,31.0 325.2,56.2 336.8,54.9 348.4,44.7 360.0,59.2 371.6,58.7 383.2,64.2 394.8,64.2 406.5,76.8 418.1,85.6 429.7,83.4 441.3,97.5 452.9,114.0 464.5,97.6 476.1,106.2 487.7,102.0 499.4,92.9 511.0,92.9 522.6,90.1 534.2,85.8 545.8,89.6 557.4,92.6 569.0,94.6 580.6,93.3 592.3,84.6 603.9,96.1 615.5,94.5 627.1,99.8 638.7,102.8 650.3,100.0 661.9,88.6 673.5,80.2 685.2,92.7 696.8,95.8 708.4,97.2 720.0,93.5" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the PGY fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:24%"></i></div></td><td class="num">24.3</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:46%"></i></div></td><td class="num">46.3</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:72%"></i></div></td><td class="num">72.2</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:71%"></i></div></td><td class="num">70.6</td></tr>
 </table></div>
+</details>
 
-<h2>PGY company quality score: 75.8 (grade B)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 75.8 <span class="muted">(grade B)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: Revenue growth +25.6% · Cash runway cash-generating · PSR 0.9x · F-score 5/7.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:94%"></i></div></td><td class="num">94</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:86%"></i></div></td><td class="num">86</td></tr>
@@ -147,9 +157,10 @@ Highlights: Revenue growth +25.6% · Cash runway cash-generating · PSR 0.9x · 
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:51%"></i></div></td><td class="num">51</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">100</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent PGY sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">33.6</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">32.6</td><td>Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">35.2</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: Revenue growth +25.6% · Cash runway cash-generating · PSR 0.9x · 
 <tr><td>2026-12-21</td><td class="num">41.3</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">43.5</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: Revenue growth +25.6% · Cash runway cash-generating · PSR 0.9x · 
 <li><a href="../ADBE/"><span class="logo sm"><span aria-hidden="true">A</span><img src="https://images.financialmodelingprep.com/symbol/ADBE.png" alt="ADBE logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>ADBE <span class="muted">38.7 · Fear</span></span></a></li>
 <li><a href="../ADSK/"><span class="logo sm"><span aria-hidden="true">A</span><img src="https://images.financialmodelingprep.com/symbol/ADSK.png" alt="ADSK logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>ADSK <span class="muted">44.6 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for PGY: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

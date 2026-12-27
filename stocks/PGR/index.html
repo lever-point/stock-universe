@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,106.7 11.6,103.1 23.2,114.0 34.8,101.6 46.5,103.8 58.1,96.0 69.7,97.9 81.3,90.9 92.9,75.3 104.5,79.7 116.1,70.0 127.7,61.2 139.4,93.1 151.0,92.1 162.6,76.1 174.2,74.0 185.8,64.4 197.4,66.4 209.0,38.3 220.6,43.6 232.3,39.6 243.9,51.9 255.5,51.7 267.1,36.4 278.7,32.7 290.3,23.7 301.9,40.0 313.5,20.7 325.2,26.2 336.8,44.6 348.4,45.4 360.0,31.1 371.6,25.0 383.2,18.4 394.8,17.4 406.5,12.1 418.1,21.2 429.7,42.2 441.3,37.1 452.9,32.3 464.5,35.8 476.1,17.7 487.7,7.5 499.4,6.0 511.0,31.4 522.6,48.7 534.2,39.1 545.8,42.5 557.4,39.9 569.0,39.5 580.6,31.7 592.3,34.1 603.9,46.1 615.5,60.0 627.1,70.6 638.7,69.8 650.3,60.2 661.9,51.2 673.5,50.3 685.2,55.6 696.8,45.7 708.4,45.6 720.0,35.5" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the PGR fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:56%"></i></div></td><td class="num">56.0</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:55%"></i></div></td><td class="num">54.9</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:70%"></i></div></td><td class="num">70.1</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:64%"></i></div></td><td class="num">63.8</td></tr>
 </table></div>
+</details>
 
-<h2>PGR company quality score: 75.5 (grade B)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 75.5 <span class="muted">(grade B)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: ROE 32.8% · PBR 3.87x · F-score 6/6.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:75%"></i></div></td><td class="num">75</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:88%"></i></div></td><td class="num">88</td></tr>
@@ -147,9 +157,10 @@ Highlights: ROE 32.8% · PBR 3.87x · F-score 6/6.</p>
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:98%"></i></div></td><td class="num">98</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:52%"></i></div></td><td class="num">52</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent PGR sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">57.2</td><td>Greed</td></tr>
 <tr><td>2026-12-08</td><td class="num">62.8</td><td>Greed</td></tr>
 <tr><td>2026-12-11</td><td class="num">52.6</td><td>Neutral</td></tr>
@@ -157,6 +168,7 @@ Highlights: ROE 32.8% · PBR 3.87x · F-score 6/6.</p>
 <tr><td>2026-12-21</td><td class="num">56.8</td><td>Greed</td></tr>
 <tr><td>2026-12-24</td><td class="num">63.0</td><td>Greed</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: ROE 32.8% · PBR 3.87x · F-score 6/6.</p>
 <li><a href="../CB/"><span class="logo sm"><span aria-hidden="true">C</span><img src="https://images.financialmodelingprep.com/symbol/CB.png" alt="CB logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>CB <span class="muted">59.0 · Greed</span></span></a></li>
 <li><a href="../WULF/"><span class="logo sm"><span aria-hidden="true">W</span><img src="https://images.financialmodelingprep.com/symbol/WULF.png" alt="WULF logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>WULF <span class="muted">28.1 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for PGR: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

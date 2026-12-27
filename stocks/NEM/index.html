@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,38.3 11.6,34.6 23.2,40.8 34.8,43.2 46.5,40.0 58.1,39.1 69.7,37.1 81.3,47.2 92.9,40.1 104.5,31.9 116.1,34.4 127.7,39.9 139.4,54.2 151.0,39.2 162.6,29.2 174.2,31.3 185.8,35.6 197.4,34.3 209.0,45.2 220.6,63.7 232.3,58.3 243.9,50.4 255.5,45.8 267.1,53.3 278.7,71.7 290.3,62.9 301.9,68.7 313.5,31.0 325.2,25.3 336.8,21.1 348.4,6.0 360.0,24.4 371.6,29.7 383.2,50.4 394.8,48.6 406.5,58.6 418.1,55.3 429.7,79.1 441.3,95.0 452.9,114.0 464.5,92.6 476.1,96.2 487.7,90.0 499.4,70.8 511.0,75.4 522.6,73.6 534.2,65.9 545.8,56.7 557.4,44.0 569.0,50.8 580.6,54.9 592.3,43.5 603.9,68.5 615.5,66.2 627.1,82.9 638.7,84.3 650.3,85.0 661.9,78.5 673.5,73.5 685.2,71.4 696.8,72.1 708.4,67.5 720.0,64.4" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the NEM fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:47%"></i></div></td><td class="num">46.6</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:51%"></i></div></td><td class="num">51.4</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:59%"></i></div></td><td class="num">59.4</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:67%"></i></div></td><td class="num">67.1</td></tr>
 </table></div>
+</details>
 
-<h2>NEM company quality score: 78.2 (grade B)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 78.2 <span class="muted">(grade B)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: Revenue growth +21.3% · Cash runway cash-generating · PSR 5.0x · F-score 9/9.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:57%"></i></div></td><td class="num">57</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">100</td></tr>
@@ -147,9 +157,10 @@ Highlights: Revenue growth +21.3% · Cash runway cash-generating · PSR 5.0x · 
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:89%"></i></div></td><td class="num">89</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:97%"></i></div></td><td class="num">97</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent NEM sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">48.8</td><td>Neutral</td></tr>
 <tr><td>2026-12-08</td><td class="num">47.3</td><td>Neutral</td></tr>
 <tr><td>2026-12-11</td><td class="num">45.1</td><td>Neutral</td></tr>
@@ -157,6 +168,7 @@ Highlights: Revenue growth +21.3% · Cash runway cash-generating · PSR 5.0x · 
 <tr><td>2026-12-21</td><td class="num">45.6</td><td>Neutral</td></tr>
 <tr><td>2026-12-24</td><td class="num">49.2</td><td>Neutral</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: Revenue growth +21.3% · Cash runway cash-generating · PSR 5.0x · 
 <li><a href="../PAAS/"><span class="logo sm"><span aria-hidden="true">P</span><img src="https://images.financialmodelingprep.com/symbol/PAAS.png" alt="PAAS logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>PAAS <span class="muted">35.4 · Fear</span></span></a></li>
 <li><a href="../MP/"><span class="logo sm"><span aria-hidden="true">M</span><img src="https://images.financialmodelingprep.com/symbol/MP.png" alt="MP logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>MP <span class="muted">42.9 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for NEM: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>
