@@ -11,49 +11,102 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lever-point.github.io/stock-universe/stocks/ASTS/">
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:dark;--bg:#05070f;--panel:#0b1020cc;--panel-solid:#0b1020;
+--fear:#5b9dff;--greed:#ff6b5e;--gold:#e8c476;--text:#e8ecf6;--muted:#9aa7c2;
+--border:rgba(130,150,205,.20)}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#070b16;color:#e8ecf6;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}
-a{color:#93c5fd}
-header.site{font-size:14px;color:#9aa7c2;margin-bottom:28px}
-header.site a{color:#e8ecf6;text-decoration:none;font-weight:700;letter-spacing:.04em}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:var(--text);line-height:1.6;background-color:var(--bg);
+/* Starfield: layered radial-gradient dot tiles, CSS only, kept dim for eye comfort */
+background-image:
+radial-gradient(600px 380px at 88% -6%,rgba(91,157,255,.10),transparent 62%),
+radial-gradient(520px 360px at -8% 34%,rgba(232,196,118,.05),transparent 62%),
+radial-gradient(1.2px 1.2px at 24px 36px,rgba(255,255,255,.62) 50%,transparent 52%),
+radial-gradient(1px 1px at 148px 108px,rgba(190,214,255,.5) 50%,transparent 52%),
+radial-gradient(1px 1px at 86px 196px,rgba(255,255,255,.42) 50%,transparent 52%),
+radial-gradient(1.5px 1.5px at 262px 64px,rgba(255,240,205,.5) 50%,transparent 52%),
+radial-gradient(1px 1px at 330px 238px,rgba(255,255,255,.36) 50%,transparent 52%),
+radial-gradient(1px 1px at 52px 318px,rgba(190,214,255,.4) 50%,transparent 52%),
+radial-gradient(1.8px 1.8px at 448px 156px,rgba(255,255,255,.5) 50%,transparent 52%),
+radial-gradient(1px 1px at 196px 452px,rgba(255,255,255,.3) 50%,transparent 52%);
+background-size:auto,auto,220px 220px,220px 220px,220px 220px,340px 340px,340px 340px,340px 340px,540px 540px,540px 540px;
+background-attachment:fixed}
+.wrap{max-width:780px;margin:0 auto;padding:24px 20px 64px}
+a{color:#a8c8ff}
+header.site{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px;color:var(--muted);margin-bottom:28px}
+header.site a{color:var(--text);text-decoration:none}
+header.site .brand{font-weight:800;letter-spacing:.08em}
+header.site .brand i{font-style:normal;color:var(--gold)}
+header.site nav{display:flex;gap:14px;margin-left:auto}
+header.site nav a{color:var(--muted)}
+header.site nav a:hover{color:var(--text)}
 h1{font-size:30px;line-height:1.25;margin:0 0 8px}
 h2{font-size:20px;margin:36px 0 12px}
-.sub{color:#9aa7c2;margin:0 0 24px}
-.scorebox{background:#0d1426;border:1px solid #1e2a47;border-radius:16px;padding:24px;text-align:center}
+.title-row{display:flex;align-items:center;gap:16px;margin-bottom:4px}
+.title-row h1{margin:0}
+.sub{color:var(--muted);margin:0 0 24px}
+/* Logos: circular mask on a dark ring, never a white square. The initial
+   letter sits behind the image and is revealed if the image fails to load. */
+.logo{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;
+width:28px;height:28px;border-radius:50%;background:#141c33;color:var(--gold);
+font-weight:700;font-size:12px;line-height:1;vertical-align:middle;
+box-shadow:0 0 0 2px var(--panel-solid),0 0 0 3px rgba(232,196,118,.32)}
+.logo img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;
+object-fit:cover;background:#dfe6f5}
+.logo.lg{width:56px;height:56px;font-size:24px;box-shadow:0 0 0 3px var(--panel-solid),0 0 0 4px rgba(232,196,118,.4),0 0 22px rgba(91,157,255,.18)}
+.logo.sm{width:24px;height:24px;font-size:11px}
+.scorebox{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;box-shadow:0 0 44px rgba(91,157,255,.07)}
 .bignum{font-size:64px;font-weight:800;line-height:1}
 .zone{font-size:20px;font-weight:700;margin-top:6px}
-.gauge{position:relative;height:14px;border-radius:7px;margin:20px 0 8px;background:linear-gradient(90deg,#2563eb 0%,#60a5fa 35%,#c0c6d4 50%,#f87171 68%,#dc2626 100%)}
-.marker{position:absolute;top:-4px;width:4px;height:22px;background:#fff;border-radius:2px;transform:translateX(-50%)}
-.scale{display:flex;justify-content:space-between;font-size:12px;color:#9aa7c2}
+.gauge{position:relative;height:14px;border-radius:7px;margin:20px 0 8px;background:linear-gradient(90deg,#5b9dff 0%,#8fbcff 35%,#c0c6d4 50%,#ff8a7a 68%,#ff6b5e 100%)}
+.marker{position:absolute;top:-4px;width:4px;height:22px;background:#fff;border-radius:2px;transform:translateX(-50%);box-shadow:0 0 8px rgba(255,255,255,.65)}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;margin:12px 0}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #1e2a47;font-size:15px}
-th{color:#9aa7c2;font-weight:600}
-td.num,th.num{text-align:right}
-.bar{height:8px;background:#1e2a47;border-radius:4px;min-width:90px}
-.bar i{display:block;height:8px;border-radius:4px;background:#93c5fd}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);font-size:15px}
+th{color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tickcell{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.bar{height:8px;background:rgba(130,150,205,.22);border-radius:4px;min-width:90px}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--fear)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
-.card{background:#0d1426;border:1px solid #1e2a47;border-radius:12px;padding:14px}
-.card .k{font-size:12px;color:#9aa7c2;text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
+.card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .card .v{font-size:20px;font-weight:700;margin-top:2px}
-ul.related{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-ul.related li{background:#0d1426;border:1px solid #1e2a47;border-radius:10px;padding:10px 12px}
-ul.related a{text-decoration:none;font-weight:700}
-.muted{color:#9aa7c2;font-size:14px}
-footer{margin-top:48px;border-top:1px solid #1e2a47;padding-top:16px;color:#9aa7c2;font-size:13px}
-.pos{color:#4ade80}.neg{color:#f87171}
+.galaxies{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.galaxy{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
+.galaxy .name{font-weight:700}
+.galaxy .gscore{font-size:28px;font-weight:800;line-height:1.2}
+.galaxy .meta{font-size:13px;color:var(--muted)}
+ul.related{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+ul.related li{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+ul.related a{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;color:var(--text)}
+ul.rank{list-style:none;padding:0;margin:12px 0;background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+ul.rank li+li{border-top:1px solid var(--border)}
+ul.rank a{display:flex;align-items:center;gap:12px;padding:11px 14px;text-decoration:none;color:var(--text)}
+ul.rank a:hover{background:rgba(91,157,255,.06)}
+.rank .rt{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .rt .muted{font-weight:400}
+.rank .rs{font-weight:800;white-space:nowrap}
+.rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
+.muted{color:var(--muted);font-size:14px}
+footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
+.pos{color:#4ade80}.neg{color:#ff8a7a}
+@media (max-width:560px){
+h1{font-size:25px}.bignum{font-size:52px}.logo.lg{width:46px;height:46px;font-size:20px}
+th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
+.rank .rt .muted{display:none}.wrap{padding:18px 14px 48px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="site"><a href="../../">STOCK UNIVERSE</a> · <a href="../">All stocks</a></header>
-<h1>ASTS Fear and Greed Index Today</h1>
+<header class="site"><a class="brand" href="../../en/">STOCK <i>UNIVERSE</i></a><nav><a href="../">All stocks</a><a href="../../" hreflang="ko">Korean</a></nav></header>
+<div class="title-row"><span class="logo lg"><span aria-hidden="true">A</span><img src="https://images.financialmodelingprep.com/symbol/ASTS.png" alt="ASTS logo" width="56" height="56" loading="lazy" decoding="async" onerror="this.remove()"></span><h1>ASTS Fear and Greed Index Today</h1></div>
 <p class="sub">Satellites &amp; Space Services · Space &amp; Defense sector · Price as of 2026-12-24</p>
 
 <div class="scorebox">
-<div class="bignum" style="color:#60a5fa">27.2</div>
-<div class="zone" style="color:#60a5fa">Fear</div>
+<div class="bignum" style="color:#8fbcff">27.2</div>
+<div class="zone" style="color:#8fbcff">Fear</div>
 <div class="gauge"><div class="marker" style="left:27.2%"></div></div>
 <div class="scale"><span>0 Extreme Fear</span><span>50 Neutral</span><span>100 Extreme Greed</span></div>
 </div>
@@ -67,60 +120,60 @@ footer{margin-top:48px;border-top:1px solid #1e2a47;padding-top:16px;color:#9aa7
 <div class="card"><div class="k">S&amp;P 500 (SPY) sentiment</div><div class="v">56.9 · Greed</div></div>
 </div>
 
-<svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,11.7 11.6,16.0 23.2,17.5 34.8,22.4 46.5,18.6 58.1,18.6 69.7,6.0 81.3,12.6 92.9,22.7 104.5,38.7 116.1,37.4 127.7,49.2 139.4,62.4 151.0,56.2 162.6,66.4 174.2,63.2 185.8,65.2 197.4,65.8 209.0,71.5 220.6,68.8 232.3,69.7 243.9,62.9 255.5,62.0 267.1,59.9 278.7,65.6 290.3,78.1 301.9,75.9 313.5,80.0 325.2,94.6 336.8,88.8 348.4,76.6 360.0,85.2 371.6,77.3 383.2,83.0 394.8,88.1 406.5,98.9 418.1,101.6 429.7,107.2 441.3,107.1 452.9,113.2 464.5,106.8 476.1,112.3 487.7,105.8 499.4,103.6 511.0,98.9 522.6,96.3 534.2,94.8 545.8,94.1 557.4,100.7 569.0,103.5 580.6,102.7 592.3,103.4 603.9,108.8 615.5,111.5 627.1,112.8 638.7,114.0 650.3,113.9 661.9,106.0 673.5,100.2 685.2,87.5 696.8,94.8 708.4,99.0 720.0,101.0" fill="none" stroke="#93c5fd" stroke-width="2"/></svg>
+<svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,11.7 11.6,16.0 23.2,17.5 34.8,22.4 46.5,18.6 58.1,18.6 69.7,6.0 81.3,12.6 92.9,22.7 104.5,38.7 116.1,37.4 127.7,49.2 139.4,62.4 151.0,56.2 162.6,66.4 174.2,63.2 185.8,65.2 197.4,65.8 209.0,71.5 220.6,68.8 232.3,69.7 243.9,62.9 255.5,62.0 267.1,59.9 278.7,65.6 290.3,78.1 301.9,75.9 313.5,80.0 325.2,94.6 336.8,88.8 348.4,76.6 360.0,85.2 371.6,77.3 383.2,83.0 394.8,88.1 406.5,98.9 418.1,101.6 429.7,107.2 441.3,107.1 452.9,113.2 464.5,106.8 476.1,112.3 487.7,105.8 499.4,103.6 511.0,98.9 522.6,96.3 534.2,94.8 545.8,94.1 557.4,100.7 569.0,103.5 580.6,102.7 592.3,103.4 603.9,108.8 615.5,111.5 627.1,112.8 638.7,114.0 650.3,113.9 661.9,106.0 673.5,100.2 685.2,87.5 696.8,94.8 708.4,99.0 720.0,101.0" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
 <h2>How the ASTS fear and greed score is calculated</h2>
 <p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
 weighted into a stock sentiment score, then blended with sector ETF sentiment:
 <strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
 Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
-<table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
+<div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num">0.0</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:48%"></i></div></td><td class="num">47.7</td></tr>
 <tr><td><strong>52-week position</strong><br><span class="muted">Where the price sits in its 52-week range</span></td><td class="num">20%</td><td><div class="bar"><i style="width:4%"></i></div></td><td class="num">4.4</td></tr>
 <tr><td><strong>Relative strength</strong><br><span class="muted">63-day return minus SPY&#x27;s 63-day return</span></td><td class="num">15%</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num">0.0</td></tr>
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:46%"></i></div></td><td class="num">46.2</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:68%"></i></div></td><td class="num">67.9</td></tr>
-</table>
+</table></div>
 
 <h2>ASTS company quality score: 50.5 (grade C)</h2>
 <p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: Revenue growth +671% · Cash runway 2.9 yrs · PSR 89.6x · F-score 4/9.</p>
-<table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:48%"></i></div></td><td class="num">48</td></tr>
+<div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:48%"></i></div></td><td class="num">48</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:40%"></i></div></td><td class="num">40</td></tr>
 <tr><td>Growth</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">100</td></tr>
 <tr><td>Balance Sheet</td><td><div class="bar"><i style="width:56%"></i></div></td><td class="num">56</td></tr>
 <tr><td>Competitive Edge</td><td><div class="bar"><i style="width:21%"></i></div></td><td class="num">21</td></tr>
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:10%"></i></div></td><td class="num">10</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:19%"></i></div></td><td class="num">19</td></tr>
-</table>
+</table></div>
 
 
 <h2>Recent ASTS sentiment history</h2>
-<table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">22.4</td><td>Extreme Fear</td></tr>
+<div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">22.4</td><td>Extreme Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">20.8</td><td>Extreme Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">20.3</td><td>Extreme Fear</td></tr>
 <tr><td>2026-12-16</td><td class="num">21.2</td><td>Extreme Fear</td></tr>
 <tr><td>2026-12-21</td><td class="num">31.2</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">27.2</td><td>Fear</td></tr>
-</table>
+</table></div>
 
 <h2>Related stocks</h2>
 <ul class="related">
-<li><a href="../RDW/">RDW</a> <span class="muted">28.1 · Fear</span></li>
-<li><a href="../SPCX/">SPCX</a> <span class="muted">59.7 · Greed</span></li>
-<li><a href="../RKLB/">RKLB</a> <span class="muted">39.4 · Fear</span></li>
-<li><a href="../RTX/">RTX</a> <span class="muted">62.9 · Greed</span></li>
-<li><a href="../LMT/">LMT</a> <span class="muted">63.8 · Greed</span></li>
-<li><a href="../BA/">BA</a> <span class="muted">37.7 · Fear</span></li>
-<li><a href="../GE/">GE</a> <span class="muted">62.2 · Greed</span></li>
-<li><a href="../AVAV/">AVAV</a> <span class="muted">42.1 · Fear</span></li>
+<li><a href="../RDW/"><span class="logo sm"><span aria-hidden="true">R</span><img src="https://images.financialmodelingprep.com/symbol/RDW.png" alt="RDW logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>RDW <span class="muted">28.1 · Fear</span></span></a></li>
+<li><a href="../PL/"><span class="logo sm"><span aria-hidden="true">P</span><img src="https://images.financialmodelingprep.com/symbol/PL.png" alt="PL logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>PL <span class="muted">32.7 · Fear</span></span></a></li>
+<li><a href="../GSAT/"><span class="logo sm"><span aria-hidden="true">G</span><img src="https://images.financialmodelingprep.com/symbol/GSAT.png" alt="GSAT logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>GSAT <span class="muted">66.1 · Greed</span></span></a></li>
+<li><a href="../SPCX/"><span class="logo sm"><span aria-hidden="true">S</span><img src="https://images.financialmodelingprep.com/symbol/SPCX.png" alt="SPCX logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>SPCX <span class="muted">59.7 · Greed</span></span></a></li>
+<li><a href="../RKLB/"><span class="logo sm"><span aria-hidden="true">R</span><img src="https://images.financialmodelingprep.com/symbol/RKLB.png" alt="RKLB logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>RKLB <span class="muted">39.4 · Fear</span></span></a></li>
+<li><a href="../RTX/"><span class="logo sm"><span aria-hidden="true">R</span><img src="https://images.financialmodelingprep.com/symbol/RTX.png" alt="RTX logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>RTX <span class="muted">62.9 · Greed</span></span></a></li>
+<li><a href="../LMT/"><span class="logo sm"><span aria-hidden="true">L</span><img src="https://images.financialmodelingprep.com/symbol/LMT.png" alt="LMT logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>LMT <span class="muted">63.8 · Greed</span></span></a></li>
+<li><a href="../BA/"><span class="logo sm"><span aria-hidden="true">B</span><img src="https://images.financialmodelingprep.com/symbol/BA.png" alt="BA logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>BA <span class="muted">37.7 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../">Explore the full STOCK UNIVERSE map</a> — 132 US stocks as planets,
-colored by fear and greed sentiment.</p>
+<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
+colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
 
 <footer>
-<p>Data updated 2026-12-26T06:57:11.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
+<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
 Data reliability score for ASTS: 100/100.</p>
 <p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
 Sentiment scores describe recent price behavior, not future returns.</p>
