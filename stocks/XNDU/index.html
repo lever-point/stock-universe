@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,15.3 11.6,15.3 23.2,21.4 34.8,24.6 46.5,30.4 58.1,23.4 69.7,6.0 81.3,24.3 92.9,36.2 104.5,43.3 116.1,56.5 127.7,60.0 139.4,66.1 151.0,61.3 162.6,70.9 174.2,78.6 185.8,77.0 197.4,77.4 209.0,81.5 220.6,83.8 232.3,86.4 243.9,74.1 255.5,65.5 267.1,68.7 278.7,75.7 290.3,85.1 301.9,82.2 313.5,84.4 325.2,92.1 336.8,82.8 348.4,76.1 360.0,79.3 371.6,78.6 383.2,87.6 394.8,95.0 406.5,103.4 418.1,106.9 429.7,107.2 441.3,110.1 452.9,114.0 464.5,104.0 476.1,105.0 487.7,102.8 499.4,101.1 511.0,99.2 522.6,86.4 534.2,79.3 545.8,72.2 557.4,82.8 569.0,83.8 580.6,93.8 592.3,90.9 603.9,89.2 615.5,89.9 627.1,84.4 638.7,69.6 650.3,68.4 661.9,60.6 673.5,49.1 685.2,53.9 696.8,60.3 708.4,67.7 720.0,55.2" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the XNDU fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num">0.0</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:61%"></i></div></td><td class="num">61.1</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:34%"></i></div></td><td class="num">33.9</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:92%"></i></div></td><td class="num">92.5</td></tr>
 </table></div>
+</details>
 
-<h2>XNDU company quality score: 37.3 (grade D)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 37.3 <span class="muted">(grade D)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: Revenue growth — · Cash runway 5.5 yrs · PSR minimal revenue.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num">0</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:50%"></i></div></td><td class="num">50</td></tr>
@@ -147,9 +157,10 @@ Highlights: Revenue growth — · Cash runway 5.5 yrs · PSR minimal revenue.</p
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num">0</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:50%"></i></div></td><td class="num">50</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent XNDU sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-07</td><td class="num">20.1</td><td>Extreme Fear</td></tr>
 <tr><td>2026-12-10</td><td class="num">19.7</td><td>Extreme Fear</td></tr>
 <tr><td>2026-12-14</td><td class="num">22.4</td><td>Extreme Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: Revenue growth — · Cash runway 5.5 yrs · PSR minimal revenue.</p
 <tr><td>2026-12-21</td><td class="num">32.6</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">32.8</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: Revenue growth — · Cash runway 5.5 yrs · PSR minimal revenue.</p
 <li><a href="../LAES/"><span class="logo sm"><span aria-hidden="true">L</span><img src="https://images.financialmodelingprep.com/symbol/LAES.png" alt="LAES logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>LAES <span class="muted">45.9 · Neutral</span></span></a></li>
 <li><a href="../IBM/"><span class="logo sm"><span aria-hidden="true">I</span><img src="https://images.financialmodelingprep.com/symbol/IBM.png" alt="IBM logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>IBM <span class="muted">65.5 · Greed</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for XNDU: 95/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 95/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>
