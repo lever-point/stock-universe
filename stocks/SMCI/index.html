@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,20.3 11.6,23.8 23.2,23.5 34.8,19.7 46.5,11.7 58.1,13.9 69.7,12.7 81.3,6.0 92.9,15.8 104.5,19.9 116.1,28.5 127.7,32.6 139.4,47.5 151.0,50.6 162.6,66.3 174.2,64.1 185.8,62.5 197.4,48.4 209.0,56.8 220.6,60.3 232.3,61.5 243.9,50.6 255.5,47.3 267.1,53.6 278.7,60.3 290.3,71.7 301.9,67.4 313.5,75.5 325.2,86.9 336.8,79.3 348.4,80.0 360.0,83.7 371.6,71.7 383.2,87.3 394.8,87.8 406.5,96.2 418.1,100.2 429.7,99.1 441.3,101.5 452.9,111.5 464.5,98.4 476.1,107.1 487.7,103.9 499.4,101.9 511.0,101.8 522.6,93.4 534.2,93.7 545.8,92.1 557.4,98.4 569.0,105.0 580.6,108.3 592.3,101.4 603.9,108.2 615.5,111.8 627.1,113.5 638.7,114.0 650.3,105.2 661.9,94.3 673.5,91.5 685.2,89.7 696.8,91.9 708.4,85.4 720.0,84.2" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the SMCI fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:31%"></i></div></td><td class="num">31.4</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="num">57.9</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:59%"></i></div></td><td class="num">59.3</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="num">58.3</td></tr>
 </table></div>
+</details>
 
-<h2>SMCI company quality score: 56.1 (grade C)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 56.1 <span class="muted">(grade C)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: Revenue growth +77.8% · Cash runway 1.0 yrs · PSR 0.5x · F-score 2/9.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:64%"></i></div></td><td class="num">64</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:50%"></i></div></td><td class="num">50</td></tr>
@@ -147,9 +157,10 @@ Highlights: Revenue growth +77.8% · Cash runway 1.0 yrs · PSR 0.5x · F-score 
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:19%"></i></div></td><td class="num">19</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:38%"></i></div></td><td class="num">38</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent SMCI sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">30.7</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">22.3</td><td>Extreme Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">22.5</td><td>Extreme Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: Revenue growth +77.8% · Cash runway 1.0 yrs · PSR 0.5x · F-score 
 <tr><td>2026-12-21</td><td class="num">38.1</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">41.5</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: Revenue growth +77.8% · Cash runway 1.0 yrs · PSR 0.5x · F-score 
 <li><a href="../IONQ/"><span class="logo sm"><span aria-hidden="true">I</span><img src="https://images.financialmodelingprep.com/symbol/IONQ.png" alt="IONQ logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>IONQ <span class="muted">36.9 · Fear</span></span></a></li>
 <li><a href="../INOD/"><span class="logo sm"><span aria-hidden="true">I</span><img src="https://images.financialmodelingprep.com/symbol/INOD.png" alt="INOD logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>INOD <span class="muted">28.9 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for SMCI: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

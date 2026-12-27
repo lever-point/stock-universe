@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,11.3 11.6,13.1 23.2,11.1 34.8,6.0 46.5,27.3 58.1,18.9 69.7,36.9 81.3,36.5 92.9,43.7 104.5,41.9 116.1,48.5 127.7,49.9 139.4,57.3 151.0,62.3 162.6,73.8 174.2,68.9 185.8,65.8 197.4,61.0 209.0,73.1 220.6,75.7 232.3,72.6 243.9,67.4 255.5,60.7 267.1,60.2 278.7,72.5 290.3,83.8 301.9,81.0 313.5,91.9 325.2,111.9 336.8,113.1 348.4,103.1 360.0,104.1 371.6,93.1 383.2,94.5 394.8,98.2 406.5,104.7 418.1,103.5 429.7,101.0 441.3,99.8 452.9,114.0 464.5,100.1 476.1,108.4 487.7,110.6 499.4,102.4 511.0,90.4 522.6,83.8 534.2,87.4 545.8,86.4 557.4,95.0 569.0,102.4 580.6,101.4 592.3,96.1 603.9,103.5 615.5,102.4 627.1,98.8 638.7,102.1 650.3,89.6 661.9,75.6 673.5,79.4 685.2,79.8 696.8,84.8 708.4,81.0 720.0,82.2" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the STX fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:24%"></i></div></td><td class="num">24.1</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:55%"></i></div></td><td class="num">55.1</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:48%"></i></div></td><td class="num">47.7</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:59%"></i></div></td><td class="num">59.0</td></tr>
 </table></div>
+</details>
 
-<h2>STX company quality score: 77.5 (grade B)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 77.5 <span class="muted">(grade B)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: Revenue growth +34.1% · Cash runway cash-generating · PSR 11.3x · F-score 7/8.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">100</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:65%"></i></div></td><td class="num">65</td></tr>
@@ -147,9 +157,10 @@ Highlights: Revenue growth +34.1% · Cash runway cash-generating · PSR 11.3x ·
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:53%"></i></div></td><td class="num">53</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:74%"></i></div></td><td class="num">74</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent STX sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">32.6</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">25.4</td><td>Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">27.5</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: Revenue growth +34.1% · Cash runway cash-generating · PSR 11.3x ·
 <tr><td>2026-12-21</td><td class="num">38.1</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">37.7</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: Revenue growth +34.1% · Cash runway cash-generating · PSR 11.3x ·
 <li><a href="../MRVL/"><span class="logo sm"><span aria-hidden="true">M</span><img src="https://images.financialmodelingprep.com/symbol/MRVL.png" alt="MRVL logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>MRVL <span class="muted">36.9 · Fear</span></span></a></li>
 <li><a href="../TSM/"><span class="logo sm"><span aria-hidden="true">T</span><img src="https://images.financialmodelingprep.com/symbol/TSM.png" alt="TSM logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>TSM <span class="muted">36.1 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for STX: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,88.3 11.6,90.8 23.2,95.3 34.8,97.5 46.5,98.7 58.1,99.9 69.7,103.5 81.3,114.0 92.9,99.9 104.5,94.2 116.1,91.8 127.7,104.4 139.4,92.4 151.0,90.8 162.6,66.6 174.2,72.9 185.8,68.6 197.4,74.6 209.0,63.9 220.6,76.7 232.3,54.2 243.9,64.2 255.5,59.9 267.1,47.6 278.7,46.2 290.3,35.8 301.9,32.2 313.5,50.9 325.2,73.7 336.8,81.8 348.4,58.3 360.0,44.6 371.6,41.0 383.2,51.2 394.8,50.4 406.5,63.2 418.1,52.4 429.7,54.3 441.3,68.3 452.9,79.6 464.5,63.6 476.1,61.7 487.7,58.7 499.4,50.8 511.0,48.9 522.6,44.8 534.2,32.4 545.8,26.4 557.4,23.8 569.0,34.5 580.6,33.0 592.3,26.0 603.9,29.1 615.5,24.5 627.1,27.7 638.7,46.7 650.3,57.3 661.9,57.3 673.5,39.6 685.2,26.7 696.8,21.8 708.4,12.9 720.0,6.0" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the RTX fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="num">57.5</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:65%"></i></div></td><td class="num">65.1</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:65%"></i></div></td><td class="num">65.0</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:76%"></i></div></td><td class="num">76.5</td></tr>
 </table></div>
+</details>
 
-<h2>RTX company quality score: 46.1 (grade D)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 46.1 <span class="muted">(grade D)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: FCF/EV 2.9% · EBIT/EV 3.4% · Revenue growth +9.7% · F-score 6/8.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:22%"></i></div></td><td class="num">22</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:55%"></i></div></td><td class="num">55</td></tr>
@@ -147,9 +157,10 @@ Highlights: FCF/EV 2.9% · EBIT/EV 3.4% · Revenue growth +9.7% · F-score 6/8.<
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:50%"></i></div></td><td class="num">50</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:37%"></i></div></td><td class="num">37</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent RTX sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">54.6</td><td>Neutral</td></tr>
 <tr><td>2026-12-08</td><td class="num">54.3</td><td>Neutral</td></tr>
 <tr><td>2026-12-11</td><td class="num">57.4</td><td>Greed</td></tr>
@@ -157,6 +168,7 @@ Highlights: FCF/EV 2.9% · EBIT/EV 3.4% · Revenue growth +9.7% · F-score 6/8.<
 <tr><td>2026-12-21</td><td class="num">59.2</td><td>Greed</td></tr>
 <tr><td>2026-12-24</td><td class="num">62.9</td><td>Greed</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: FCF/EV 2.9% · EBIT/EV 3.4% · Revenue growth +9.7% · F-score 6/8.<
 <li><a href="../TDG/"><span class="logo sm"><span aria-hidden="true">T</span><img src="https://images.financialmodelingprep.com/symbol/TDG.png" alt="TDG logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>TDG <span class="muted">60.5 · Greed</span></span></a></li>
 <li><a href="../HEI/"><span class="logo sm"><span aria-hidden="true">H</span><img src="https://images.financialmodelingprep.com/symbol/HEI.png" alt="HEI logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>HEI <span class="muted">57.1 · Greed</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for RTX: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

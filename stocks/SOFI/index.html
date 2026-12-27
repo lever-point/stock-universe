@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,38.2 11.6,38.6 23.2,42.3 34.8,40.0 46.5,41.3 58.1,38.4 69.7,41.5 81.3,43.4 92.9,44.4 104.5,40.7 116.1,51.7 127.7,51.5 139.4,71.0 151.0,54.3 162.6,64.7 174.2,69.5 185.8,62.2 197.4,58.0 209.0,60.5 220.6,63.5 232.3,66.4 243.9,29.2 255.5,15.0 267.1,6.0 278.7,22.3 290.3,25.4 301.9,22.1 313.5,10.4 325.2,36.1 336.8,32.9 348.4,22.5 360.0,29.8 371.6,31.7 383.2,44.0 394.8,48.0 406.5,58.9 418.1,69.9 429.7,73.1 441.3,84.3 452.9,104.4 464.5,92.7 476.1,97.1 487.7,93.1 499.4,87.3 511.0,85.2 522.6,78.1 534.2,79.5 545.8,85.2 557.4,95.6 569.0,100.4 580.6,92.9 592.3,88.1 603.9,101.1 615.5,99.4 627.1,105.0 638.7,112.8 650.3,114.0 661.9,101.9 673.5,91.9 685.2,93.3 696.8,94.8 708.4,88.5 720.0,87.5" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the SOFI fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:26%"></i></div></td><td class="num">25.9</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:50%"></i></div></td><td class="num">49.5</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:65%"></i></div></td><td class="num">64.9</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:48%"></i></div></td><td class="num">47.7</td></tr>
 </table></div>
+</details>
 
-<h2>SOFI company quality score: 41.3 (grade D)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 41.3 <span class="muted">(grade D)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: ROE 4.3% · PBR 1.54x · F-score 1/6.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:69%"></i></div></td><td class="num">69</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:5%"></i></div></td><td class="num">5</td></tr>
@@ -147,9 +157,10 @@ Highlights: ROE 4.3% · PBR 1.54x · F-score 1/6.</p>
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:15%"></i></div></td><td class="num">15</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:48%"></i></div></td><td class="num">48</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent SOFI sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">31.1</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">31.1</td><td>Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">29.2</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: ROE 4.3% · PBR 1.54x · F-score 1/6.</p>
 <tr><td>2026-12-21</td><td class="num">35.5</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">38.3</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: ROE 4.3% · PBR 1.54x · F-score 1/6.</p>
 <li><a href="../COIN/"><span class="logo sm"><span aria-hidden="true">C</span><img src="https://images.financialmodelingprep.com/symbol/COIN.png" alt="COIN logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>COIN <span class="muted">23.9 · Extreme Fear</span></span></a></li>
 <li><a href="../CRCL/"><span class="logo sm"><span aria-hidden="true">C</span><img src="https://images.financialmodelingprep.com/symbol/CRCL.png" alt="CRCL logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>CRCL <span class="muted">25.7 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for SOFI: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>
