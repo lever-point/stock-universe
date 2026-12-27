@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,22.8 11.6,15.6 23.2,18.4 34.8,16.5 46.5,6.0 58.1,9.2 69.7,9.4 81.3,15.1 92.9,28.4 104.5,34.6 116.1,42.3 127.7,42.2 139.4,54.2 151.0,49.5 162.6,61.3 174.2,61.1 185.8,66.0 197.4,62.2 209.0,73.6 220.6,73.4 232.3,64.4 243.9,62.1 255.5,55.7 267.1,60.6 278.7,76.5 290.3,82.8 301.9,78.9 313.5,86.3 325.2,103.7 336.8,98.2 348.4,90.1 360.0,93.5 371.6,78.3 383.2,80.8 394.8,87.2 406.5,97.9 418.1,92.1 429.7,92.6 441.3,96.5 452.9,113.8 464.5,96.8 476.1,107.3 487.7,107.3 499.4,100.4 511.0,100.5 522.6,94.9 534.2,98.8 545.8,94.8 557.4,107.4 569.0,112.6 580.6,112.9 592.3,107.6 603.9,113.8 615.5,110.5 627.1,114.0 638.7,110.8 650.3,100.9 661.9,85.7 673.5,83.9 685.2,82.6 696.8,89.5 708.4,89.2 720.0,91.2" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the ARM fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:18%"></i></div></td><td class="num">17.9</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:52%"></i></div></td><td class="num">52.4</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:55%"></i></div></td><td class="num">54.8</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:63%"></i></div></td><td class="num">62.9</td></tr>
 </table></div>
+</details>
 
-<h2>ARM company quality score: 58.9 (grade C)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 58.9 <span class="muted">(grade C)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: FCF/EV 0.5% · EBIT/EV 0.5% · Revenue growth +22.8% · F-score 7/8.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:62%"></i></div></td><td class="num">62</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="num">58</td></tr>
@@ -147,9 +157,10 @@ Highlights: FCF/EV 0.5% · EBIT/EV 0.5% · Revenue growth +22.8% · F-score 7/8.
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:40%"></i></div></td><td class="num">40</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:3%"></i></div></td><td class="num">3</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent ARM sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">26.7</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">18.6</td><td>Extreme Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">21.4</td><td>Extreme Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: FCF/EV 0.5% · EBIT/EV 0.5% · Revenue growth +22.8% · F-score 7/8.
 <tr><td>2026-12-21</td><td class="num">35.3</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">33.6</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: FCF/EV 0.5% · EBIT/EV 0.5% · Revenue growth +22.8% · F-score 7/8.
 <li><a href="../MRVL/"><span class="logo sm"><span aria-hidden="true">M</span><img src="https://images.financialmodelingprep.com/symbol/MRVL.png" alt="MRVL logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>MRVL <span class="muted">36.9 · Fear</span></span></a></li>
 <li><a href="../TSM/"><span class="logo sm"><span aria-hidden="true">T</span><img src="https://images.financialmodelingprep.com/symbol/TSM.png" alt="TSM logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>TSM <span class="muted">36.1 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for ARM: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

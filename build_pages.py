@@ -182,6 +182,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -312,9 +320,7 @@ def stock_page(s, data, related, total):
     q = s.get("quality")
     if not q or q.get("score") is None:
         quality_html = f"""
-<h2>{t} company quality: not yet evaluated</h2>
-<p class="muted">Fundamental quality (profitability, cash flow, growth, balance sheet and more,
-from SEC filings) has not been evaluated for {t} yet. The sentiment score above is unaffected.</p>
+<p class="muted">Company quality: not yet evaluated</p>
 """
     else:
         rows = "".join(
@@ -331,10 +337,12 @@ from SEC filings) has not been evaluated for {t} yet. The sentiment score above 
             if label and not HANGUL.search(value)
         )
         quality_html = f"""
-<h2>{t} company quality score: {q['score']:.1f} (grade {esc(q.get('grade',''))})</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: {q['score']:.1f} <span class="muted">(grade {esc(q.get('grade',''))})</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 {f'Highlights: {highlights}.' if highlights else ''}</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr>{rows}</table></div>
+</details>
 """
 
     hist = (s.get("scoreHistory") or [])[-6:]
@@ -345,8 +353,9 @@ from SEC filings) has not been evaluated for {t} yet. The sentiment score above 
             f"<td>{zone(h['score'])[0]}</td></tr>\n" for h in hist
         )
         hist_html = f"""
-<h2>Recent {t} sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr>{items}</table></div>
+</details>
 """
 
     rel_items = "".join(
@@ -394,26 +403,23 @@ from SEC filings) has not been evaluated for {t} yet. The sentiment score above 
 
 {spark_svg(s.get('spark'))}
 
-<h2>How the {t} fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 {comp_rows}</table></div>
+</details>
 {quality_html}
 {hist_html}
 <h2>Related stocks</h2>
 <ul class="related">
 {rel_items}</ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — {total} US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated {esc(generated)} (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for {t}: {esc(rel.get('score','—'))}/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated {esc(generated)} (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability {esc(rel.get('score','—'))}/100 · <a href="../../en/">All {total} stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>
@@ -425,9 +431,11 @@ def index_page(stocks, data):
     rows = ""
     for s in sorted(stocks, key=lambda x: x["ticker"]):
         zlabel, zcolor = zone(s["score"])
-        rows += (f'<tr><td><a class="tickcell" href="{s["ticker"]}/">{logo_html(s)}'
+        industry = en_label(CLUSTER_EN, s.get("cluster"), galaxy_en(s.get("galaxy")))
+        search_key = esc(f'{s["ticker"]} {s.get("name","")} {industry}'.lower())
+        rows += (f'<tr data-search="{search_key}"><td><a class="tickcell" href="{s["ticker"]}/">{logo_html(s)}'
                  f'<strong>{s["ticker"]}</strong></a></td>'
-                 f'<td class="col-industry">{esc(en_label(CLUSTER_EN, s.get("cluster"), galaxy_en(s.get("galaxy"))))}</td>'
+                 f'<td class="col-industry">{esc(industry)}</td>'
                  f'<td class="num">{fmt_price(s)}</td>'
                  f'<td class="num" style="color:{zcolor}"><strong>{s["score"]:.1f}</strong></td>'
                  f'<td>{zlabel}</td></tr>\n')
@@ -453,11 +461,19 @@ def index_page(stocks, data):
 <header class="site"><a class="brand" href="../en/">STOCK <i>UNIVERSE</i></a><nav><a href="../en/">Home</a><a href="../" hreflang="ko">Korean</a></nav></header>
 <h1>Stock Fear and Greed Index by Ticker</h1>
 <p class="sub">{len(stocks)} US stocks · updated {esc(date_only(data.get('generatedAt')))} · 0 = extreme fear, 100 = extreme greed</p>
-<div class="tablewrap"><table><tr><th>Ticker</th><th class="col-industry">Industry</th><th class="num">Price</th><th class="num">Score</th><th>Zone</th></tr>
+<div class="searchbox"><input id="q" type="search" inputmode="search" autocomplete="off"
+placeholder="Search ticker — e.g. NVDA" aria-label="Search by ticker"></div>
+<p class="noresult" id="noresult">No matching ticker.</p>
+<div class="tablewrap"><table id="stocks"><tr><th>Ticker</th><th class="col-industry">Industry</th><th class="num">Price</th><th class="num">Score</th><th>Zone</th></tr>
 {rows}</table></div>
-<footer><p>For information only, not investment advice. <a href="../en/">STOCK UNIVERSE home</a> ·
-<a href="../" hreflang="ko">Interactive map (Korean)</a>.</p></footer>
+<footer><p>For information only — not investment advice.</p></footer>
 </div>
+<script>
+(function(){{var q=document.getElementById('q'),rows=document.querySelectorAll('#stocks tr[data-search]'),none=document.getElementById('noresult');
+q.addEventListener('input',function(){{var v=q.value.trim().toLowerCase(),shown=0;
+rows.forEach(function(r){{var hit=!v||r.getAttribute('data-search').indexOf(v)>-1;r.style.display=hit?'':'none';if(hit)shown++;}});
+none.style.display=shown?'none':'block';}});}})();
+</script>
 </body>
 </html>
 """
@@ -544,42 +560,31 @@ def en_page(stocks, data):
 <header class="site"><a class="brand" href="./">STOCK <i>UNIVERSE</i></a><nav><a href="../stocks/">All stocks</a><a href="../" hreflang="ko">Korean</a></nav></header>
 <h1>Stock Fear and Greed Index, Mapped as a Universe</h1>
 <p class="sub">{len(stocks)} US stocks · {len(galaxies)} galaxies · updated {esc(updated)}</p>
-<p>STOCK UNIVERSE turns the US market into a map you can explore: every stock is a planet,
-colored by its fear and greed sentiment — blue for fear, red for greed. It is built for
-contrarian, long-term investors looking for companies the crowd is neglecting while their
-fundamentals stay sound. Sentiment (0 = extreme fear, 100 = extreme greed) and fundamental
-quality are scored separately, so a cheap-looking planet still has to prove it is a good one.</p>
+<p class="muted">Every stock is a planet: blue = fear, red = greed. Sentiment and company quality, scored separately.</p>
 {market_html}
 <h2>Galaxies by sentiment</h2>
-<p class="muted">Industry galaxies sorted from most fearful to most greedy. Each galaxy score
-comes from its sector ETF proxy.</p>
 <div class="galaxies">
 {galaxy_cards}</div>
 
 <h2>Deepest in the fear zone</h2>
-<p class="muted">The {len(fearful)} lowest sentiment scores right now. Fear alone is not a buy
-signal — check the quality score before drawing conclusions.</p>
 {rank_list(fearful, fear_right)}
 
 <h2>Highest company quality</h2>
-<p class="muted">Fundamental quality from SEC filings (profitability, cash flow, growth, balance
-sheet, competitive edge, shareholder value, valuation). {len(evaluated)} of {len(stocks)} stocks
-evaluated so far; the rest are marked "not yet evaluated" on their pages.</p>
 {rank_list(best_quality, quality_right)}
 
-<h2>How the score works</h2>
-<p>Each stock's sentiment blends six components — momentum vs. the 125-day average, RSI,
-52-week position, relative strength vs. SPY, volatility and volume sentiment — then mixes in
-sector ETF sentiment: <strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
-<p><a href="../stocks/">Browse all {len(stocks)} stocks by ticker</a> ·
-<a href="../" hreflang="ko">Open the interactive universe map (Korean)</a></p>
+<details class="fold"><summary>How the score works</summary>
+<p class="muted">Six components — momentum vs. 125-day average, RSI, 52-week position, relative
+strength vs. SPY, volatility, volume sentiment — blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.
+Quality is scored separately from SEC filings; {len(evaluated)} of {len(stocks)} stocks evaluated.</p>
+</details>
+<p><a href="../stocks/">Browse all {len(stocks)} stocks</a> ·
+<a href="../" hreflang="ko">Interactive map (Korean)</a></p>
 
 <footer>
-<p>Data updated {esc(data.get("generatedAt", ""))} (UTC). Prices from public market data;
-fundamentals from SEC EDGAR filings.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or
-sell any security. Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated {esc(data.get("generatedAt", ""))} (UTC) · Prices: public market data · Fundamentals: SEC EDGAR</p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,65.0 11.6,61.7 23.2,51.6 34.8,49.6 46.5,55.0 58.1,53.4 69.7,54.4 81.3,62.3 92.9,50.0 104.5,48.2 116.1,54.3 127.7,57.1 139.4,50.5 151.0,34.2 162.6,43.8 174.2,41.0 185.8,26.6 197.4,29.1 209.0,6.0 220.6,16.0 232.3,23.8 243.9,39.1 255.5,37.0 267.1,39.4 278.7,36.3 290.3,34.5 301.9,42.4 313.5,38.9 325.2,42.0 336.8,52.6 348.4,55.5 360.0,56.5 371.6,55.1 383.2,53.7 394.8,47.0 406.5,42.6 418.1,58.2 429.7,72.1 441.3,78.9 452.9,84.8 464.5,75.4 476.1,63.4 487.7,62.2 499.4,59.3 511.0,71.8 522.6,76.7 534.2,77.2 545.8,84.6 557.4,83.5 569.0,89.0 580.6,80.5 592.3,99.1 603.9,105.2 615.5,99.4 627.1,103.8 638.7,114.0 650.3,109.3 661.9,107.5 673.5,103.6 685.2,107.3 696.8,102.4 708.4,103.7 720.0,97.3" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the ADBE fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:32%"></i></div></td><td class="num">31.5</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:44%"></i></div></td><td class="num">43.9</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:64%"></i></div></td><td class="num">64.4</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:33%"></i></div></td><td class="num">33.0</td></tr>
 </table></div>
+</details>
 
-<h2>ADBE company quality score: 83.6 (grade A)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 83.6 <span class="muted">(grade A)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: FCF/EV 12.3% · EBIT/EV 10.9% · Revenue growth +10.5% · F-score 7/9.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">100</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">100</td></tr>
@@ -147,9 +157,10 @@ Highlights: FCF/EV 12.3% · EBIT/EV 10.9% · Revenue growth +10.5% · F-score 7/
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">100</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:69%"></i></div></td><td class="num">69</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent ADBE sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">34.2</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">37.7</td><td>Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">31.2</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: FCF/EV 12.3% · EBIT/EV 10.9% · Revenue growth +10.5% · F-score 7/
 <tr><td>2026-12-21</td><td class="num">35.2</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">38.7</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: FCF/EV 12.3% · EBIT/EV 10.9% · Revenue growth +10.5% · F-score 7/
 <li><a href="../INTU/"><span class="logo sm"><span aria-hidden="true">I</span><img src="https://images.financialmodelingprep.com/symbol/INTU.png" alt="INTU logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>INTU <span class="muted">45.7 · Neutral</span></span></a></li>
 <li><a href="../ADSK/"><span class="logo sm"><span aria-hidden="true">A</span><img src="https://images.financialmodelingprep.com/symbol/ADSK.png" alt="ADSK logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>ADSK <span class="muted">44.6 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for ADBE: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

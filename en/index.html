@@ -92,6 +92,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -105,11 +113,7 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 <header class="site"><a class="brand" href="./">STOCK <i>UNIVERSE</i></a><nav><a href="../stocks/">All stocks</a><a href="../" hreflang="ko">Korean</a></nav></header>
 <h1>Stock Fear and Greed Index, Mapped as a Universe</h1>
 <p class="sub">329 US stocks · 8 galaxies · updated 2026-12-27</p>
-<p>STOCK UNIVERSE turns the US market into a map you can explore: every stock is a planet,
-colored by its fear and greed sentiment — blue for fear, red for greed. It is built for
-contrarian, long-term investors looking for companies the crowd is neglecting while their
-fundamentals stay sound. Sentiment (0 = extreme fear, 100 = extreme greed) and fundamental
-quality are scored separately, so a cheap-looking planet still has to prove it is a good one.</p>
+<p class="muted">Every stock is a planet: blue = fear, red = greed. Sentiment and company quality, scored separately.</p>
 
 <h2>S&amp;P 500 (SPY) fear and greed index today</h2>
 <div class="scorebox">
@@ -121,8 +125,6 @@ quality are scored separately, so a cheap-looking planet still has to prove it i
 </div>
 
 <h2>Galaxies by sentiment</h2>
-<p class="muted">Industry galaxies sorted from most fearful to most greedy. Each galaxy score
-comes from its sector ETF proxy.</p>
 <div class="galaxies">
 <div class="galaxy">
 <div class="name">Semiconductors</div>
@@ -167,8 +169,6 @@ comes from its sector ETF proxy.</p>
 </div>
 
 <h2>Deepest in the fear zone</h2>
-<p class="muted">The 10 lowest sentiment scores right now. Fear alone is not a buy
-signal — check the quality score before drawing conclusions.</p>
 <ul class="rank">
 <li><a href="../stocks/MSTR/"><span class="logo"><span aria-hidden="true">M</span><img src="https://images.financialmodelingprep.com/symbol/MSTR.png" alt="MSTR logo" width="28" height="28" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="rt">MSTR <span class="muted">Crypto &amp; Bitcoin</span></span><span class="rq">Quality 46.3</span><span class="rs" style="color:#5b9dff">19.8 · Extreme Fear</span></a></li>
 <li><a href="../stocks/MARA/"><span class="logo"><span aria-hidden="true">M</span><img src="https://images.financialmodelingprep.com/symbol/MARA.png" alt="MARA logo" width="28" height="28" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="rt">MARA <span class="muted">Crypto Mining</span></span><span class="rq">Quality 32.7</span><span class="rs" style="color:#5b9dff">21.4 · Extreme Fear</span></a></li>
@@ -183,9 +183,6 @@ signal — check the quality score before drawing conclusions.</p>
 </ul>
 
 <h2>Highest company quality</h2>
-<p class="muted">Fundamental quality from SEC filings (profitability, cash flow, growth, balance
-sheet, competitive edge, shareholder value, valuation). 323 of 329 stocks
-evaluated so far; the rest are marked "not yet evaluated" on their pages.</p>
 <ul class="rank">
 <li><a href="../stocks/MU/"><span class="logo"><span aria-hidden="true">M</span><img src="https://images.financialmodelingprep.com/symbol/MU.png" alt="MU logo" width="28" height="28" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="rt">MU <span class="muted">Memory Semiconductors</span></span><span class="rq" style="color:#8fbcff">Sentiment 40.1 · Fear</span><span class="rs" style="color:#e8c476">Quality 94.9</span></a></li>
 <li><a href="../stocks/SNDK/"><span class="logo"><span aria-hidden="true">S</span><img src="https://images.financialmodelingprep.com/symbol/SNDK.png" alt="SNDK logo" width="28" height="28" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="rt">SNDK <span class="muted">Memory Semiconductors</span></span><span class="rq" style="color:#8fbcff">Sentiment 27.3 · Fear</span><span class="rs" style="color:#e8c476">Quality 86.2</span></a></li>
@@ -199,19 +196,19 @@ evaluated so far; the rest are marked "not yet evaluated" on their pages.</p>
 <li><a href="../stocks/V/"><span class="logo"><span aria-hidden="true">V</span><img src="https://images.financialmodelingprep.com/symbol/V.png" alt="V logo" width="28" height="28" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="rt">V <span class="muted">Payment Networks</span></span><span class="rq" style="color:#ff8a7a">Sentiment 70.9 · Greed</span><span class="rs" style="color:#e8c476">Quality 83.0</span></a></li>
 </ul>
 
-<h2>How the score works</h2>
-<p>Each stock's sentiment blends six components — momentum vs. the 125-day average, RSI,
-52-week position, relative strength vs. SPY, volatility and volume sentiment — then mixes in
-sector ETF sentiment: <strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
-<p><a href="../stocks/">Browse all 329 stocks by ticker</a> ·
-<a href="../" hreflang="ko">Open the interactive universe map (Korean)</a></p>
+<details class="fold"><summary>How the score works</summary>
+<p class="muted">Six components — momentum vs. 125-day average, RSI, 52-week position, relative
+strength vs. SPY, volatility, volume sentiment — blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.
+Quality is scored separately from SEC filings; 323 of 329 stocks evaluated.</p>
+</details>
+<p><a href="../stocks/">Browse all 329 stocks</a> ·
+<a href="../" hreflang="ko">Interactive map (Korean)</a></p>
 
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data;
-fundamentals from SEC EDGAR filings.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or
-sell any security. Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR</p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

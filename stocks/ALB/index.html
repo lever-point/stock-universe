@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,6.8 11.6,6.0 23.2,12.4 34.8,15.1 46.5,16.6 58.1,17.4 69.7,10.4 81.3,23.0 92.9,25.3 104.5,28.2 116.1,37.9 127.7,40.9 139.4,39.8 151.0,39.0 162.6,48.5 174.2,51.4 185.8,47.5 197.4,52.0 209.0,58.8 220.6,54.8 232.3,55.7 243.9,36.3 255.5,43.3 267.1,56.2 278.7,64.2 290.3,65.7 301.9,67.0 313.5,50.3 325.2,38.4 336.8,35.3 348.4,35.8 360.0,50.4 371.6,46.8 383.2,50.7 394.8,55.3 406.5,74.1 418.1,75.8 429.7,82.3 441.3,92.4 452.9,103.7 464.5,93.7 476.1,100.5 487.7,97.4 499.4,92.4 511.0,94.1 522.6,91.7 534.2,89.7 545.8,82.5 557.4,86.0 569.0,87.2 580.6,103.7 592.3,96.3 603.9,109.1 615.5,107.6 627.1,109.1 638.7,114.0 650.3,108.8 661.9,95.1 673.5,98.2 685.2,87.8 696.8,92.5 708.4,93.8 720.0,93.2" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the ALB fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:17%"></i></div></td><td class="num">17.3</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:48%"></i></div></td><td class="num">47.5</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:53%"></i></div></td><td class="num">53.1</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:40%"></i></div></td><td class="num">40.2</td></tr>
 </table></div>
+</details>
 
-<h2>ALB company quality score: 62.9 (grade C)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 62.9 <span class="muted">(grade C)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: Revenue growth -4.4% · Cash runway cash-generating · PSR 1.9x · F-score 8/9.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:57%"></i></div></td><td class="num">57</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:67%"></i></div></td><td class="num">67</td></tr>
@@ -147,9 +157,10 @@ Highlights: Revenue growth -4.4% · Cash runway cash-generating · PSR 1.9x · F
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:57%"></i></div></td><td class="num">57</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">100</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent ALB sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">30.5</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">24.5</td><td>Extreme Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">25.1</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: Revenue growth -4.4% · Cash runway cash-generating · PSR 1.9x · F
 <tr><td>2026-12-21</td><td class="num">32.2</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">32.0</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: Revenue growth -4.4% · Cash runway cash-generating · PSR 1.9x · F
 <li><a href="../B/"><span class="logo sm"><span aria-hidden="true">B</span><img src="https://images.financialmodelingprep.com/symbol/B.png" alt="B logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>B <span class="muted">43.1 · Fear</span></span></a></li>
 <li><a href="../BHP/"><span class="logo sm"><span aria-hidden="true">B</span><img src="https://images.financialmodelingprep.com/symbol/BHP.png" alt="BHP logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>BHP <span class="muted">49.1 · Neutral</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for ALB: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>
