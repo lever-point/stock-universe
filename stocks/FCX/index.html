@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,12.7 11.6,17.3 23.2,20.4 34.8,23.2 46.5,12.4 58.1,10.2 69.7,10.4 81.3,13.1 92.9,15.9 104.5,6.0 116.1,7.6 127.7,11.0 139.4,21.9 151.0,20.2 162.6,22.2 174.2,21.4 185.8,24.8 197.4,24.7 209.0,41.5 220.6,39.2 232.3,39.3 243.9,36.2 255.5,33.6 267.1,35.4 278.7,49.7 290.3,47.8 301.9,52.5 313.5,49.2 325.2,67.6 336.8,61.6 348.4,50.3 360.0,58.2 371.6,51.1 383.2,57.6 394.8,62.3 406.5,78.1 418.1,77.7 429.7,92.7 441.3,101.8 452.9,114.0 464.5,99.5 476.1,107.2 487.7,104.0 499.4,95.4 511.0,95.6 522.6,88.9 534.2,86.3 545.8,83.5 557.4,82.5 569.0,88.5 580.6,87.4 592.3,83.2 603.9,93.1 615.5,94.3 627.1,103.1 638.7,107.0 650.3,105.7 661.9,96.5 673.5,94.9 685.2,92.4 696.8,95.2 708.4,92.4 720.0,93.8" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the FCX fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:22%"></i></div></td><td class="num">22.2</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:45%"></i></div></td><td class="num">45.1</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:63%"></i></div></td><td class="num">63.0</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:69%"></i></div></td><td class="num">69.1</td></tr>
 </table></div>
+</details>
 
-<h2>FCX company quality score: 79.1 (grade B)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 79.1 <span class="muted">(grade B)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: Revenue growth +0.1% · Cash runway cash-generating · PSR 2.9x · F-score 6/8.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:95%"></i></div></td><td class="num">95</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:88%"></i></div></td><td class="num">88</td></tr>
@@ -147,9 +157,10 @@ Highlights: Revenue growth +0.1% · Cash runway cash-generating · PSR 2.9x · F
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:70%"></i></div></td><td class="num">70</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:98%"></i></div></td><td class="num">98</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent FCX sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">34.7</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">33.5</td><td>Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">30.8</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: Revenue growth +0.1% · Cash runway cash-generating · PSR 2.9x · F
 <tr><td>2026-12-21</td><td class="num">35.4</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">36.9</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: Revenue growth +0.1% · Cash runway cash-generating · PSR 2.9x · F
 <li><a href="../AEM/"><span class="logo sm"><span aria-hidden="true">A</span><img src="https://images.financialmodelingprep.com/symbol/AEM.png" alt="AEM logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>AEM <span class="muted">45.8 · Neutral</span></span></a></li>
 <li><a href="../B/"><span class="logo sm"><span aria-hidden="true">B</span><img src="https://images.financialmodelingprep.com/symbol/B.png" alt="B logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>B <span class="muted">43.1 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for FCX: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

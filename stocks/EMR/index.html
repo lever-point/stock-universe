@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,66.1 11.6,77.4 23.2,88.8 34.8,70.4 46.5,54.3 58.1,50.5 69.7,55.4 81.3,67.0 92.9,67.8 104.5,53.1 116.1,49.8 127.7,44.3 139.4,57.1 151.0,51.5 162.6,55.1 174.2,60.0 185.8,60.4 197.4,46.4 209.0,61.3 220.6,54.4 232.3,53.8 243.9,29.7 255.5,22.0 267.1,6.0 278.7,36.7 290.3,31.3 301.9,29.0 313.5,7.6 325.2,49.0 336.8,50.4 348.4,12.5 360.0,22.9 371.6,25.5 383.2,26.2 394.8,29.1 406.5,59.4 418.1,67.3 429.7,52.2 441.3,75.5 452.9,110.8 464.5,71.8 476.1,78.8 487.7,77.5 499.4,50.7 511.0,48.4 522.6,8.9 534.2,21.6 545.8,12.6 557.4,25.9 569.0,46.5 580.6,52.4 592.3,55.1 603.9,100.7 615.5,92.6 627.1,92.4 638.7,114.0 650.3,79.1 661.9,66.5 673.5,49.5 685.2,49.1 696.8,52.8 708.4,39.5 720.0,39.6" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the EMR fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="num">57.5</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:55%"></i></div></td><td class="num">55.0</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:37%"></i></div></td><td class="num">37.1</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:64%"></i></div></td><td class="num">63.8</td></tr>
 </table></div>
+</details>
 
-<h2>EMR company quality score: 51.5 (grade C)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 51.5 <span class="muted">(grade C)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: FCF/EV 3.8% · EBIT/EV — · Revenue growth +5.4% · F-score 9/9.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:56%"></i></div></td><td class="num">56</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:70%"></i></div></td><td class="num">70</td></tr>
@@ -147,9 +157,10 @@ Highlights: FCF/EV 3.8% · EBIT/EV — · Revenue growth +5.4% · F-score 9/9.</
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:63%"></i></div></td><td class="num">63</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:45%"></i></div></td><td class="num">45</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent EMR sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">60.1</td><td>Greed</td></tr>
 <tr><td>2026-12-08</td><td class="num">53.3</td><td>Neutral</td></tr>
 <tr><td>2026-12-11</td><td class="num">46.7</td><td>Neutral</td></tr>
@@ -157,6 +168,7 @@ Highlights: FCF/EV 3.8% · EBIT/EV — · Revenue growth +5.4% · F-score 9/9.</
 <tr><td>2026-12-21</td><td class="num">57.7</td><td>Greed</td></tr>
 <tr><td>2026-12-24</td><td class="num">59.6</td><td>Greed</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: FCF/EV 3.8% · EBIT/EV — · Revenue growth +5.4% · F-score 9/9.</
 <li><a href="../MMM/"><span class="logo sm"><span aria-hidden="true">M</span><img src="https://images.financialmodelingprep.com/symbol/MMM.png" alt="MMM logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>MMM <span class="muted">62.6 · Greed</span></span></a></li>
 <li><a href="../CMI/"><span class="logo sm"><span aria-hidden="true">C</span><img src="https://images.financialmodelingprep.com/symbol/CMI.png" alt="CMI logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>CMI <span class="muted">41.8 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for EMR: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,114.0 11.6,108.4 23.2,112.6 34.8,111.4 46.5,107.0 58.1,105.5 69.7,90.8 81.3,94.1 92.9,90.0 104.5,89.5 116.1,83.3 127.7,79.6 139.4,75.2 151.0,77.2 162.6,59.8 174.2,78.4 185.8,67.8 197.4,67.5 209.0,36.8 220.6,44.0 232.3,42.1 243.9,39.4 255.5,38.2 267.1,18.8 278.7,14.5 290.3,9.6 301.9,25.8 313.5,13.2 325.2,8.2 336.8,23.7 348.4,23.2 360.0,25.2 371.6,23.9 383.2,23.5 394.8,13.0 406.5,9.4 418.1,19.6 429.7,16.9 441.3,27.1 452.9,22.4 464.5,16.4 476.1,13.3 487.7,8.6 499.4,6.0 511.0,18.4 522.6,21.2 534.2,15.2 545.8,12.8 557.4,17.9 569.0,17.9 580.6,28.3 592.3,31.6 603.9,43.8 615.5,58.1 627.1,63.9 638.7,71.8 650.3,71.9 661.9,63.6 673.5,61.0 685.2,61.9 696.8,57.8 708.4,56.6 720.0,50.5" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the EXC fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:48%"></i></div></td><td class="num">48.4</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:46%"></i></div></td><td class="num">45.5</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:68%"></i></div></td><td class="num">68.2</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:27%"></i></div></td><td class="num">26.7</td></tr>
 </table></div>
+</details>
 
-<h2>EXC company quality score: 41.3 (grade D)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 41.3 <span class="muted">(grade D)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: FCF/EV -2.4% · EBIT/EV 5.5% · Revenue growth +5.3% · F-score 4/8.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:30%"></i></div></td><td class="num">30</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:45%"></i></div></td><td class="num">45</td></tr>
@@ -147,9 +157,10 @@ Highlights: FCF/EV -2.4% · EBIT/EV 5.5% · Revenue growth +5.3% · F-score 4/8.
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:30%"></i></div></td><td class="num">30</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:46%"></i></div></td><td class="num">46</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent EXC sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">60.7</td><td>Greed</td></tr>
 <tr><td>2026-12-08</td><td class="num">55.0</td><td>Neutral</td></tr>
 <tr><td>2026-12-11</td><td class="num">44.4</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: FCF/EV -2.4% · EBIT/EV 5.5% · Revenue growth +5.3% · F-score 4/8.
 <tr><td>2026-12-21</td><td class="num">45.6</td><td>Neutral</td></tr>
 <tr><td>2026-12-24</td><td class="num">49.3</td><td>Neutral</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: FCF/EV -2.4% · EBIT/EV 5.5% · Revenue growth +5.3% · F-score 4/8.
 <li><a href="../D/"><span class="logo sm"><span aria-hidden="true">D</span><img src="https://images.financialmodelingprep.com/symbol/D.png" alt="D logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>D <span class="muted">56.2 · Greed</span></span></a></li>
 <li><a href="../XEL/"><span class="logo sm"><span aria-hidden="true">X</span><img src="https://images.financialmodelingprep.com/symbol/XEL.png" alt="XEL logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>XEL <span class="muted">59.2 · Greed</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for EXC: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,102.2 11.6,101.0 23.2,101.3 34.8,103.2 46.5,100.2 58.1,97.6 69.7,79.7 81.3,86.2 92.9,91.2 104.5,87.7 116.1,84.0 127.7,84.1 139.4,96.2 151.0,91.1 162.6,91.5 174.2,97.1 185.8,86.9 197.4,66.7 209.0,69.3 220.6,74.1 232.3,69.6 243.9,50.2 255.5,49.5 267.1,47.9 278.7,60.4 290.3,32.8 301.9,24.9 313.5,6.0 325.2,27.2 336.8,29.8 348.4,20.9 360.0,21.7 371.6,27.0 383.2,40.5 394.8,39.9 406.5,50.5 418.1,71.1 429.7,60.7 441.3,79.1 452.9,112.2 464.5,114.0 476.1,100.1 487.7,88.1 499.4,80.3 511.0,72.9 522.6,64.6 534.2,58.1 545.8,42.0 557.4,49.9 569.0,56.3 580.6,59.7 592.3,56.2 603.9,73.2 615.5,78.8 627.1,67.5 638.7,68.6 650.3,65.8 661.9,59.1 673.5,54.1 685.2,49.3 696.8,58.1 708.4,56.3 720.0,39.6" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the CWEN fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:56%"></i></div></td><td class="num">56.4</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:60%"></i></div></td><td class="num">59.8</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:63%"></i></div></td><td class="num">62.8</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:86%"></i></div></td><td class="num">86.5</td></tr>
 </table></div>
+</details>
 
-<h2>CWEN company quality score: 52.3 (grade C)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 52.3 <span class="muted">(grade C)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: FCF/EV 2.3% · EBIT/EV 1.0% · Revenue growth -2.4% · F-score 4/8.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:70%"></i></div></td><td class="num">70</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:76%"></i></div></td><td class="num">76</td></tr>
@@ -147,9 +157,10 @@ Highlights: FCF/EV 2.3% · EBIT/EV 1.0% · Revenue growth -2.4% · F-score 4/8.<
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:38%"></i></div></td><td class="num">38</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:43%"></i></div></td><td class="num">43</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent CWEN sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">50.6</td><td>Neutral</td></tr>
 <tr><td>2026-12-08</td><td class="num">45.5</td><td>Neutral</td></tr>
 <tr><td>2026-12-11</td><td class="num">40.4</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: FCF/EV 2.3% · EBIT/EV 1.0% · Revenue growth -2.4% · F-score 4/8.<
 <tr><td>2026-12-21</td><td class="num">54.7</td><td>Neutral</td></tr>
 <tr><td>2026-12-24</td><td class="num">58.1</td><td>Greed</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: FCF/EV 2.3% · EBIT/EV 1.0% · Revenue growth -2.4% · F-score 4/8.<
 <li><a href="../ENPH/"><span class="logo sm"><span aria-hidden="true">E</span><img src="https://images.financialmodelingprep.com/symbol/ENPH.png" alt="ENPH logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>ENPH <span class="muted">31.6 · Fear</span></span></a></li>
 <li><a href="../SEDG/"><span class="logo sm"><span aria-hidden="true">S</span><img src="https://images.financialmodelingprep.com/symbol/SEDG.png" alt="SEDG logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>SEDG <span class="muted">28.8 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for CWEN: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>
