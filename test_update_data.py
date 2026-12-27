@@ -462,11 +462,11 @@ class TestInitialDataFiles(unittest.TestCase):
     def test_universe_shape(self):
         if not self.universe:
             self.skipTest("universe.json 없음")
-        self.assertEqual(len(self.universe["stocks"]), 132)
+        self.assertEqual(len(self.universe["stocks"]), 329)
         self.assertEqual(len(self.universe["galaxies"]), 8)
         self.assertEqual(self.universe["marketProxy"]["ticker"], "SPY")
         tickers = [s["ticker"] for s in self.universe["stocks"]]
-        self.assertEqual(len(set(tickers)), 132)
+        self.assertEqual(len(set(tickers)), 329)
 
     def test_data_blend_all_stocks(self):
         if not self.data:
@@ -487,7 +487,7 @@ class TestInitialDataFiles(unittest.TestCase):
         for s_ in self.data["stocks"]:
             if not s_["ok"]:
                 self.assertTrue(s_["error"])
-        self.assertEqual(self.data["dataMeta"]["totalCount"], 132)
+        self.assertEqual(self.data["dataMeta"]["totalCount"], 329)
         for s in self.data["stocks"]:
             self.assertIsInstance(s.get("businessSignals"), list, s["ticker"])
             for sig in s["businessSignals"]:

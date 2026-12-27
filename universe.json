@@ -474,7 +474,7 @@
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
    "sectorLabel": "반도체",
-   "marketCap": 56921536000000
+   "marketCap": 1800000000000
   },
   {
    "ticker": "ASML",
@@ -1312,6 +1312,1779 @@
    "sectorTicker": "XLB",
    "sectorLabel": "소재·자원",
    "marketCap": 74000000000
+  },
+  {
+   "ticker": "TXN",
+   "name": "텍사스 인스트루먼트",
+   "galaxy": "semiconductor",
+   "cluster": "아날로그·전력반도체",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "ADI",
+   "name": "아날로그 디바이스",
+   "galaxy": "semiconductor",
+   "cluster": "아날로그·전력반도체",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "NXPI",
+   "name": "NXP 반도체",
+   "galaxy": "semiconductor",
+   "cluster": "아날로그·전력반도체",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 45000000000
+  },
+  {
+   "ticker": "ON",
+   "name": "온세미",
+   "galaxy": "semiconductor",
+   "cluster": "아날로그·전력반도체",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "MCHP",
+   "name": "마이크로칩 테크놀로지",
+   "galaxy": "semiconductor",
+   "cluster": "아날로그·전력반도체",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "MPWR",
+   "name": "모놀리식 파워 시스템즈",
+   "galaxy": "semiconductor",
+   "cluster": "아날로그·전력반도체",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "AMAT",
+   "name": "어플라이드 머티어리얼즈",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "LRCX",
+   "name": "램 리서치",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "KLAC",
+   "name": "KLA",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "CDNS",
+   "name": "케이던스 디자인 시스템즈",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "TER",
+   "name": "테라다인",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "ENTG",
+   "name": "엔테그리스",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "KEYS",
+   "name": "키사이트 테크놀로지스",
+   "galaxy": "semiconductor",
+   "cluster": "파운드리·장비",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "ARM",
+   "name": "Arm 홀딩스",
+   "galaxy": "semiconductor",
+   "cluster": "CPU·모바일",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": 150000000000
+  },
+  {
+   "ticker": "WDC",
+   "name": "웨스턴 디지털",
+   "galaxy": "semiconductor",
+   "cluster": "메모리",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체·메모리",
+   "marketCap": null
+  },
+  {
+   "ticker": "MTSI",
+   "name": "MACOM 테크놀로지",
+   "galaxy": "semiconductor",
+   "cluster": "광통신",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "LITE",
+   "name": "루멘텀 홀딩스",
+   "galaxy": "semiconductor",
+   "cluster": "광통신",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "CIEN",
+   "name": "시에나",
+   "galaxy": "semiconductor",
+   "cluster": "광통신",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "CSCO",
+   "name": "시스코 시스템즈",
+   "galaxy": "semiconductor",
+   "cluster": "네트워크·연결",
+   "sectorTicker": "SMH",
+   "sectorLabel": "반도체",
+   "marketCap": null
+  },
+  {
+   "ticker": "NOW",
+   "name": "서비스나우",
+   "galaxy": "ai",
+   "cluster": "클라우드",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "SNOW",
+   "name": "스노우플레이크",
+   "galaxy": "ai",
+   "cluster": "클라우드",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "DDOG",
+   "name": "데이터독",
+   "galaxy": "ai",
+   "cluster": "클라우드",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 65000000000
+  },
+  {
+   "ticker": "MDB",
+   "name": "몽고DB",
+   "galaxy": "ai",
+   "cluster": "클라우드",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "NET",
+   "name": "클라우드플레어",
+   "galaxy": "ai",
+   "cluster": "클라우드",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "TEAM",
+   "name": "아틀라시안",
+   "galaxy": "ai",
+   "cluster": "클라우드",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 55000000000
+  },
+  {
+   "ticker": "WDAY",
+   "name": "워크데이",
+   "galaxy": "ai",
+   "cluster": "클라우드",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "INTU",
+   "name": "인튜이트",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "ADBE",
+   "name": "어도비",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "ADSK",
+   "name": "오토데스크",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "ACN",
+   "name": "액센츄어",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "TTD",
+   "name": "트레이드 데스크",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "DUOL",
+   "name": "듀오링고",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "U",
+   "name": "유니티 소프트웨어",
+   "galaxy": "ai",
+   "cluster": "AI 소프트웨어·SaaS",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "RBLX",
+   "name": "로블록스",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "RDDT",
+   "name": "레딧",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "MELI",
+   "name": "메르카도리브레",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 110000000000
+  },
+  {
+   "ticker": "SE",
+   "name": "씨 리미티드",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 85000000000
+  },
+  {
+   "ticker": "PDD",
+   "name": "PDD 홀딩스",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 170000000000
+  },
+  {
+   "ticker": "EBAY",
+   "name": "이베이",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "DASH",
+   "name": "도어대시",
+   "galaxy": "ai",
+   "cluster": "플랫폼·커머스",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "DELL",
+   "name": "델 테크놀로지스",
+   "galaxy": "ai",
+   "cluster": "AI 인프라",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "HPE",
+   "name": "휴렛팩커드 엔터프라이즈",
+   "galaxy": "ai",
+   "cluster": "AI 인프라",
+   "sectorTicker": "AIQ",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "ZS",
+   "name": "지스케일러",
+   "galaxy": "ai",
+   "cluster": "사이버보안",
+   "sectorTicker": "CIBR",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "OKTA",
+   "name": "옥타",
+   "galaxy": "ai",
+   "cluster": "사이버보안",
+   "sectorTicker": "CIBR",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": null
+  },
+  {
+   "ticker": "CHKP",
+   "name": "체크포인트 소프트웨어",
+   "galaxy": "ai",
+   "cluster": "사이버보안",
+   "sectorTicker": "CIBR",
+   "sectorLabel": "AI·소프트웨어",
+   "marketCap": 20000000000
+  },
+  {
+   "ticker": "NOC",
+   "name": "노스롭 그루먼",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "GD",
+   "name": "제너럴 다이내믹스",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "HWM",
+   "name": "하우메트 에어로스페이스",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "TDG",
+   "name": "트랜스다임 그룹",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "HEI",
+   "name": "헤이코",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "LHX",
+   "name": "L3해리스 테크놀로지스",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "HII",
+   "name": "헌팅턴 잉걸스 인더스트리스",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "TXT",
+   "name": "텍스트론",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "CW",
+   "name": "커티스라이트",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "DRS",
+   "name": "레오나르도 DRS",
+   "galaxy": "space",
+   "cluster": "방산·항공",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "KTOS",
+   "name": "크라토스 디펜스",
+   "galaxy": "space",
+   "cluster": "드론",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "PL",
+   "name": "플래닛 랩스",
+   "galaxy": "space",
+   "cluster": "위성·우주서비스",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "GSAT",
+   "name": "글로벌스타",
+   "galaxy": "space",
+   "cluster": "위성·우주서비스",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "LUNR",
+   "name": "인튜이티브 머신스",
+   "galaxy": "space",
+   "cluster": "우주발사",
+   "sectorTicker": "ARKX",
+   "sectorLabel": "우주·방산",
+   "marketCap": null
+  },
+  {
+   "ticker": "DUK",
+   "name": "듀크 에너지",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "SO",
+   "name": "서던 컴퍼니",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "D",
+   "name": "도미니언 에너지",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "EXC",
+   "name": "엑셀론",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "XEL",
+   "name": "엑셀 에너지",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "NRG",
+   "name": "NRG 에너지",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "TLN",
+   "name": "탈렌 에너지",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "SMR",
+   "name": "뉴스케일 파워",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "LEU",
+   "name": "센트러스 에너지",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "BWXT",
+   "name": "BWX 테크놀로지스",
+   "galaxy": "power",
+   "cluster": "전력·원자력",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "ENPH",
+   "name": "인페이즈 에너지",
+   "galaxy": "power",
+   "cluster": "재생에너지",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "SEDG",
+   "name": "솔라엣지 테크놀로지스",
+   "galaxy": "power",
+   "cluster": "재생에너지",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": 1300000000
+  },
+  {
+   "ticker": "CWEN",
+   "name": "클리어웨이 에너지",
+   "galaxy": "power",
+   "cluster": "재생에너지",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "PWR",
+   "name": "콴타 서비스",
+   "galaxy": "power",
+   "cluster": "ESS·전력기기",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "GNRC",
+   "name": "제너랙 홀딩스",
+   "galaxy": "power",
+   "cluster": "ESS·전력기기",
+   "sectorTicker": "XLU",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "XOM",
+   "name": "엑슨모빌",
+   "galaxy": "power",
+   "cluster": "석유·가스",
+   "sectorTicker": "XLE",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "COP",
+   "name": "코노코필립스",
+   "galaxy": "power",
+   "cluster": "석유·가스",
+   "sectorTicker": "XLE",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "SLB",
+   "name": "SLB",
+   "galaxy": "power",
+   "cluster": "석유·가스",
+   "sectorTicker": "XLE",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "WMB",
+   "name": "윌리엄스 컴퍼니스",
+   "galaxy": "power",
+   "cluster": "석유·가스",
+   "sectorTicker": "XLE",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "LNG",
+   "name": "셰니에르 에너지",
+   "galaxy": "power",
+   "cluster": "석유·가스",
+   "sectorTicker": "XLE",
+   "sectorLabel": "전력·에너지",
+   "marketCap": null
+  },
+  {
+   "ticker": "ABBV",
+   "name": "애브비",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "MRK",
+   "name": "머크",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "AMGN",
+   "name": "암젠",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "GILD",
+   "name": "길리어드 사이언스",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "BMY",
+   "name": "브리스톨 마이어스 스큅",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "AZN",
+   "name": "아스트라제네카",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 260000000000
+  },
+  {
+   "ticker": "VRTX",
+   "name": "버텍스 파마슈티컬스",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "REGN",
+   "name": "리제네론 파마슈티컬스",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "BIIB",
+   "name": "바이오젠",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "ALNY",
+   "name": "앨나이램 파마슈티컬스",
+   "galaxy": "bio",
+   "cluster": "대형 제약",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "VKTX",
+   "name": "바이킹 테라퓨틱스",
+   "galaxy": "bio",
+   "cluster": "비만·당뇨",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "HIMS",
+   "name": "힘스 앤 허스 헬스",
+   "galaxy": "bio",
+   "cluster": "비만·당뇨",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 3000000000
+  },
+  {
+   "ticker": "BNTX",
+   "name": "바이오엔텍",
+   "galaxy": "bio",
+   "cluster": "유전자·mRNA",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": 25000000000
+  },
+  {
+   "ticker": "SRPT",
+   "name": "사렙타 테라퓨틱스",
+   "galaxy": "bio",
+   "cluster": "유전자·mRNA",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "ABT",
+   "name": "애보트 래버러토리스",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "MDT",
+   "name": "메드트로닉",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "SYK",
+   "name": "스트라이커",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "BSX",
+   "name": "보스턴 사이언티픽",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "EW",
+   "name": "에드워즈 라이프사이언시스",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "DXCM",
+   "name": "덱스컴",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "PODD",
+   "name": "인슐렛",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "A",
+   "name": "애질런트 테크놀로지스",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "ILMN",
+   "name": "일루미나",
+   "galaxy": "bio",
+   "cluster": "의료기기·도구",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "ELV",
+   "name": "엘리밴스 헬스",
+   "galaxy": "bio",
+   "cluster": "건강보험",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "CI",
+   "name": "시그나 그룹",
+   "galaxy": "bio",
+   "cluster": "건강보험",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "HUM",
+   "name": "휴마나",
+   "galaxy": "bio",
+   "cluster": "건강보험",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "CVS",
+   "name": "CVS 헬스",
+   "galaxy": "bio",
+   "cluster": "건강보험",
+   "sectorTicker": "IBB",
+   "sectorLabel": "바이오·의료",
+   "marketCap": null
+  },
+  {
+   "ticker": "JPM",
+   "name": "JP모건 체이스",
+   "galaxy": "finance",
+   "cluster": "은행·투자은행",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "WFC",
+   "name": "웰스파고",
+   "galaxy": "finance",
+   "cluster": "은행·투자은행",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "C",
+   "name": "씨티그룹",
+   "galaxy": "finance",
+   "cluster": "은행·투자은행",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "USB",
+   "name": "US 뱅코프",
+   "galaxy": "finance",
+   "cluster": "은행·투자은행",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "SCHW",
+   "name": "찰스 슈왑",
+   "galaxy": "finance",
+   "cluster": "은행·투자은행",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "COF",
+   "name": "캐피털 원 파이낸셜",
+   "galaxy": "finance",
+   "cluster": "은행·투자은행",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "BRK-B",
+   "name": "버크셔 해서웨이",
+   "galaxy": "finance",
+   "cluster": "보험·자산운용",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": 1000000000000
+  },
+  {
+   "ticker": "BLK",
+   "name": "블랙록",
+   "galaxy": "finance",
+   "cluster": "보험·자산운용",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "BX",
+   "name": "블랙스톤",
+   "galaxy": "finance",
+   "cluster": "보험·자산운용",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "KKR",
+   "name": "KKR",
+   "galaxy": "finance",
+   "cluster": "보험·자산운용",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "APO",
+   "name": "아폴로 글로벌 매니지먼트",
+   "galaxy": "finance",
+   "cluster": "보험·자산운용",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "TRV",
+   "name": "트래블러스 컴퍼니스",
+   "galaxy": "finance",
+   "cluster": "보험·자산운용",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "CB",
+   "name": "처브",
+   "galaxy": "finance",
+   "cluster": "보험·자산운용",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "PGR",
+   "name": "프로그레시브",
+   "galaxy": "finance",
+   "cluster": "보험·자산운용",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "SPGI",
+   "name": "S&P 글로벌",
+   "galaxy": "finance",
+   "cluster": "거래소·금융데이터",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "MCO",
+   "name": "무디스",
+   "galaxy": "finance",
+   "cluster": "거래소·금융데이터",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "CME",
+   "name": "CME 그룹",
+   "galaxy": "finance",
+   "cluster": "거래소·금융데이터",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "ICE",
+   "name": "인터컨티넨털 익스체인지",
+   "galaxy": "finance",
+   "cluster": "거래소·금융데이터",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "NDAQ",
+   "name": "나스닥",
+   "galaxy": "finance",
+   "cluster": "거래소·금융데이터",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "IBKR",
+   "name": "인터랙티브 브로커스",
+   "galaxy": "finance",
+   "cluster": "거래소·금융데이터",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "PYPL",
+   "name": "페이팔 홀딩스",
+   "galaxy": "finance",
+   "cluster": "결제 네트워크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "FISV",
+   "name": "피서브",
+   "galaxy": "finance",
+   "cluster": "결제 네트워크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "XYZ",
+   "name": "블록",
+   "galaxy": "finance",
+   "cluster": "결제 네트워크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "AFRM",
+   "name": "어펌 홀딩스",
+   "galaxy": "finance",
+   "cluster": "결제 네트워크",
+   "sectorTicker": "XLF",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "AMT",
+   "name": "아메리칸 타워",
+   "galaxy": "finance",
+   "cluster": "리츠",
+   "sectorTicker": "XLRE",
+   "sectorLabel": "리츠·부동산",
+   "marketCap": null
+  },
+  {
+   "ticker": "PLD",
+   "name": "프롤로지스",
+   "galaxy": "finance",
+   "cluster": "리츠",
+   "sectorTicker": "XLRE",
+   "sectorLabel": "리츠·부동산",
+   "marketCap": null
+  },
+  {
+   "ticker": "EQIX",
+   "name": "에퀴닉스",
+   "galaxy": "finance",
+   "cluster": "리츠",
+   "sectorTicker": "XLRE",
+   "sectorLabel": "리츠·부동산",
+   "marketCap": null
+  },
+  {
+   "ticker": "CLSK",
+   "name": "클린스파크",
+   "galaxy": "finance",
+   "cluster": "코인 채굴",
+   "sectorTicker": "BLOK",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "RIOT",
+   "name": "라이엇 플랫폼스",
+   "galaxy": "finance",
+   "cluster": "코인 채굴",
+   "sectorTicker": "BLOK",
+   "sectorLabel": "금융",
+   "marketCap": null
+  },
+  {
+   "ticker": "GM",
+   "name": "제너럴 모터스",
+   "galaxy": "consumer",
+   "cluster": "자동차·EV",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "F",
+   "name": "포드 모터",
+   "galaxy": "consumer",
+   "cluster": "자동차·EV",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "RIVN",
+   "name": "리비안 오토모티브",
+   "galaxy": "consumer",
+   "cluster": "자동차·EV",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "NIO",
+   "name": "니오",
+   "galaxy": "consumer",
+   "cluster": "자동차·EV",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": 11000000000
+  },
+  {
+   "ticker": "AZO",
+   "name": "오토존",
+   "galaxy": "consumer",
+   "cluster": "자동차·EV",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "CAT",
+   "name": "캐터필러",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "HON",
+   "name": "허니웰 인터내셔널",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "MMM",
+   "name": "3M",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "EMR",
+   "name": "에머슨 일렉트릭",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "CMI",
+   "name": "커민스",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "FDX",
+   "name": "페덱스",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "CSX",
+   "name": "CSX",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "UNP",
+   "name": "유니언 퍼시픽",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "WM",
+   "name": "웨이스트 매니지먼트",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "FAST",
+   "name": "패스널",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "CTAS",
+   "name": "신타스",
+   "galaxy": "consumer",
+   "cluster": "산업재·물류",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "HD",
+   "name": "홈디포",
+   "galaxy": "consumer",
+   "cluster": "유통·소비",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "LOW",
+   "name": "로우스 컴퍼니스",
+   "galaxy": "consumer",
+   "cluster": "유통·소비",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "TGT",
+   "name": "타겟",
+   "galaxy": "consumer",
+   "cluster": "유통·소비",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "TJX",
+   "name": "TJX 컴퍼니스",
+   "galaxy": "consumer",
+   "cluster": "유통·소비",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "LULU",
+   "name": "룰루레몬 애틀레티카",
+   "galaxy": "consumer",
+   "cluster": "유통·소비",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "NKE",
+   "name": "나이키",
+   "galaxy": "consumer",
+   "cluster": "유통·소비",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "WMT",
+   "name": "월마트",
+   "galaxy": "consumer",
+   "cluster": "유통·소비",
+   "sectorTicker": "XLP",
+   "sectorLabel": "필수소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "PG",
+   "name": "프록터 앤 갬블",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLP",
+   "sectorLabel": "필수소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "MDLZ",
+   "name": "몬델리즈 인터내셔널",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLP",
+   "sectorLabel": "필수소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "MO",
+   "name": "알트리아 그룹",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLP",
+   "sectorLabel": "필수소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "PM",
+   "name": "필립모리스 인터내셔널",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLP",
+   "sectorLabel": "필수소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "CMG",
+   "name": "치폴레 멕시칸 그릴",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "DPZ",
+   "name": "도미노피자",
+   "galaxy": "consumer",
+   "cluster": "음식·음료",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "DIS",
+   "name": "월트 디즈니",
+   "galaxy": "consumer",
+   "cluster": "플랫폼·미디어",
+   "sectorTicker": "XLC",
+   "sectorLabel": "커뮤니케이션",
+   "marketCap": null
+  },
+  {
+   "ticker": "CMCSA",
+   "name": "컴캐스트",
+   "galaxy": "consumer",
+   "cluster": "플랫폼·미디어",
+   "sectorTicker": "XLC",
+   "sectorLabel": "커뮤니케이션",
+   "marketCap": null
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T",
+   "galaxy": "consumer",
+   "cluster": "플랫폼·미디어",
+   "sectorTicker": "XLC",
+   "sectorLabel": "커뮤니케이션",
+   "marketCap": null
+  },
+  {
+   "ticker": "VZ",
+   "name": "버라이즌 커뮤니케이션스",
+   "galaxy": "consumer",
+   "cluster": "플랫폼·미디어",
+   "sectorTicker": "XLC",
+   "sectorLabel": "커뮤니케이션",
+   "marketCap": null
+  },
+  {
+   "ticker": "TMUS",
+   "name": "티모바일 US",
+   "galaxy": "consumer",
+   "cluster": "플랫폼·미디어",
+   "sectorTicker": "XLC",
+   "sectorLabel": "커뮤니케이션",
+   "marketCap": null
+  },
+  {
+   "ticker": "ABNB",
+   "name": "에어비앤비",
+   "galaxy": "consumer",
+   "cluster": "여행·레저",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "BKNG",
+   "name": "부킹 홀딩스",
+   "galaxy": "consumer",
+   "cluster": "여행·레저",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "MAR",
+   "name": "메리어트 인터내셔널",
+   "galaxy": "consumer",
+   "cluster": "여행·레저",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "RCL",
+   "name": "로열 캐리비언 그룹",
+   "galaxy": "consumer",
+   "cluster": "여행·레저",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "DAL",
+   "name": "델타항공",
+   "galaxy": "consumer",
+   "cluster": "여행·레저",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "DHI",
+   "name": "D.R. 호튼",
+   "galaxy": "consumer",
+   "cluster": "주택·건설",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "LEN",
+   "name": "레나",
+   "galaxy": "consumer",
+   "cluster": "주택·건설",
+   "sectorTicker": "XLY",
+   "sectorLabel": "소비재",
+   "marketCap": null
+  },
+  {
+   "ticker": "SHW",
+   "name": "셔윈 윌리엄스",
+   "galaxy": "consumer",
+   "cluster": "주택·건설",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "TT",
+   "name": "트레인 테크놀로지스",
+   "galaxy": "consumer",
+   "cluster": "주택·건설",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "CARR",
+   "name": "캐리어 글로벌",
+   "galaxy": "consumer",
+   "cluster": "주택·건설",
+   "sectorTicker": "XLI",
+   "sectorLabel": "산업재",
+   "marketCap": null
+  },
+  {
+   "ticker": "WPM",
+   "name": "휘튼 프레셔스 메탈스",
+   "galaxy": "materials",
+   "cluster": "금 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 55000000000
+  },
+  {
+   "ticker": "FNV",
+   "name": "프랑코 네바다",
+   "galaxy": "materials",
+   "cluster": "금 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 65000000000
+  },
+  {
+   "ticker": "KGC",
+   "name": "킨로스 골드",
+   "galaxy": "materials",
+   "cluster": "금 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 28000000000
+  },
+  {
+   "ticker": "AU",
+   "name": "앵글로골드 아샨티",
+   "galaxy": "materials",
+   "cluster": "금 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 38000000000
+  },
+  {
+   "ticker": "PAAS",
+   "name": "팬 아메리칸 실버",
+   "galaxy": "materials",
+   "cluster": "금 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 13000000000
+  },
+  {
+   "ticker": "SCCO",
+   "name": "서던 코퍼",
+   "galaxy": "materials",
+   "cluster": "구리·광산 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 95000000000
+  },
+  {
+   "ticker": "RIO",
+   "name": "리오 틴토",
+   "galaxy": "materials",
+   "cluster": "구리·광산 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 115000000000
+  },
+  {
+   "ticker": "VALE",
+   "name": "발레",
+   "galaxy": "materials",
+   "cluster": "구리·광산 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 48000000000
+  },
+  {
+   "ticker": "TECK",
+   "name": "텍 리소시스",
+   "galaxy": "materials",
+   "cluster": "구리·광산 채굴",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 26000000000
+  },
+  {
+   "ticker": "ALB",
+   "name": "앨버말",
+   "galaxy": "materials",
+   "cluster": "희토류·특수소재",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": null
+  },
+  {
+   "ticker": "SQM",
+   "name": "SQM",
+   "galaxy": "materials",
+   "cluster": "희토류·특수소재",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": 16000000000
+  },
+  {
+   "ticker": "UUUU",
+   "name": "에너지 퓨얼스",
+   "galaxy": "materials",
+   "cluster": "희토류·특수소재",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": null
+  },
+  {
+   "ticker": "LIN",
+   "name": "린데",
+   "galaxy": "materials",
+   "cluster": "화학·철강",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": null
+  },
+  {
+   "ticker": "APD",
+   "name": "에어 프로덕츠 앤 케미컬스",
+   "galaxy": "materials",
+   "cluster": "화학·철강",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": null
+  },
+  {
+   "ticker": "ECL",
+   "name": "에코랩",
+   "galaxy": "materials",
+   "cluster": "화학·철강",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": null
+  },
+  {
+   "ticker": "DD",
+   "name": "듀폰 드 느무르",
+   "galaxy": "materials",
+   "cluster": "화학·철강",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": null
+  },
+  {
+   "ticker": "NUE",
+   "name": "뉴코어",
+   "galaxy": "materials",
+   "cluster": "화학·철강",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": null
+  },
+  {
+   "ticker": "CF",
+   "name": "CF 인더스트리스",
+   "galaxy": "materials",
+   "cluster": "화학·철강",
+   "sectorTicker": "XLB",
+   "sectorLabel": "소재·자원",
+   "marketCap": null
   }
  ]
 }

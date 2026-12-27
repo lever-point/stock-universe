@@ -9,7 +9,7 @@ Yahoo Finance 일봉 + SEC EDGAR 재무로 data.json을 재생성한다.
     python3 update_data.py                  # 실제 갱신 (네트워크 필요)
     python3 update_data.py --offline-test   # 네트워크 없이 순수 함수 검증
     python3 update_data.py --skip-quality   # 가격/점수만 갱신
-    python3 update_data.py --quality-limit 30
+    python3 update_data.py --quality-limit 500
     python3 update_data.py --signals-only   # 계약·수주 신호만 갱신
 
 설계 원칙:
@@ -373,7 +373,8 @@ def classify_signal_filing(form, items, text):
     """
     form = (form or "").upper()
     item_set = {i.strip() for i in (items or "").split(",") if i.strip()}
-    if not (form.startswith("8-K") or form.startswith("6-K")):
+    # 8-K12B 같은 변형 서식은 제외하고 8-K/6-K 본서식만 신호로 본다
+    if form not in ("8-K", "8-K/A", "6-K", "6-K/A"):
         return None
     scores = _category_scores(text) if text else {}
     if text and "2.01" not in item_set:
@@ -462,7 +463,7 @@ def extract_business_signals(payload, cik, now_dt, fetch_text=None):
     doc_fetches = 0
     for i, form in enumerate(forms):
         form_u = (form or "").upper()
-        if not (form_u.startswith("8-K") or form_u.startswith("6-K")):
+        if form_u not in ("8-K", "8-K/A", "6-K", "6-K/A"):
             continue
         date = (recent.get("filingDate") or [""] * len(forms))[i] or ""
         if date < cutoff:
@@ -1415,6 +1416,19 @@ def quality_due(stock, now, max_age_days=7):
         return True
 
 
+def sane_market_cap(derived, meta_market_cap):
+    """주식수×가격 시총이 universe 근사 시총과 2배 이상 괴리하면 근사값 우선.
+
+    ADR 비율(TSM/PDD/BHP)이나 주식 종류 일부만 잡히는 경우(BRK-B/MA/V/TEM)
+    SEC 주식수 기반 시총이 수 배 왜곡된다. universe marketCap은 근사
+    초기값이므로, 괴리가 크면 왜곡으로 보고 근사값을 쓴다.
+    """
+    if derived and meta_market_cap:
+        if derived > 2 * meta_market_cap or derived < meta_market_cap / 2:
+            return meta_market_cap
+    return derived
+
+
 def build_data(universe, previous, prices, price_failures, quality_results,
                quality_errors, now_iso, now_dt,
                signal_results=None, signal_errors=None):
@@ -1515,13 +1529,15 @@ def build_data(universe, previous, prices, price_failures, quality_results,
         stock_score = snap["stockScore"]
         final = blend(stock_score, sector_score)
         flag, candidate = flag_for(final, sector_score)
-        # 시가총액: SEC 주식수×가격 우선, 아니면 이전 값 가격비율 조정
+        # 시가총액: SEC 주식수×가격 우선, 아니면 이전 값 가격비율 조정.
+        # ADR/주식종류 왜곡 시 universe 근사 시총으로 대체 (sane_market_cap).
         market_cap = None
         if shares and snap["price"]:
             market_cap = int(shares * snap["price"])
         elif prev.get("marketCap") and prev.get("price") and snap["price"]:
             market_cap = int(prev["marketCap"] * snap["price"] / prev["price"])
-        elif meta.get("marketCap"):
+        market_cap = sane_market_cap(market_cap, meta.get("marketCap"))
+        if market_cap is None and meta.get("marketCap"):
             market_cap = meta["marketCap"]  # 신규 종목 초기 시총(행성 크기용 근사)
         sector_bars = prices.get(meta["sectorTicker"], (None, None))[0]
         rel = reliability_for(
@@ -1676,7 +1692,7 @@ def run_signals_only(universe_path, data_path):
     return 0
 
 
-def run_update(universe_path, data_path, skip_quality=False, quality_limit=30,
+def run_update(universe_path, data_path, skip_quality=False, quality_limit=500,
                skip_signals=False):
     universe = load_json(universe_path, None)
     if not universe:
@@ -1703,7 +1719,11 @@ def run_update(universe_path, data_path, skip_quality=False, quality_limit=30,
         targets = select_quality_targets(universe, previous, now_dt, quality_limit)
         print(f"기업 품질 평가 대상: {len(targets)}종목 (후보 우선, 7일+ 경과)")
         prev_stocks = {s["ticker"]: s for s in previous.get("stocks", [])}
-        for meta in targets:
+        for idx, meta in enumerate(targets, 1):
+            if idx % 50 == 0:
+                print(f"  품질 진행 {idx}/{len(targets)} "
+                      f"(성공 {len(quality_results)}, 불가 {len(quality_errors)})",
+                      flush=True)
             ticker = meta["ticker"]
             cik = cik_map.get(ticker.upper())
             if cik is None:
@@ -1722,6 +1742,9 @@ def run_update(universe_path, data_path, skip_quality=False, quality_limit=30,
                 market_cap = prev.get("marketCap")
                 if price and metrics and metrics.get("shares"):
                     market_cap = int(price * metrics["shares"])
+                market_cap = sane_market_cap(market_cap, meta.get("marketCap"))
+                if market_cap is None:
+                    market_cap = meta.get("marketCap")
                 quality = evaluate_quality(meta, metrics, price, market_cap) if metrics else None
                 if quality is None:
                     quality_errors[ticker] = "재무 데이터 부족"
@@ -1819,8 +1842,9 @@ def main(argv=None):
                         help="계약·수주 사업 신호 수집 건너뛰기")
     parser.add_argument("--signals-only", action="store_true",
                         help="사업 신호만 수집해 기존 data.json에 반영")
-    parser.add_argument("--quality-limit", type=int, default=30,
-                        help="한 번에 평가할 최대 종목 수 (기본 30)")
+    parser.add_argument("--quality-limit", type=int, default=500,
+                        help="한 번에 평가할 최대 종목 수 (기본 500, "
+                             "실제로는 평가 없거나 7일+ 지난 due 종목만 평가)")
     parser.add_argument("--universe", default=os.path.join(BASE_DIR, "universe.json"))
     parser.add_argument("--data", default=os.path.join(BASE_DIR, "data.json"))
     args = parser.parse_args(argv)
