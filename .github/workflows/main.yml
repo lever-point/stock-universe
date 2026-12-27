@@ -19,11 +19,13 @@ jobs:
           python-version: "3.12"
       - name: Regenerate data.json
         run: python3 update_data.py
+      - name: Regenerate SEO stock pages
+        run: python3 build_pages.py
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json stocks sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "No data changes."
           else
