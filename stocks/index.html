@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Fear and Greed Index by Ticker | STOCK UNIVERSE</title>
+<meta name="description" content="Fear and greed index for 132 US stocks, updated daily. Sentiment scores from momentum, RSI, 52-week position, relative strength, volatility and volume.">
+<link rel="canonical" href="https://lever-point.github.io/stock-universe/stocks/">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#070b16;color:#e8ecf6;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 64px}
+a{color:#93c5fd}
+header.site{font-size:14px;color:#9aa7c2;margin-bottom:28px}
+header.site a{color:#e8ecf6;text-decoration:none;font-weight:700;letter-spacing:.04em}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+h2{font-size:20px;margin:36px 0 12px}
+.sub{color:#9aa7c2;margin:0 0 24px}
+.scorebox{background:#0d1426;border:1px solid #1e2a47;border-radius:16px;padding:24px;text-align:center}
+.bignum{font-size:64px;font-weight:800;line-height:1}
+.zone{font-size:20px;font-weight:700;margin-top:6px}
+.gauge{position:relative;height:14px;border-radius:7px;margin:20px 0 8px;background:linear-gradient(90deg,#2563eb 0%,#60a5fa 35%,#c0c6d4 50%,#f87171 68%,#dc2626 100%)}
+.marker{position:absolute;top:-4px;width:4px;height:22px;background:#fff;border-radius:2px;transform:translateX(-50%)}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:#9aa7c2}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #1e2a47;font-size:15px}
+th{color:#9aa7c2;font-weight:600}
+td.num,th.num{text-align:right}
+.bar{height:8px;background:#1e2a47;border-radius:4px;min-width:90px}
+.bar i{display:block;height:8px;border-radius:4px;background:#93c5fd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.card{background:#0d1426;border:1px solid #1e2a47;border-radius:12px;padding:14px}
+.card .k{font-size:12px;color:#9aa7c2;text-transform:uppercase;letter-spacing:.05em}
+.card .v{font-size:20px;font-weight:700;margin-top:2px}
+ul.related{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+ul.related li{background:#0d1426;border:1px solid #1e2a47;border-radius:10px;padding:10px 12px}
+ul.related a{text-decoration:none;font-weight:700}
+.muted{color:#9aa7c2;font-size:14px}
+footer{margin-top:48px;border-top:1px solid #1e2a47;padding-top:16px;color:#9aa7c2;font-size:13px}
+.pos{color:#4ade80}.neg{color:#f87171}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a href="../">STOCK UNIVERSE</a></header>
+<h1>Stock Fear and Greed Index by Ticker</h1>
+<p class="sub">132 US stocks · updated 2026-12-26 · 0 = extreme fear, 100 = extreme greed</p>
+<table><tr><th>Ticker</th><th>Industry</th><th class="num">Price</th><th class="num">Score</th><th>Zone</th></tr>
+<tr><td><a href="AAOI/"><strong>AAOI</strong></a></td><td>Optical Communications</td><td class="num">$32.19</td><td class="num" style="color:#2563eb"><strong>21.9</strong></td><td>Extreme Fear</td></tr>
+<tr><td><a href="AAPL/"><strong>AAPL</strong></a></td><td>Big Tech</td><td class="num">$345.67</td><td class="num" style="color:#f87171"><strong>59.4</strong></td><td>Greed</td></tr>
+<tr><td><a href="AEM/"><strong>AEM</strong></a></td><td>Gold Mining</td><td class="num">$171.45</td><td class="num" style="color:#c0c6d4"><strong>45.8</strong></td><td>Neutral</td></tr>
+<tr><td><a href="ALAB/"><strong>ALAB</strong></a></td><td>Networking &amp; Connectivity</td><td class="num">$207.05</td><td class="num" style="color:#60a5fa"><strong>30.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="AMD/"><strong>AMD</strong></a></td><td>GPU &amp; AI Chips</td><td class="num">$481.10</td><td class="num" style="color:#c0c6d4"><strong>46.4</strong></td><td>Neutral</td></tr>
+<tr><td><a href="AMZN/"><strong>AMZN</strong></a></td><td>Big Tech</td><td class="num">$274.21</td><td class="num" style="color:#f87171"><strong>66.8</strong></td><td>Greed</td></tr>
+<tr><td><a href="ANET/"><strong>ANET</strong></a></td><td>Networking &amp; Connectivity</td><td class="num">$234.54</td><td class="num" style="color:#f87171"><strong>71.9</strong></td><td>Greed</td></tr>
+<tr><td><a href="APH/"><strong>APH</strong></a></td><td>Networking &amp; Connectivity</td><td class="num">$78.47</td><td class="num" style="color:#c0c6d4"><strong>51.3</strong></td><td>Neutral</td></tr>
+<tr><td><a href="APP/"><strong>APP</strong></a></td><td>AI Software &amp; SaaS</td><td class="num">$505.65</td><td class="num" style="color:#dc2626"><strong>76.9</strong></td><td>Extreme Greed</td></tr>
+<tr><td><a href="ARQQ/"><strong>ARQQ</strong></a></td><td>Quantum Computing</td><td class="num">$19.27</td><td class="num" style="color:#c0c6d4"><strong>45.4</strong></td><td>Neutral</td></tr>
+<tr><td><a href="ASML/"><strong>ASML</strong></a></td><td>Foundry &amp; Equipment</td><td class="num">$1,344.54</td><td class="num" style="color:#60a5fa"><strong>36.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="ASTS/"><strong>ASTS</strong></a></td><td>Satellites &amp; Space Services</td><td class="num">$27.83</td><td class="num" style="color:#60a5fa"><strong>27.2</strong></td><td>Fear</td></tr>
+<tr><td><a href="AVAV/"><strong>AVAV</strong></a></td><td>Drones</td><td class="num">$135.39</td><td class="num" style="color:#60a5fa"><strong>42.1</strong></td><td>Fear</td></tr>
+<tr><td><a href="AVGO/"><strong>AVGO</strong></a></td><td>GPU &amp; AI Chips</td><td class="num">$398.38</td><td class="num" style="color:#f87171"><strong>59.4</strong></td><td>Greed</td></tr>
+<tr><td><a href="AXP/"><strong>AXP</strong></a></td><td>Payment Networks</td><td class="num">$306.66</td><td class="num" style="color:#60a5fa"><strong>43.6</strong></td><td>Fear</td></tr>
+<tr><td><a href="B/"><strong>B</strong></a></td><td>Gold Mining</td><td class="num">$35.70</td><td class="num" style="color:#60a5fa"><strong>43.1</strong></td><td>Fear</td></tr>
+<tr><td><a href="BA/"><strong>BA</strong></a></td><td>Defense &amp; Aerospace</td><td class="num">$162.22</td><td class="num" style="color:#60a5fa"><strong>37.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="BABA/"><strong>BABA</strong></a></td><td>Platforms &amp; Commerce</td><td class="num">$85.29</td><td class="num" style="color:#60a5fa"><strong>37.8</strong></td><td>Fear</td></tr>
+<tr><td><a href="BAC/"><strong>BAC</strong></a></td><td>Banks &amp; Investment Banks</td><td class="num">$47.45</td><td class="num" style="color:#60a5fa"><strong>39.4</strong></td><td>Fear</td></tr>
+<tr><td><a href="BBAI/"><strong>BBAI</strong></a></td><td>AI Software &amp; SaaS</td><td class="num">$1.65</td><td class="num" style="color:#2563eb"><strong>24.5</strong></td><td>Extreme Fear</td></tr>
+<tr><td><a href="BE/"><strong>BE</strong></a></td><td>Renewable Energy</td><td class="num">$212.42</td><td class="num" style="color:#c0c6d4"><strong>48.7</strong></td><td>Neutral</td></tr>
+<tr><td><a href="BHP/"><strong>BHP</strong></a></td><td>Copper &amp; Mining</td><td class="num">$76.24</td><td class="num" style="color:#c0c6d4"><strong>49.1</strong></td><td>Neutral</td></tr>
+<tr><td><a href="CCJ/"><strong>CCJ</strong></a></td><td>Power &amp; Nuclear</td><td class="num">$67.65</td><td class="num" style="color:#60a5fa"><strong>40.6</strong></td><td>Fear</td></tr>
+<tr><td><a href="CEG/"><strong>CEG</strong></a></td><td>Power &amp; Nuclear</td><td class="num">$280.65</td><td class="num" style="color:#f87171"><strong>56.8</strong></td><td>Greed</td></tr>
+<tr><td><a href="CIFR/"><strong>CIFR</strong></a></td><td>Crypto Mining</td><td class="num">$6.89</td><td class="num" style="color:#2563eb"><strong>24.6</strong></td><td>Extreme Fear</td></tr>
+<tr><td><a href="COHR/"><strong>COHR</strong></a></td><td>Optical Communications</td><td class="num">$257.40</td><td class="num" style="color:#60a5fa"><strong>42.6</strong></td><td>Fear</td></tr>
+<tr><td><a href="COIN/"><strong>COIN</strong></a></td><td>Crypto &amp; Bitcoin</td><td class="num">$101.72</td><td class="num" style="color:#2563eb"><strong>23.9</strong></td><td>Extreme Fear</td></tr>
+<tr><td><a href="COST/"><strong>COST</strong></a></td><td>Retail &amp; Consumer</td><td class="num">$1,051.81</td><td class="num" style="color:#f87171"><strong>59.4</strong></td><td>Greed</td></tr>
+<tr><td><a href="CRCL/"><strong>CRCL</strong></a></td><td>Crypto &amp; Bitcoin</td><td class="num">$47.91</td><td class="num" style="color:#60a5fa"><strong>25.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="CRDO/"><strong>CRDO</strong></a></td><td>Networking &amp; Connectivity</td><td class="num">$94.15</td><td class="num" style="color:#2563eb"><strong>21.9</strong></td><td>Extreme Fear</td></tr>
+<tr><td><a href="CRM/"><strong>CRM</strong></a></td><td>AI Software &amp; SaaS</td><td class="num">$156.67</td><td class="num" style="color:#60a5fa"><strong>28.0</strong></td><td>Fear</td></tr>
+<tr><td><a href="CROX/"><strong>CROX</strong></a></td><td>Retail &amp; Consumer</td><td class="num">$142.12</td><td class="num" style="color:#f87171"><strong>59.1</strong></td><td>Greed</td></tr>
+<tr><td><a href="CRS/"><strong>CRS</strong></a></td><td>Rare Earths &amp; Specialty Materials</td><td class="num">$329.29</td><td class="num" style="color:#60a5fa"><strong>40.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="CRSP/"><strong>CRSP</strong></a></td><td>Gene Therapy &amp; mRNA</td><td class="num">$40.21</td><td class="num" style="color:#60a5fa"><strong>34.6</strong></td><td>Fear</td></tr>
+<tr><td><a href="CRWD/"><strong>CRWD</strong></a></td><td>Cybersecurity</td><td class="num">$259.64</td><td class="num" style="color:#f87171"><strong>69.9</strong></td><td>Greed</td></tr>
+<tr><td><a href="CRWV/"><strong>CRWV</strong></a></td><td>AI Infrastructure</td><td class="num">$57.05</td><td class="num" style="color:#60a5fa"><strong>39.6</strong></td><td>Fear</td></tr>
+<tr><td><a href="CVX/"><strong>CVX</strong></a></td><td>Oil &amp; Gas</td><td class="num">$209.73</td><td class="num" style="color:#f87171"><strong>56.5</strong></td><td>Greed</td></tr>
+<tr><td><a href="DE/"><strong>DE</strong></a></td><td>Industrials &amp; Logistics</td><td class="num">$641.24</td><td class="num" style="color:#c0c6d4"><strong>54.7</strong></td><td>Neutral</td></tr>
+<tr><td><a href="DHR/"><strong>DHR</strong></a></td><td>Medical Devices &amp; Tools</td><td class="num">$239.49</td><td class="num" style="color:#f87171"><strong>69.5</strong></td><td>Greed</td></tr>
+<tr><td><a href="EQT/"><strong>EQT</strong></a></td><td>Oil &amp; Gas</td><td class="num">$48.75</td><td class="num" style="color:#60a5fa"><strong>43.4</strong></td><td>Fear</td></tr>
+<tr><td><a href="ETN/"><strong>ETN</strong></a></td><td>ESS &amp; Power Equipment</td><td class="num">$335.28</td><td class="num" style="color:#60a5fa"><strong>41.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="FCX/"><strong>FCX</strong></a></td><td>Copper &amp; Mining</td><td class="num">$51.18</td><td class="num" style="color:#60a5fa"><strong>36.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="FLNC/"><strong>FLNC</strong></a></td><td>ESS &amp; Power Equipment</td><td class="num">$6.45</td><td class="num" style="color:#60a5fa"><strong>38.5</strong></td><td>Fear</td></tr>
+<tr><td><a href="FN/"><strong>FN</strong></a></td><td>Optical Communications</td><td class="num">$348.47</td><td class="num" style="color:#60a5fa"><strong>36.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="FSLR/"><strong>FSLR</strong></a></td><td>Renewable Energy</td><td class="num">$149.78</td><td class="num" style="color:#60a5fa"><strong>36.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="FTNT/"><strong>FTNT</strong></a></td><td>Cybersecurity</td><td class="num">$202.14</td><td class="num" style="color:#dc2626"><strong>80.3</strong></td><td>Extreme Greed</td></tr>
+<tr><td><a href="GE/"><strong>GE</strong></a></td><td>Defense &amp; Aerospace</td><td class="num">$360.12</td><td class="num" style="color:#f87171"><strong>62.2</strong></td><td>Greed</td></tr>
+<tr><td><a href="GEV/"><strong>GEV</strong></a></td><td>ESS &amp; Power Equipment</td><td class="num">$813.74</td><td class="num" style="color:#c0c6d4"><strong>46.6</strong></td><td>Neutral</td></tr>
+<tr><td><a href="GLW/"><strong>GLW</strong></a></td><td>Optical Communications</td><td class="num">$107.11</td><td class="num" style="color:#60a5fa"><strong>31.4</strong></td><td>Fear</td></tr>
+<tr><td><a href="GOOG/"><strong>GOOG</strong></a></td><td>Big Tech</td><td class="num">$289.20</td><td class="num" style="color:#60a5fa"><strong>43.4</strong></td><td>Fear</td></tr>
+<tr><td><a href="GS/"><strong>GS</strong></a></td><td>Banks &amp; Investment Banks</td><td class="num">$819.19</td><td class="num" style="color:#60a5fa"><strong>42.2</strong></td><td>Fear</td></tr>
+<tr><td><a href="HOOD/"><strong>HOOD</strong></a></td><td>Fintech</td><td class="num">$76.64</td><td class="num" style="color:#60a5fa"><strong>40.2</strong></td><td>Fear</td></tr>
+<tr><td><a href="HUBB/"><strong>HUBB</strong></a></td><td>Industrials &amp; Logistics</td><td class="num">$444.82</td><td class="num" style="color:#c0c6d4"><strong>48.0</strong></td><td>Neutral</td></tr>
+<tr><td><a href="HUT/"><strong>HUT</strong></a></td><td>Crypto Mining</td><td class="num">$58.90</td><td class="num" style="color:#60a5fa"><strong>31.2</strong></td><td>Fear</td></tr>
+<tr><td><a href="IBM/"><strong>IBM</strong></a></td><td>Quantum Computing</td><td class="num">$284.53</td><td class="num" style="color:#f87171"><strong>65.5</strong></td><td>Greed</td></tr>
+<tr><td><a href="INFQ/"><strong>INFQ</strong></a></td><td>Quantum Computing</td><td class="num">$9.36</td><td class="num" style="color:#60a5fa"><strong>38.5</strong></td><td>Fear</td></tr>
+<tr><td><a href="INOD/"><strong>INOD</strong></a></td><td>AI Software &amp; SaaS</td><td class="num">$31.70</td><td class="num" style="color:#60a5fa"><strong>28.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="INTC/"><strong>INTC</strong></a></td><td>CPU &amp; Mobile</td><td class="num">$57.07</td><td class="num" style="color:#60a5fa"><strong>28.1</strong></td><td>Fear</td></tr>
+<tr><td><a href="IONQ/"><strong>IONQ</strong></a></td><td>Quantum Computing</td><td class="num">$31.02</td><td class="num" style="color:#60a5fa"><strong>36.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="IREN/"><strong>IREN</strong></a></td><td>AI Infrastructure</td><td class="num">$13.74</td><td class="num" style="color:#60a5fa"><strong>29.4</strong></td><td>Fear</td></tr>
+<tr><td><a href="ISRG/"><strong>ISRG</strong></a></td><td>Medical Devices &amp; Tools</td><td class="num">$438.28</td><td class="num" style="color:#f87171"><strong>61.5</strong></td><td>Greed</td></tr>
+<tr><td><a href="JNJ/"><strong>JNJ</strong></a></td><td>Large Pharma</td><td class="num">$257.76</td><td class="num" style="color:#c0c6d4"><strong>54.0</strong></td><td>Neutral</td></tr>
+<tr><td><a href="KO/"><strong>KO</strong></a></td><td>Food &amp; Beverage</td><td class="num">$94.07</td><td class="num" style="color:#f87171"><strong>60.4</strong></td><td>Greed</td></tr>
+<tr><td><a href="LAES/"><strong>LAES</strong></a></td><td>Quantum Computing</td><td class="num">$2.36</td><td class="num" style="color:#c0c6d4"><strong>45.9</strong></td><td>Neutral</td></tr>
+<tr><td><a href="LLY/"><strong>LLY</strong></a></td><td>Obesity &amp; Diabetes</td><td class="num">$1,349.81</td><td class="num" style="color:#f87171"><strong>63.9</strong></td><td>Greed</td></tr>
+<tr><td><a href="LMT/"><strong>LMT</strong></a></td><td>Defense &amp; Aerospace</td><td class="num">$624.79</td><td class="num" style="color:#f87171"><strong>63.8</strong></td><td>Greed</td></tr>
+<tr><td><a href="MA/"><strong>MA</strong></a></td><td>Payment Networks</td><td class="num">$685.49</td><td class="num" style="color:#f87171"><strong>71.0</strong></td><td>Greed</td></tr>
+<tr><td><a href="MARA/"><strong>MARA</strong></a></td><td>Crypto Mining</td><td class="num">$4.90</td><td class="num" style="color:#2563eb"><strong>21.4</strong></td><td>Extreme Fear</td></tr>
+<tr><td><a href="MCD/"><strong>MCD</strong></a></td><td>Food &amp; Beverage</td><td class="num">$287.03</td><td class="num" style="color:#f87171"><strong>61.6</strong></td><td>Greed</td></tr>
+<tr><td><a href="META/"><strong>META</strong></a></td><td>Big Tech</td><td class="num">$736.89</td><td class="num" style="color:#f87171"><strong>66.6</strong></td><td>Greed</td></tr>
+<tr><td><a href="MNST/"><strong>MNST</strong></a></td><td>Food &amp; Beverage</td><td class="num">$44.52</td><td class="num" style="color:#f87171"><strong>56.6</strong></td><td>Greed</td></tr>
+<tr><td><a href="MP/"><strong>MP</strong></a></td><td>Rare Earths &amp; Specialty Materials</td><td class="num">$41.56</td><td class="num" style="color:#60a5fa"><strong>42.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="MRNA/"><strong>MRNA</strong></a></td><td>Gene Therapy &amp; mRNA</td><td class="num">$250.86</td><td class="num" style="color:#dc2626"><strong>81.1</strong></td><td>Extreme Greed</td></tr>
+<tr><td><a href="MRVL/"><strong>MRVL</strong></a></td><td>GPU &amp; AI Chips</td><td class="num">$160.61</td><td class="num" style="color:#60a5fa"><strong>36.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="MS/"><strong>MS</strong></a></td><td>Banks &amp; Investment Banks</td><td class="num">$168.66</td><td class="num" style="color:#60a5fa"><strong>41.0</strong></td><td>Fear</td></tr>
+<tr><td><a href="MSFT/"><strong>MSFT</strong></a></td><td>Cloud</td><td class="num">$466.63</td><td class="num" style="color:#c0c6d4"><strong>50.5</strong></td><td>Neutral</td></tr>
+<tr><td><a href="MSTR/"><strong>MSTR</strong></a></td><td>Crypto &amp; Bitcoin</td><td class="num">$65.90</td><td class="num" style="color:#2563eb"><strong>19.8</strong></td><td>Extreme Fear</td></tr>
+<tr><td><a href="MU/"><strong>MU</strong></a></td><td>Memory Semiconductors</td><td class="num">$760.19</td><td class="num" style="color:#60a5fa"><strong>40.1</strong></td><td>Fear</td></tr>
+<tr><td><a href="NBIS/"><strong>NBIS</strong></a></td><td>AI Infrastructure</td><td class="num">$95.17</td><td class="num" style="color:#60a5fa"><strong>29.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="NEE/"><strong>NEE</strong></a></td><td>Renewable Energy</td><td class="num">$83.95</td><td class="num" style="color:#c0c6d4"><strong>51.2</strong></td><td>Neutral</td></tr>
+<tr><td><a href="NEM/"><strong>NEM</strong></a></td><td>Gold Mining</td><td class="num">$108.69</td><td class="num" style="color:#c0c6d4"><strong>49.2</strong></td><td>Neutral</td></tr>
+<tr><td><a href="NFLX/"><strong>NFLX</strong></a></td><td>Platforms &amp; Media</td><td class="num">$65.59</td><td class="num" style="color:#c0c6d4"><strong>52.4</strong></td><td>Neutral</td></tr>
+<tr><td><a href="NTRA/"><strong>NTRA</strong></a></td><td>AI Drug Discovery &amp; Diagnostics</td><td class="num">$313.89</td><td class="num" style="color:#c0c6d4"><strong>51.6</strong></td><td>Neutral</td></tr>
+<tr><td><a href="NU/"><strong>NU</strong></a></td><td>Fintech</td><td class="num">$13.41</td><td class="num" style="color:#c0c6d4"><strong>50.6</strong></td><td>Neutral</td></tr>
+<tr><td><a href="NVDA/"><strong>NVDA</strong></a></td><td>GPU &amp; AI Chips</td><td class="num">$141.83</td><td class="num" style="color:#60a5fa"><strong>30.3</strong></td><td>Fear</td></tr>
+<tr><td><a href="NVO/"><strong>NVO</strong></a></td><td>Obesity &amp; Diabetes</td><td class="num">$39.61</td><td class="num" style="color:#c0c6d4"><strong>47.3</strong></td><td>Neutral</td></tr>
+<tr><td><a href="NXT/"><strong>NXT</strong></a></td><td>Renewable Energy</td><td class="num">$74.97</td><td class="num" style="color:#60a5fa"><strong>41.2</strong></td><td>Fear</td></tr>
+<tr><td><a href="O/"><strong>O</strong></a></td><td>REITs</td><td class="num">$59.93</td><td class="num" style="color:#c0c6d4"><strong>55.7</strong></td><td>Neutral</td></tr>
+<tr><td><a href="OKLO/"><strong>OKLO</strong></a></td><td>Power &amp; Nuclear</td><td class="num">$20.72</td><td class="num" style="color:#60a5fa"><strong>28.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="ONDS/"><strong>ONDS</strong></a></td><td>Drones</td><td class="num">$5.17</td><td class="num" style="color:#60a5fa"><strong>35.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="ORA/"><strong>ORA</strong></a></td><td>Renewable Energy</td><td class="num">$88.97</td><td class="num" style="color:#60a5fa"><strong>42.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="ORCL/"><strong>ORCL</strong></a></td><td>Cloud</td><td class="num">$120.04</td><td class="num" style="color:#c0c6d4"><strong>46.4</strong></td><td>Neutral</td></tr>
+<tr><td><a href="OXY/"><strong>OXY</strong></a></td><td>Oil &amp; Gas</td><td class="num">$52.54</td><td class="num" style="color:#c0c6d4"><strong>48.2</strong></td><td>Neutral</td></tr>
+<tr><td><a href="PANW/"><strong>PANW</strong></a></td><td>Cybersecurity</td><td class="num">$500.95</td><td class="num" style="color:#dc2626"><strong>84.3</strong></td><td>Extreme Greed</td></tr>
+<tr><td><a href="PEP/"><strong>PEP</strong></a></td><td>Food &amp; Beverage</td><td class="num">$141.93</td><td class="num" style="color:#c0c6d4"><strong>52.6</strong></td><td>Neutral</td></tr>
+<tr><td><a href="PFE/"><strong>PFE</strong></a></td><td>Large Pharma</td><td class="num">$26.71</td><td class="num" style="color:#c0c6d4"><strong>48.0</strong></td><td>Neutral</td></tr>
+<tr><td><a href="PGY/"><strong>PGY</strong></a></td><td>AI Software &amp; SaaS</td><td class="num">$14.89</td><td class="num" style="color:#60a5fa"><strong>43.5</strong></td><td>Fear</td></tr>
+<tr><td><a href="PLTR/"><strong>PLTR</strong></a></td><td>AI Software &amp; SaaS</td><td class="num">$208.16</td><td class="num" style="color:#f87171"><strong>72.9</strong></td><td>Greed</td></tr>
+<tr><td><a href="POET/"><strong>POET</strong></a></td><td>Optical Communications</td><td class="num">$3.86</td><td class="num" style="color:#2563eb"><strong>23.3</strong></td><td>Extreme Fear</td></tr>
+<tr><td><a href="QBTS/"><strong>QBTS</strong></a></td><td>Quantum Computing</td><td class="num">$9.18</td><td class="num" style="color:#60a5fa"><strong>28.3</strong></td><td>Fear</td></tr>
+<tr><td><a href="QCOM/"><strong>QCOM</strong></a></td><td>CPU &amp; Mobile</td><td class="num">$164.86</td><td class="num" style="color:#60a5fa"><strong>40.6</strong></td><td>Fear</td></tr>
+<tr><td><a href="QUBT/"><strong>QUBT</strong></a></td><td>Quantum Computing</td><td class="num">$5.54</td><td class="num" style="color:#60a5fa"><strong>31.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="RBRK/"><strong>RBRK</strong></a></td><td>Cybersecurity</td><td class="num">$142.82</td><td class="num" style="color:#dc2626"><strong>80.5</strong></td><td>Extreme Greed</td></tr>
+<tr><td><a href="RCAT/"><strong>RCAT</strong></a></td><td>Drones</td><td class="num">$2.44</td><td class="num" style="color:#2563eb"><strong>24.5</strong></td><td>Extreme Fear</td></tr>
+<tr><td><a href="RDW/"><strong>RDW</strong></a></td><td>Satellites &amp; Space Services</td><td class="num">$6.32</td><td class="num" style="color:#60a5fa"><strong>28.1</strong></td><td>Fear</td></tr>
+<tr><td><a href="RGTI/"><strong>RGTI</strong></a></td><td>Quantum Computing</td><td class="num">$10.78</td><td class="num" style="color:#60a5fa"><strong>34.2</strong></td><td>Fear</td></tr>
+<tr><td><a href="RKLB/"><strong>RKLB</strong></a></td><td>Space Launch</td><td class="num">$56.44</td><td class="num" style="color:#60a5fa"><strong>39.4</strong></td><td>Fear</td></tr>
+<tr><td><a href="RTX/"><strong>RTX</strong></a></td><td>Defense &amp; Aerospace</td><td class="num">$211.38</td><td class="num" style="color:#f87171"><strong>62.9</strong></td><td>Greed</td></tr>
+<tr><td><a href="RUN/"><strong>RUN</strong></a></td><td>Renewable Energy</td><td class="num">$8.21</td><td class="num" style="color:#c0c6d4"><strong>47.7</strong></td><td>Neutral</td></tr>
+<tr><td><a href="RXRX/"><strong>RXRX</strong></a></td><td>AI Drug Discovery &amp; Diagnostics</td><td class="num">$2.94</td><td class="num" style="color:#60a5fa"><strong>41.9</strong></td><td>Fear</td></tr>
+<tr><td><a href="SBUX/"><strong>SBUX</strong></a></td><td>Food &amp; Beverage</td><td class="num">$106.66</td><td class="num" style="color:#f87171"><strong>62.4</strong></td><td>Greed</td></tr>
+<tr><td><a href="SHOP/"><strong>SHOP</strong></a></td><td>Platforms &amp; Commerce</td><td class="num">$179.99</td><td class="num" style="color:#dc2626"><strong>76.1</strong></td><td>Extreme Greed</td></tr>
+<tr><td><a href="SMCI/"><strong>SMCI</strong></a></td><td>AI Infrastructure</td><td class="num">$27.68</td><td class="num" style="color:#60a5fa"><strong>41.5</strong></td><td>Fear</td></tr>
+<tr><td><a href="SNDK/"><strong>SNDK</strong></a></td><td>Memory Semiconductors</td><td class="num">$87.46</td><td class="num" style="color:#60a5fa"><strong>27.3</strong></td><td>Fear</td></tr>
+<tr><td><a href="SNPS/"><strong>SNPS</strong></a></td><td>Foundry &amp; Equipment</td><td class="num">$425.73</td><td class="num" style="color:#60a5fa"><strong>44.2</strong></td><td>Fear</td></tr>
+<tr><td><a href="SOFI/"><strong>SOFI</strong></a></td><td>Fintech</td><td class="num">$13.36</td><td class="num" style="color:#60a5fa"><strong>38.3</strong></td><td>Fear</td></tr>
+<tr><td><a href="SPCX/"><strong>SPCX</strong></a></td><td>Space Launch</td><td class="num">$155.15</td><td class="num" style="color:#f87171"><strong>59.7</strong></td><td>Greed</td></tr>
+<tr><td><a href="SPOT/"><strong>SPOT</strong></a></td><td>Platforms &amp; Commerce</td><td class="num">$621.60</td><td class="num" style="color:#f87171"><strong>67.6</strong></td><td>Greed</td></tr>
+<tr><td><a href="STX/"><strong>STX</strong></a></td><td>Memory Semiconductors</td><td class="num">$601.03</td><td class="num" style="color:#60a5fa"><strong>37.7</strong></td><td>Fear</td></tr>
+<tr><td><a href="TEM/"><strong>TEM</strong></a></td><td>AI Drug Discovery &amp; Diagnostics</td><td class="num">$66.57</td><td class="num" style="color:#f87171"><strong>58.6</strong></td><td>Greed</td></tr>
+<tr><td><a href="TMO/"><strong>TMO</strong></a></td><td>Medical Devices &amp; Tools</td><td class="num">$728.27</td><td class="num" style="color:#f87171"><strong>69.9</strong></td><td>Greed</td></tr>
+<tr><td><a href="TSLA/"><strong>TSLA</strong></a></td><td>Autos &amp; EVs</td><td class="num">$393.52</td><td class="num" style="color:#f87171"><strong>56.9</strong></td><td>Greed</td></tr>
+<tr><td><a href="TSM/"><strong>TSM</strong></a></td><td>Foundry &amp; Equipment</td><td class="num">$348.11</td><td class="num" style="color:#60a5fa"><strong>36.1</strong></td><td>Fear</td></tr>
+<tr><td><a href="UBER/"><strong>UBER</strong></a></td><td>Platforms &amp; Media</td><td class="num">$61.67</td><td class="num" style="color:#60a5fa"><strong>42.2</strong></td><td>Fear</td></tr>
+<tr><td><a href="UNH/"><strong>UNH</strong></a></td><td>Health Insurance</td><td class="num">$350.35</td><td class="num" style="color:#c0c6d4"><strong>50.5</strong></td><td>Neutral</td></tr>
+<tr><td><a href="UPS/"><strong>UPS</strong></a></td><td>Industrials &amp; Logistics</td><td class="num">$115.13</td><td class="num" style="color:#f87171"><strong>66.2</strong></td><td>Greed</td></tr>
+<tr><td><a href="V/"><strong>V</strong></a></td><td>Payment Networks</td><td class="num">$447.41</td><td class="num" style="color:#f87171"><strong>70.9</strong></td><td>Greed</td></tr>
+<tr><td><a href="VRT/"><strong>VRT</strong></a></td><td>AI Infrastructure</td><td class="num">$185.55</td><td class="num" style="color:#60a5fa"><strong>37.4</strong></td><td>Fear</td></tr>
+<tr><td><a href="VST/"><strong>VST</strong></a></td><td>Power &amp; Nuclear</td><td class="num">$148.74</td><td class="num" style="color:#f87171"><strong>60.5</strong></td><td>Greed</td></tr>
+<tr><td><a href="WULF/"><strong>WULF</strong></a></td><td>Crypto Mining</td><td class="num">$10.68</td><td class="num" style="color:#60a5fa"><strong>28.1</strong></td><td>Fear</td></tr>
+<tr><td><a href="XNDU/"><strong>XNDU</strong></a></td><td>Quantum Computing</td><td class="num">$3.53</td><td class="num" style="color:#60a5fa"><strong>32.8</strong></td><td>Fear</td></tr>
+<tr><td><a href="XYL/"><strong>XYL</strong></a></td><td>Industrials &amp; Logistics</td><td class="num">$98.51</td><td class="num" style="color:#60a5fa"><strong>44.4</strong></td><td>Fear</td></tr>
+</table>
+<footer><p>For information only, not investment advice. <a href="../">Back to the STOCK UNIVERSE map</a>.</p></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lever-point.github.io/stock-universe/sitemap.xml
