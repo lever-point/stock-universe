@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,40.0 11.6,31.7 23.2,32.0 34.8,20.1 46.5,13.7 58.1,12.7 69.7,6.0 81.3,9.6 92.9,19.6 104.5,10.8 116.1,28.1 127.7,29.3 139.4,44.1 151.0,48.4 162.6,55.6 174.2,54.0 185.8,55.9 197.4,51.4 209.0,67.1 220.6,66.5 232.3,56.6 243.9,48.9 255.5,41.2 267.1,40.3 278.7,53.0 290.3,78.1 301.9,78.7 313.5,87.3 325.2,106.1 336.8,101.5 348.4,92.2 360.0,93.9 371.6,83.9 383.2,87.7 394.8,92.2 406.5,100.3 418.1,98.0 429.7,99.5 441.3,102.0 452.9,114.0 464.5,100.5 476.1,109.7 487.7,111.4 499.4,105.3 511.0,99.5 522.6,94.8 534.2,93.7 545.8,89.6 557.4,95.2 569.0,99.3 580.6,98.5 592.3,94.4 603.9,99.2 615.5,95.7 627.1,95.6 638.7,94.0 650.3,86.7 661.9,75.7 673.5,77.0 685.2,77.4 696.8,86.3 708.4,84.6 720.0,86.4" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the LITE fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:23%"></i></div></td><td class="num">23.1</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:51%"></i></div></td><td class="num">51.3</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:68%"></i></div></td><td class="num">67.8</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:79%"></i></div></td><td class="num">79.3</td></tr>
 </table></div>
+</details>
 
-<h2>LITE company quality score: 50.2 (grade C)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 50.2 <span class="muted">(grade C)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: Revenue growth +83.2% · Cash runway cash-generating · PSR 19.0x · F-score 6/9.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:52%"></i></div></td><td class="num">52</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:20%"></i></div></td><td class="num">20</td></tr>
@@ -147,9 +157,10 @@ Highlights: Revenue growth +83.2% · Cash runway cash-generating · PSR 19.0x ·
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:2%"></i></div></td><td class="num">2</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:66%"></i></div></td><td class="num">66</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent LITE sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">32.7</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">25.8</td><td>Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">30.6</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: Revenue growth +83.2% · Cash runway cash-generating · PSR 19.0x ·
 <tr><td>2026-12-21</td><td class="num">43.9</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">40.1</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: Revenue growth +83.2% · Cash runway cash-generating · PSR 19.0x ·
 <li><a href="../CIEN/"><span class="logo sm"><span aria-hidden="true">C</span><img src="https://images.financialmodelingprep.com/symbol/CIEN.png" alt="CIEN logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>CIEN <span class="muted">32.5 · Fear</span></span></a></li>
 <li><a href="../NVDA/"><span class="logo sm"><span aria-hidden="true">N</span><img src="https://images.financialmodelingprep.com/symbol/NVDA.png" alt="NVDA logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>NVDA <span class="muted">30.3 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for LITE: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

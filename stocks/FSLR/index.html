@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,53.9 11.6,47.1 23.2,50.2 34.8,55.3 46.5,51.1 58.1,48.5 69.7,42.3 81.3,41.7 92.9,43.9 104.5,45.6 116.1,42.4 127.7,30.7 139.4,43.5 151.0,43.9 162.6,54.4 174.2,55.9 185.8,51.4 197.4,50.7 209.0,56.8 220.6,55.5 232.3,62.1 243.9,49.0 255.5,48.2 267.1,47.2 278.7,51.4 290.3,38.4 301.9,31.9 313.5,17.3 325.2,15.1 336.8,6.0 348.4,22.2 360.0,40.3 371.6,45.1 383.2,55.0 394.8,56.6 406.5,71.8 418.1,87.9 429.7,91.2 441.3,89.6 452.9,114.0 464.5,98.8 476.1,96.3 487.7,96.5 499.4,93.3 511.0,96.4 522.6,83.3 534.2,89.8 545.8,87.4 557.4,93.5 569.0,97.8 580.6,101.3 592.3,99.2 603.9,108.6 615.5,102.2 627.1,104.2 638.7,113.0 650.3,109.0 661.9,96.0 673.5,93.7 685.2,87.6 696.8,88.9 708.4,91.7 720.0,93.3" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the FSLR fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:21%"></i></div></td><td class="num">20.8</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:47%"></i></div></td><td class="num">47.1</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:63%"></i></div></td><td class="num">63.4</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:46%"></i></div></td><td class="num">46.1</td></tr>
 </table></div>
+</details>
 
-<h2>FSLR company quality score: 79.9 (grade B)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 79.9 <span class="muted">(grade B)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: FCF/EV 8.2% · EBIT/EV 11.0% · Revenue growth +24.1% · F-score 8/9.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:72%"></i></div></td><td class="num">72</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:92%"></i></div></td><td class="num">92</td></tr>
@@ -147,9 +157,10 @@ Highlights: FCF/EV 8.2% · EBIT/EV 11.0% · Revenue growth +24.1% · F-score 8/9
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:77%"></i></div></td><td class="num">77</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:89%"></i></div></td><td class="num">89</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent FSLR sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">31.9</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">26.7</td><td>Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">26.1</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: FCF/EV 8.2% · EBIT/EV 11.0% · Revenue growth +24.1% · F-score 8/9
 <tr><td>2026-12-21</td><td class="num">36.8</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">36.9</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: FCF/EV 8.2% · EBIT/EV 11.0% · Revenue growth +24.1% · F-score 8/9
 <li><a href="../SEDG/"><span class="logo sm"><span aria-hidden="true">S</span><img src="https://images.financialmodelingprep.com/symbol/SEDG.png" alt="SEDG logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>SEDG <span class="muted">28.8 · Fear</span></span></a></li>
 <li><a href="../CWEN/"><span class="logo sm"><span aria-hidden="true">C</span><img src="https://images.financialmodelingprep.com/symbol/CWEN.png" alt="CWEN logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>CWEN <span class="muted">58.1 · Greed</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for FSLR: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

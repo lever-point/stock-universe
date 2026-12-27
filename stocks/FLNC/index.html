@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,18.5 11.6,11.0 23.2,14.3 34.8,16.9 46.5,15.9 58.1,15.0 69.7,6.0 81.3,14.5 92.9,19.7 104.5,20.2 116.1,28.7 127.7,35.5 139.4,49.0 151.0,43.8 162.6,58.7 174.2,57.3 185.8,55.6 197.4,54.0 209.0,61.1 220.6,63.7 232.3,65.8 243.9,53.7 255.5,49.5 267.1,51.8 278.7,60.6 290.3,72.6 301.9,65.8 313.5,52.6 325.2,75.5 336.8,71.2 348.4,68.2 360.0,79.7 371.6,75.7 383.2,83.8 394.8,85.2 406.5,94.4 418.1,99.3 429.7,100.5 441.3,105.3 452.9,114.0 464.5,106.0 476.1,98.9 487.7,84.2 499.4,73.1 511.0,71.2 522.6,57.8 534.2,57.3 545.8,64.4 557.4,73.1 569.0,75.7 580.6,74.3 592.3,66.5 603.9,76.7 615.5,77.6 627.1,76.7 638.7,68.4 650.3,47.8 661.9,48.5 673.5,41.0 685.2,39.6 696.8,52.3 708.4,46.4 720.0,43.3" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the FLNC fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:9%"></i></div></td><td class="num">9.1</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:61%"></i></div></td><td class="num">60.7</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:45%"></i></div></td><td class="num">45.2</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:82%"></i></div></td><td class="num">82.2</td></tr>
 </table></div>
+</details>
 
-<h2>FLNC company quality score: 37.9 (grade D)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 37.9 <span class="muted">(grade D)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: FCF/EV — · EBIT/EV — · Revenue growth +3.1% · F-score 1/8.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num">0</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:50%"></i></div></td><td class="num">50</td></tr>
@@ -147,9 +157,10 @@ Highlights: FCF/EV — · EBIT/EV — · Revenue growth +3.1% · F-score 1/8.</p
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num">0</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:97%"></i></div></td><td class="num">97</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent FLNC sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">30.0</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">27.9</td><td>Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">25.8</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: FCF/EV — · EBIT/EV — · Revenue growth +3.1% · F-score 1/8.</p
 <tr><td>2026-12-21</td><td class="num">40.6</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">38.5</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: FCF/EV — · EBIT/EV — · Revenue growth +3.1% · F-score 1/8.</p
 <li><a href="../OKLO/"><span class="logo sm"><span aria-hidden="true">O</span><img src="https://images.financialmodelingprep.com/symbol/OKLO.png" alt="OKLO logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>OKLO <span class="muted">28.7 · Fear</span></span></a></li>
 <li><a href="../CCJ/"><span class="logo sm"><span aria-hidden="true">C</span><img src="https://images.financialmodelingprep.com/symbol/CCJ.png" alt="CCJ logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>CCJ <span class="muted">40.6 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for FLNC: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>

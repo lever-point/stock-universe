@@ -90,6 +90,14 @@ ul.rank a:hover{background:rgba(91,157,255,.06)}
 .rank .rs{font-weight:800;white-space:nowrap}
 .rank .rq{color:var(--muted);font-size:13px;white-space:nowrap}
 .muted{color:var(--muted);font-size:14px}
+details.fold{margin:18px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:4px 16px}
+details.fold summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--muted);font-size:15px}
+details.fold summary:hover{color:var(--text)}
+.searchbox{margin:0 0 18px}
+.searchbox input{width:100%;font-size:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.searchbox input:focus{border-color:var(--fear)}
+.searchbox input::placeholder{color:var(--muted)}
+.noresult{display:none;color:var(--muted);padding:20px 4px}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -122,11 +130,11 @@ th,td{padding:8px 6px;font-size:14px}.col-industry{display:none}
 
 <svg viewBox="0 0 720 120" width="100%" height="120" role="img" aria-label="Recent price trend"><polyline points="0.0,6.0 11.6,6.5 23.2,13.9 34.8,16.6 46.5,13.4 58.1,10.7 69.7,14.9 81.3,19.8 92.9,24.8 104.5,20.8 116.1,20.4 127.7,17.8 139.4,36.6 151.0,30.8 162.6,41.0 174.2,45.7 185.8,42.3 197.4,34.9 209.0,45.5 220.6,48.6 232.3,53.0 243.9,49.6 255.5,55.8 267.1,55.5 278.7,68.6 290.3,70.9 301.9,67.2 313.5,63.8 325.2,81.7 336.8,76.7 348.4,71.9 360.0,75.9 371.6,69.4 383.2,75.8 394.8,82.8 406.5,94.3 418.1,100.0 429.7,100.1 441.3,101.1 452.9,114.0 464.5,103.7 476.1,107.1 487.7,106.8 499.4,102.6 511.0,99.8 522.6,90.8 534.2,87.6 545.8,92.1 557.4,100.3 569.0,100.2 580.6,99.7 592.3,89.8 603.9,100.0 615.5,104.1 627.1,104.5 638.7,110.5 650.3,109.2 661.9,93.6 673.5,92.2 685.2,88.4 696.8,87.9 708.4,87.0 720.0,85.2" fill="none" stroke="#5b9dff" stroke-width="2"/></svg>
 
-<h2>How the HOOD fear and greed score is calculated</h2>
-<p>The score runs from 0 (extreme fear) to 100 (extreme greed). Six components are
-weighted into a stock sentiment score, then blended with sector ETF sentiment:
-<strong>final score = stock sentiment × 0.8 + sector sentiment × 0.2</strong>.
-Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 and above Extreme Greed.</p>
+<details class="fold"><summary>How this score is calculated</summary>
+<p class="muted">0 = extreme fear, 100 = extreme greed. Six components form the stock sentiment
+score, blended with sector ETF sentiment:
+<strong>final = stock × 0.8 + sector × 0.2</strong>.
+Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.</p>
 <div class="tablewrap"><table><tr><th>Component</th><th class="num">Weight</th><th></th><th class="num">Score</th></tr>
 <tr><td><strong>Momentum</strong><br><span class="muted">Price vs. its 125-day moving average</span></td><td class="num">25%</td><td><div class="bar"><i style="width:22%"></i></div></td><td class="num">22.5</td></tr>
 <tr><td><strong>RSI</strong><br><span class="muted">RSI(14), Wilder smoothing</span></td><td class="num">20%</td><td><div class="bar"><i style="width:55%"></i></div></td><td class="num">55.1</td></tr>
@@ -135,9 +143,11 @@ Zones: below 25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75 a
 <tr><td><strong>Volatility</strong><br><span class="muted">20-day vs. 120-day return volatility</span></td><td class="num">10%</td><td><div class="bar"><i style="width:50%"></i></div></td><td class="num">50.3</td></tr>
 <tr><td><strong>Volume sentiment</strong><br><span class="muted">Share of volume on up days, last 20 days</span></td><td class="num">10%</td><td><div class="bar"><i style="width:80%"></i></div></td><td class="num">79.9</td></tr>
 </table></div>
+</details>
 
-<h2>HOOD company quality score: 64.3 (grade C)</h2>
-<p class="muted">Fundamental quality from SEC filings (trailing four quarters), scored separately from sentiment.
+<h2>Company quality: 64.3 <span class="muted">(grade C)</span></h2>
+<details class="fold"><summary>Quality breakdown</summary>
+<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
 Highlights: ROE 22.0% · PBR 7.89x · F-score 3/6.</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr><tr><td>Profitability</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">100</td></tr>
 <tr><td>Cash Flow</td><td><div class="bar"><i style="width:59%"></i></div></td><td class="num">59</td></tr>
@@ -147,9 +157,10 @@ Highlights: ROE 22.0% · PBR 7.89x · F-score 3/6.</p>
 <tr><td>Shareholder Value</td><td><div class="bar"><i style="width:53%"></i></div></td><td class="num">53</td></tr>
 <tr><td>Valuation</td><td><div class="bar"><i style="width:50%"></i></div></td><td class="num">50</td></tr>
 </table></div>
+</details>
 
 
-<h2>Recent HOOD sentiment history</h2>
+<details class="fold"><summary>Recent sentiment history</summary>
 <div class="tablewrap"><table><tr><th>Date</th><th class="num">Score</th><th>Zone</th></tr><tr><td>2026-12-03</td><td class="num">29.5</td><td>Fear</td></tr>
 <tr><td>2026-12-08</td><td class="num">28.5</td><td>Fear</td></tr>
 <tr><td>2026-12-11</td><td class="num">25.4</td><td>Fear</td></tr>
@@ -157,6 +168,7 @@ Highlights: ROE 22.0% · PBR 7.89x · F-score 3/6.</p>
 <tr><td>2026-12-21</td><td class="num">36.9</td><td>Fear</td></tr>
 <tr><td>2026-12-24</td><td class="num">40.2</td><td>Fear</td></tr>
 </table></div>
+</details>
 
 <h2>Related stocks</h2>
 <ul class="related">
@@ -169,14 +181,10 @@ Highlights: ROE 22.0% · PBR 7.89x · F-score 3/6.</p>
 <li><a href="../COIN/"><span class="logo sm"><span aria-hidden="true">C</span><img src="https://images.financialmodelingprep.com/symbol/COIN.png" alt="COIN logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>COIN <span class="muted">23.9 · Extreme Fear</span></span></a></li>
 <li><a href="../CRCL/"><span class="logo sm"><span aria-hidden="true">C</span><img src="https://images.financialmodelingprep.com/symbol/CRCL.png" alt="CRCL logo" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()"></span><span>CRCL <span class="muted">25.7 · Fear</span></span></a></li>
 </ul>
-<p><a href="../../en/">Explore STOCK UNIVERSE</a> — 329 US stocks as planets,
-colored by fear and greed sentiment. <a href="../../" hreflang="ko">Interactive map (Korean)</a>.</p>
-
 <footer>
-<p>Data updated 2026-12-27T07:18:25.000Z (UTC). Prices from public market data; fundamentals from SEC EDGAR filings.
-Data reliability score for HOOD: 100/100.</p>
-<p>This page is for information only and is not investment advice or a recommendation to buy or sell any security.
-Sentiment scores describe recent price behavior, not future returns.</p>
+<p>Updated 2026-12-27T07:18:25.000Z (UTC) · Prices: public market data · Fundamentals: SEC EDGAR ·
+Reliability 100/100 · <a href="../../en/">All 329 stocks</a></p>
+<p>For information only — not investment advice.</p>
 </footer>
 </div>
 </body>
