@@ -214,6 +214,172 @@ class TestQuality(unittest.TestCase):
         self.assertEqual(end, "2026-09-30")
         self.assertEqual(method, "ttm4q")
 
+class TestFinancialExtraction(unittest.TestCase):
+    """2026-12-28 재무 오류 감사 회귀 테스트.
+
+    근본 원인: (1) 4분기 단독 기간이 없어 분기합 TTM이 실패하고 옛 연간으로
+    떨어짐, (2) 첫 태그 우선이라 옛 태그의 옛 값에 묶임, (3) IFRS/외화
+    태그 누락, (4) 결측 시 밸류에이션 만점, (5) 고령 기간 reliability 미반영.
+    """
+
+    def _entry(self, start, end, val, form="10-Q"):
+        return {"start": start, "end": end, "val": val, "form": form,
+                "filed": end}
+
+    def test_ttm_from_ytd_plus_annual_minus_prior_ytd(self):
+        # 미국 filer 표준형: Q4 단독 없음, 누적(YTD)+연간만 있음
+        entries = [
+            self._entry("2025-01-01", "2025-12-31", 400, "10-K"),
+            self._entry("2025-01-01", "2025-09-30", 280),
+            self._entry("2026-01-01", "2026-09-30", 360),
+            self._entry("2024-01-01", "2024-12-31", 320, "10-K"),
+            self._entry("2024-01-01", "2024-09-30", 220),
+        ]
+        val, prior, end, method = u.ttm_value(entries)
+        self.assertEqual((val, end, method), (480, "2026-09-30", "ttm"))
+        self.assertEqual(prior, 380)  # 전년 동기 TTM (280+320-220)
+
+    def test_entries_prefers_recent_tag_over_ancient_tag(self):
+        facts = {"facts": {
+            "us-gaap": {"Revenues": {"units": {"USD": [
+                self._entry("2009-01-01", "2009-12-31", 10, "20-F")]}}},
+            "ifrs-full": {"Revenue": {"units": {"USD": [
+                self._entry("2025-01-01", "2025-12-31", 999, "40-F")]}}},
+        }}
+        entries = u._entries(facts, u.CONCEPTS["revenue"], "USD")
+        self.assertEqual(entries[0]["_concept"], "Revenue")
+        self.assertEqual(u.ttm_value(entries)[0], 999)
+
+    def test_entries_total_revenue_over_partial_contract(self):
+        facts = {"facts": {"ifrs-full": {
+            "RevenueFromContractsWithCustomers": {"units": {"EUR": [
+                self._entry("2025-01-01", "2025-12-31", 10, "20-F")]}},
+            "Revenue": {"units": {"EUR": [
+                self._entry("2025-01-01", "2025-12-31", 1000, "20-F")]}},
+        }}}
+        entries = u._entries(facts, u.CONCEPTS["revenue"], "USD")
+        self.assertEqual(entries[0]["_concept"], "Revenue")
+        self.assertEqual(entries[0]["_unit"], "EUR")
+
+    def test_entries_keeps_foreign_currency(self):
+        facts = {"facts": {"ifrs-full": {"Revenue": {"units": {"DKK": [
+            self._entry("2025-01-01", "2025-12-31", 500, "20-F")]}}}}}
+        entries = u._entries(facts, u.CONCEPTS["revenue"], "USD")
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["_unit"], "DKK")
+
+    def test_extract_missing_revenue_is_unavailable(self):
+        facts = {"facts": {"ifrs-full": {
+            "ProfitLoss": {"units": {"USD": [
+                self._entry("2025-01-01", "2025-12-31", 50, "40-F")]}},
+            "Assets": {"units": {"USD": [
+                {"end": "2025-12-31", "val": 1000, "form": "40-F",
+                 "filed": "2026-03-01"}]}},
+        }}}
+        m = u.extract_metrics(facts, now=datetime(2026, 12, 28,
+                                                  tzinfo=timezone.utc))
+        self.assertIsNone(m["revenue"])
+        self.assertIn("매출 데이터 없음", m["quality_error"])
+        meta = {"ticker": "X", "galaxy": "materials", "cluster": "금광"}
+        self.assertIsNone(u.evaluate_quality(meta, m, 10.0, 1_000_000_000))
+
+    def test_extract_stale_period_is_unavailable(self):
+        facts = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+            self._entry("2012-01-01", "2012-12-31", 100, "20-F")]}}}}}
+        m = u.extract_metrics(facts, now=datetime(2026, 12, 28,
+                                                  tzinfo=timezone.utc))
+        self.assertIn("재무 기간 오래됨", m["quality_error"])
+
+    def test_valuation_no_price_component_not_full_score(self):
+        m = TestQuality()._metrics(
+            revenue=5_000_000, revenue_prior=4_000_000,
+            operating_income=None, net_income=-1_000_000,
+            gross_profit=2_000_000, ocf=-2_000_000, capex=0,
+            cash=100_000_000, equity=None, debt_noncurrent=0,
+            debt_current=0, shares=10_000_000,
+            shares_prior=10_000_000)
+        meta = {"ticker": "X", "galaxy": "ai", "cluster": "AI 소프트웨어·SaaS"}
+        q = u.evaluate_quality(meta, m, price=10.0, market_cap=None)
+        val = [c["score"] for c in q["categories"]
+               if c["key"] == "valuation"][0]
+        self.assertLessEqual(val, 45)
+        self.assertIn("밸류에이션 평가 제한", q["flags"])
+
+    def test_reliability_deducts_old_financial_period(self):
+        rel = u.reliability_for(
+            260, True, True, True,
+            {"periodLabel": "2012-09-30까지 최근 4분기 · SEC 공시"},
+            "2026-12-27T00:00:00.000Z", "2012-09-30",
+            now=datetime(2026, 12, 28, tzinfo=timezone.utc))
+        self.assertEqual(rel["label"], "낮음")
+        self.assertTrue(any("재무 기간 오래됨" in r for r in rel["reasons"]))
+
+    def test_unavailable_quality_clears_previous(self):
+        universe = {
+            "marketProxy": {"ticker": "SPY"},
+            "galaxies": [{"key": "ai", "label": "AI", "desc": "d",
+                          "proxyTicker": "AIQ"}],
+            "stocks": [{"ticker": "AAA", "name": "에이", "galaxy": "ai",
+                        "cluster": "c", "sectorTicker": "AIQ",
+                        "sectorLabel": "AI", "marketCap": 1000}],
+        }
+        prices = {"SPY": (make_bars([500.0] * 200), "USD"),
+                  "AIQ": (make_bars([50.0] * 200), "USD"),
+                  "AAA": (make_bars([100.0 + i for i in range(200)]), "USD")}
+        previous = {"stocks": [{"ticker": "AAA", "price": 100.0,
+                                "marketCap": 1000,
+                                "quality": {"score": 99, "grade": "A"},
+                                "reliability": {}}],
+                    "galaxies": [], "market": {}}
+        now = datetime(2026, 12, 28, tzinfo=timezone.utc)
+        data = u.build_data(
+            universe, previous, prices, {},
+            {"AAA": (None, {"period_end": "2012-12-31", "shares": None,
+                            "quality_error": "재무 기간 오래됨 (2012-12-31)"})},
+            {}, "2026-12-28T00:00:00.000Z", now)
+        stock = data["stocks"][0]
+        self.assertIsNone(stock["quality"])
+        self.assertTrue(any("재무 기간 오래됨" in r
+                            for r in stock["reliability"]["reasons"]))
+        self.assertEqual(data["dataMeta"]["qualitySchemaVersion"],
+                         u.QUALITY_SCHEMA_VERSION)
+
+    def test_schema_change_forces_full_reevaluation(self):
+        universe = {"stocks": [{"ticker": "AAA"}, {"ticker": "BBB"}]}
+        previous = {"stocks": [
+            {"ticker": "AAA", "quality": {"score": 1},
+             "reliability": {"financialFetchedAt": "2026-12-27T00:00:00.000Z"}},
+            {"ticker": "BBB", "quality": {"score": 1},
+             "reliability": {"financialFetchedAt": "2026-12-27T00:00:00.000Z"}}],
+            "dataMeta": {"qualitySchemaVersion": u.QUALITY_SCHEMA_VERSION - 1}}
+        targets = u.select_quality_targets(
+            universe, previous, datetime(2026, 12, 28, tzinfo=timezone.utc), 500)
+        self.assertEqual(len(targets), 2)
+
+    def test_ttm_stale_candidate_falls_back_to_annualized(self):
+        # 태그 전환: 옛 연간 후보만 있고 최근 누적(YTD)이 따로 있는 경우
+        entries = [
+            self._entry("2021-10-01", "2022-09-30", 100, "10-K"),
+            self._entry("2025-01-01", "2025-09-30", 150),
+            self._entry("2026-01-01", "2026-09-30", 180),
+        ]
+        val, prior, end, method = u.ttm_value(entries)
+        self.assertEqual(end, "2026-09-30")
+        self.assertEqual(method, "annualized")
+        self.assertAlmostEqual(val, 180 * 365 / 272, places=1)
+        self.assertAlmostEqual(prior, 150 * 365 / 272, places=1)
+
+    def test_regulated_utility_revenue_tag(self):
+        facts = {"facts": {"us-gaap": {
+            "Revenues": {"units": {"USD": [
+                self._entry("2019-01-01", "2019-09-30", 10)]}},
+            "RegulatedAndUnregulatedOperatingRevenue": {"units": {"USD": [
+                self._entry("2026-01-01", "2026-09-30", 110)]}},
+        }}}
+        entries = u._entries(facts, u.CONCEPTS["revenue"], "USD")
+        self.assertEqual(entries[0]["_concept"],
+                         "RegulatedAndUnregulatedOperatingRevenue")
+
 
 class TestReliability(unittest.TestCase):
     def test_full(self):

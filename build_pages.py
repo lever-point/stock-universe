@@ -320,8 +320,11 @@ def stock_page(s, data, related, total):
     # rather than silently omitting it.
     q = s.get("quality")
     if not q or q.get("score") is None:
+        period = (s.get("reliability") or {}).get("financialPeriod")
         quality_html = f"""
-<p class="muted">Company quality: not yet evaluated</p>
+<p class="muted">Company quality: not evaluated — core SEC financial data is
+missing or too old{f' (latest financial period {esc(period)})' if period else ''}.
+No score is shown rather than estimating from stale data.</p>
 """
     else:
         rows = "".join(
@@ -340,7 +343,7 @@ def stock_page(s, data, related, total):
         quality_html = f"""
 <h2>Company quality: {q['score']:.1f} <span class="muted">(grade {esc(q.get('grade',''))})</span></h2>
 <details class="fold"><summary>Quality breakdown</summary>
-<p class="muted">From SEC filings (trailing four quarters), scored separately from sentiment.
+<p class="muted">From SEC filings ({'latest annual report' if q.get('method') == 'annual' else 'trailing four quarters'}{f", period ending {esc(q.get('periodEnd'))}" if q.get('periodEnd') else ''}), scored separately from sentiment.
 {f'Highlights: {highlights}.' if highlights else ''}</p>
 <div class="tablewrap"><table><tr><th>Category</th><th></th><th class="num">Score</th></tr>{rows}</table></div>
 </details>

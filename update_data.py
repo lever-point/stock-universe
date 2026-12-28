@@ -77,12 +77,15 @@ METHODOLOGY = {
         "overheat": "최종 점수 >= 75 → 과열 · 탐욕 구간",
     },
     "quality": (
-        "SEC EDGAR companyfacts 최근 4분기(TTM) 재무로 7축(수익성/현금흐름/성장성/재무/"
-        "경쟁력/주주가치/밸류에이션)을 평가한다. 산업 유형(금융/바이오/성장/자본집약/"
-        "유틸리티/에너지/일반)별로 잣대를 달리하고, EBIT/EV·FCF/EV·PBR·F-score 등을 "
-        "highlights로 보여준다. 후보 종목을 우선하고 평가가 7일 이상 지난 종목을 돌아가며 갱신한다."
+        "SEC EDGAR companyfacts 최근 4분기(TTM: 누적+직전 연간-전년 동기 누적) 재무로 "
+        "7축(수익성/현금흐름/성장성/재무/경쟁력/주주가치/밸류에이션)을 평가한다. "
+        "연간 보고만 있는 해외 filer는 최근 연간 기준이며 기간말을 표시한다. "
+        "매출 등 핵심 데이터가 없거나 재무 기간이 18개월을 넘으면 점수를 만들지 않고 "
+        "평가 불가로 표시한다. 산업 유형(금융/바이오/성장/자본집약/유틸리티/에너지/일반)별로 "
+        "잣대를 달리하고, EBIT/EV·FCF/EV·PBR·F-score 등을 highlights로 보여준다. "
+        "후보 종목을 우선하고 평가가 7일 이상 지난 종목을 돌아가며 갱신한다."
     ),
-    "reliability": "가격 이력 일수, 재무 평가 여부/기간, 갱신 성공 여부로 매기는 데이터 신뢰도. 기업 품질과 별개다.",
+    "reliability": "가격 이력 일수, 재무 평가 여부와 재무 기간의 나이, 갱신 성공 여부로 매기는 데이터 신뢰도. 기업 품질과 별개다.",
     "businessSignals": (
         "사업 신호는 SEC EDGAR 공시(8-K/6-K)를 돈 방향으로 나눈다: 매출 계약(고객이 "
         "돈을 냄, 초록 좋은 신호) / 매입 약정·인수(회사가 돈을 냄, 중립이라 상세에만 표시) / "
@@ -99,6 +102,7 @@ METHODOLOGY = {
     "disclaimer": "정보 제공용이며 투자 권유·추천이 아니다. 점수는 과거 가격·공시 기반 휴리스틱이다.",
 }
 
+QUALITY_SCHEMA_VERSION = 2  # 재무 추출 방식 변경 시 올리면 전 종목 재평가
 FLAG_CANDIDATE = "역발상 후보 · 종목은 공포, 섹터는 살아있음"
 FLAG_CAUTION = "주의 · 섹터까지 식음"
 FLAG_OVERHEAT = "과열 · 탐욕 구간"
@@ -786,6 +790,8 @@ def reliability_for(history_days, has_price, has_market_cap, has_volume,
     else:
         if quality.get("periodLabel", "").find("누적 연환산") >= 0:
             reasons.append("재무 누적 연환산")
+        if quality.get("periodLabel", "").find("최근 연간") >= 0:
+            reasons.append("재무 연간 보고 기준")
         if financial_fetched_at and now:
             try:
                 fetched = datetime.fromisoformat(financial_fetched_at.replace("Z", "+00:00"))
@@ -797,6 +803,26 @@ def reliability_for(history_days, has_price, has_market_cap, has_volume,
         if quality_error:
             reasons.append("재무 갱신 실패·이전 값")
             score -= 5
+    # 재무 기간 자체의 나이 (연간 보고 해외 filer는 기간말이 최대 ~1년 전일 수
+    # 있어 완만하게, 1년 초과부터 본격 감점한다)
+    if financial_period and now:
+        try:
+            period_dt = datetime.fromisoformat(str(financial_period)[:10])
+            age_days = (now.replace(tzinfo=None) - period_dt).days
+            if age_days > 1500:
+                reasons.append(f"재무 기간 오래됨 ({financial_period})")
+                score -= 60
+            elif age_days > 730:
+                reasons.append(f"재무 기간 오래됨 ({financial_period})")
+                score -= 35
+            elif age_days > 365:
+                reasons.append(f"재무 기간 1년 초과 ({financial_period})")
+                score -= 20
+            elif age_days > 180:
+                reasons.append(f"재무 기간 {age_days // 30}개월 전 ({financial_period})")
+                score -= 5
+        except ValueError:
+            pass
     if price_failed:
         reasons.append("최근 갱신 실패·이전 값")
         score -= 25
@@ -822,51 +848,102 @@ ARCHETYPE_LABELS = {
     "energy": "에너지 잣대",
 }
 
-# us-gaap 우선, 없으면 ifrs-full (외국 ADR/20-F)
+# 개념 후보: us-gaap / ifrs-full(해외 filer 20-F·40-F) 태그 변형을 모두 나열한다.
+# 실제 선택은 _entries가 "가장 최근 기간말" 기준으로 한다. 옛 태그에 옛 값만
+# 남아 있어도(예: AEM us-gaap Revenues 2009년) 최근 태그(ifrs Revenue)가 이긴다.
 CONCEPTS = {
-    "revenue": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues",
-                "SalesRevenueNet", "Revenue"],
-    "operating_income": ["OperatingIncomeLoss", "ProfitLossFromOperatingActivities"],
+    # 총매출 태그(Revenues/Revenue)를 계약 매출 부분 태그보다 우선한다.
+    # (SPOT·MELI·SE처럼 계약 태그가 부분 매출인 경우 방지. 최신 기간말이
+    #  다르면 _entries가 최신 쪽을 고르므로 옛 총매출 태그에 묶이지 않는다)
+    "revenue": ["Revenues", "Revenue", "RevenuesNetOfInterestExpense",
+                "RegulatedAndUnregulatedOperatingRevenue",
+                "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "RevenueFromContractWithCustomerIncludingAssessedTax",
+                "RevenueFromContractsWithCustomers",
+                "SalesRevenueNet", "RevenueFromSaleOfGoods"],
+    "operating_income": ["OperatingIncomeLoss",
+                         "ProfitLossFromOperatingActivities"],
     "net_income": ["NetIncomeLoss", "ProfitLoss"],
     "gross_profit": ["GrossProfit"],
     "ocf": ["NetCashProvidedByUsedInOperatingActivities",
+            "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
             "CashFlowsFromUsedInOperatingActivities"],
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment",
-              "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"],
-    "interest": ["InterestExpense", "FinanceCosts"],
+              "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+              "PaymentsToAcquireProductiveAssets"],
+    "interest": ["InterestExpense", "InterestExpenseDebt", "FinanceCosts"],
     "assets": ["Assets"],
     "assets_current": ["AssetsCurrent", "CurrentAssets"],
     "liabilities": ["Liabilities"],
     "liabilities_current": ["LiabilitiesCurrent", "CurrentLiabilities"],
-    "equity": ["StockholdersEquity",
-               "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
-               "Equity"],
-    "cash": ["CashAndCashEquivalentsAtCarryingValue", "CashAndCashEquivalents"],
-    "debt_noncurrent": ["LongTermDebtNoncurrent", "NoncurrentPortionOfNoncurrentBorrowings"],
-    "debt_current": ["LongTermDebtCurrent", "DebtCurrent", "CurrentPortionOfLongTermDebt"],
+    "equity": ["StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+               "StockholdersEquity", "Equity",
+               "EquityAttributableToOwnersOfParent"],
+    "cash": ["CashAndCashEquivalentsAtCarryingValue", "CashAndCashEquivalents",
+             "Cash"],
+    "debt_noncurrent": ["LongTermDebtNoncurrent",
+                        "NoncurrentPortionOfNoncurrentBorrowings",
+                        "LongtermBorrowings", "BorrowingsNoncurrent"],
+    "debt_current": ["LongTermDebtCurrent", "DebtCurrent",
+                     "CurrentPortionOfLongTermDebt", "ShorttermBorrowings",
+                     "BorrowingsCurrent"],
     "shares": ["CommonStockSharesOutstanding", "NumberOfSharesOutstanding"],
 }
 
+_PERIODIC_FORMS = ("10-K", "10-Q", "20-F", "40-F", "6-K")
 
-def _entries(facts, concept_names, unit_hint=None):
-    """companyfacts에서 개념 후보들의 항목을 모아 반환."""
-    out = []
-    for taxonomy in ("us-gaap", "ifrs-full", "dei"):
+
+def _form_rank(form):
+    """정기보고서 값을 우선한다 (DEF 14A의 반올림 값 등이 섞이는 것 방지)."""
+    form = (form or "").upper()
+    for i, prefix in enumerate(_PERIODIC_FORMS):
+        if form.startswith(prefix):
+            return len(_PERIODIC_FORMS) - i
+    return 0
+
+
+def _entries(facts, concept_names, unit_hint=None, preferred_unit=None):
+    """companyfacts에서 개념 후보 중 가장 최근 기간말을 가진 시리즈를 고른다.
+
+    - unit_hint="USD": 통화 단위(3글자) 시리즈 대상. USD가 아니어도
+      (EUR/DKK/CAD 등 해외 filer) 버리지 않고, 통화는 _unit으로 남긴다.
+      호출측이 환율을 적용한다.
+    - unit_hint="shares": 주식수 단위만.
+    - 선택 기준: 최신 기간말 > 선호 통화 > USD > 개념 우선순위 > 항목 수.
+      옛 태그에 옛 값만 있으면 최근 태그가 이기고, 같은 기간말이면
+      우선순위 개념(총매출)이 부분 매출 태그보다 이긴다.
+    """
+    series = []
+    taxonomies = ("us-gaap", "ifrs-full", "dei")
+    for tax_idx, taxonomy in enumerate(taxonomies):
         tax = (facts.get("facts") or {}).get(taxonomy) or {}
-        for name in concept_names:
+        for concept_idx, name in enumerate(concept_names):
             node = tax.get(name)
             if not node:
                 continue
             for unit, items in (node.get("units") or {}).items():
-                if unit_hint and unit_hint not in unit:
-                    continue
-                for it in items:
-                    if it.get("val") is None or not it.get("end"):
+                if unit_hint == "shares":
+                    if unit != "shares":
                         continue
-                    out.append({**it, "_concept": name, "_unit": unit})
-            if out:
-                return out  # 우선순위 개념에서 찾으면 중단
-    return out
+                elif unit_hint == "USD":
+                    if not (len(unit) == 3 and unit.isalpha() and unit.isupper()):
+                        continue
+                entries = [{**it, "_concept": name, "_unit": unit,
+                            "_taxonomy": taxonomy}
+                           for it in items
+                           if it.get("val") is not None and it.get("end")]
+                if not entries:
+                    continue
+                latest_end = max(e["end"] for e in entries)
+                score = (latest_end,
+                         1 if preferred_unit and unit == preferred_unit else 0,
+                         1 if unit == "USD" else 0,
+                         -concept_idx, -tax_idx, len(entries))
+                series.append((score, entries))
+    if not series:
+        return []
+    series.sort(key=lambda x: x[0], reverse=True)
+    return series[0][1]
 
 
 def _days(start, end):
@@ -876,48 +953,121 @@ def _days(start, end):
         return None
 
 
+def _dedupe_periods(entries):
+    """같은 (start,end)면 정기보고서·나중 제출(filed) 값 우선."""
+    best = {}
+    for e in entries:
+        key = (e.get("start"), e["end"])
+        rank = (_form_rank(e.get("form")), e.get("filed") or "")
+        if key not in best or rank >= best[key][0]:
+            best[key] = (rank, e)
+    return [v[1] for v in best.values()]
+
+
 def _dedupe_by_end(entries):
-    """같은 end면 나중에 제출(filed)된 값 우선."""
+    """같은 end면 정기보고서·나중 제출(filed) 값 우선."""
     best = {}
     for e in entries:
         key = e["end"]
-        if key not in best or (e.get("filed") or "") >= (best[key].get("filed") or ""):
-            best[key] = e
-    return sorted(best.values(), key=lambda e: e["end"], reverse=True)
+        rank = (_form_rank(e.get("form")), e.get("filed") or "")
+        if key not in best or rank >= best[key][0]:
+            best[key] = (rank, e)
+    return sorted((v[1] for v in best.values()),
+                  key=lambda e: e["end"], reverse=True)
+
+
+def _ttm_candidates(entries):
+    """가능한 모든 TTM 구성 후보 [(기간말, 값, 방식)].
+
+    미국 filer는 4분기 단독 기간을 보고하지 않는다(10-K 연간만). 그래서
+    분기 4개 합만으로는 TTM을 만들 수 없고, 표준 방식인
+    "최근 누적(YTD) + 직전 연간(FY) - 전년 동기 누적"이 필요하다.
+    """
+    flows = _dedupe_periods([e for e in entries if e.get("start")])
+    for e in flows:
+        e["_dur"] = _days(e["start"], e["end"]) or 0
+    candidates = []
+    annuals = [e for e in flows if 300 <= e["_dur"] <= 400]
+    for e in annuals:
+        candidates.append((e["end"], e["val"], "annual"))
+    # 누적(YTD) + 직전 연간 - 전년 동기 누적
+    for cur in flows:
+        if not (60 <= cur["_dur"] < 300):
+            continue
+        for prior_ytd in flows:
+            if abs(prior_ytd["_dur"] - cur["_dur"]) > 15:
+                continue
+            end_gap = _days(prior_ytd["end"], cur["end"]) or 0
+            start_gap = _days(prior_ytd["start"], cur["start"]) or 0
+            if not (330 <= end_gap <= 400 and 330 <= start_gap <= 400):
+                continue
+            for annual in annuals:
+                start_diff = _days(prior_ytd["start"], annual["start"])
+                if start_diff is not None and abs(start_diff) <= 15:
+                    candidates.append(
+                        (cur["end"], cur["val"] + annual["val"] - prior_ytd["val"],
+                         "ttm"))
+                    break
+    # 단독 분기 4개 합 (해외 filer 6-K 등 분기가 다 있는 경우)
+    quarterly = _dedupe_by_end([e for e in flows if 60 <= e["_dur"] <= 120])
+    for i in range(len(quarterly) - 3):
+        top = quarterly[i:i + 4]
+        span = _days(top[-1]["end"], top[0]["end"]) or 999
+        gaps_ok = all(50 <= (_days(top[j + 1]["end"], top[j]["end"]) or 0) <= 140
+                      for j in range(3))
+        if span <= 420 and gaps_ok:
+            candidates.append((top[0]["end"], sum(e["val"] for e in top), "ttm4q"))
+    return candidates
 
 
 def ttm_value(entries):
     """흐름 항목의 TTM. 반환 (값, 전기값, 기간말, 방식) 또는 (None,None,None,None).
 
-    방식: 'ttm4q' 최근 4분기 합 / 'annual' 최근 연간 / 'annualized' 누적 연환산.
+    방식: 'ttm' 누적+연간-전년누적 / 'ttm4q' 최근 4분기 합 /
+          'annual' 최근 연간 / 'annualized' 누적 연환산(후보가 없을 때만).
+    가장 최근 기간말의 구성을 고른다. 같은 기간말이면 연간(실측)을 우선한다.
     """
-    flows = [e for e in entries if e.get("start")]
-    quarterly = _dedupe_by_end(
-        [e for e in flows if 60 <= (_days(e["start"], e["end"]) or 0) <= 120])
-    if len(quarterly) >= 4:
-        top = quarterly[:4]
-        span = _days(top[-1]["end"], top[0]["end"]) or 999
-        gaps_ok = all(50 <= (_days(top[i + 1]["end"], top[i]["end"]) or 0) <= 140
-                      for i in range(3))
-        if span <= 420 and gaps_ok:
+    candidates = _ttm_candidates(entries)
+    flows = _dedupe_periods([e for e in entries if e.get("start")])
+    latest_flow_end = max((e["end"] for e in flows), default=None)
+    if candidates:
+        method_rank = {"annual": 3, "ttm": 2, "ttm4q": 1}
+        candidates.sort(key=lambda c: (c[0], method_rank.get(c[2], 0)),
+                        reverse=True)
+        end, val, method = candidates[0]
+        # 태그 전환 등으로 최근 누적은 있는데 TTM 구성 후보가 옛날뿐이면
+        # 옛 후보를 쓰지 않고 최근 누적을 연환산한다 (FISV형 오류 방지).
+        stale_candidate = (latest_flow_end
+                           and (_days(end, latest_flow_end) or 0) > 100)
+        if not stale_candidate:
             prior = None
-            if len(quarterly) >= 8:
-                prior = sum(e["val"] for e in quarterly[4:8])
-            return sum(e["val"] for e in top), prior, top[0]["end"], "ttm4q"
-    annual = _dedupe_by_end(
-        [e for e in flows if 300 <= (_days(e["start"], e["end"]) or 0) <= 400])
-    if annual:
-        prior = annual[1]["val"] if len(annual) > 1 else None
-        return annual[0]["val"], prior, annual[0]["end"], "annual"
+            prior_candidates = []
+            for c_end, c_val, _ in candidates:
+                gap = _days(c_end, end) or 0
+                if 300 <= gap <= 430:
+                    prior_candidates.append((abs(gap - 365), c_val))
+            if prior_candidates:
+                prior = min(prior_candidates)[1]
+            return val, prior, end, method
     ytd = _dedupe_by_end(
-        [e for e in flows if 130 <= (_days(e["start"], e["end"]) or 0) < 300])
+        [e for e in flows if 60 <= (_days(e["start"], e["end"]) or 0) < 300])
     if ytd:
         e = ytd[0]
         dur = _days(e["start"], e["end"]) or 365
-        return e["val"] * 365.0 / dur, None, e["end"], "annualized"
-    if quarterly:  # 분기 1~3개뿐이면 연환산
-        total = sum(e["val"] for e in quarterly[:4])
-        return total * 4.0 / min(len(quarterly), 4), None, quarterly[0]["end"], "annualized"
+        if dur >= 130:
+            prior = None
+            for other in ytd[1:]:
+                other_dur = _days(other["start"], other["end"]) or 0
+                gap = _days(other["end"], e["end"]) or 0
+                if abs(other_dur - dur) <= 15 and 330 <= gap <= 400:
+                    prior = other["val"] * 365.0 / other_dur
+                    break
+            return e["val"] * 365.0 / dur, prior, e["end"], "annualized"
+        total = sum(x["val"] for x in ytd[:4])
+        return total * 4.0 / min(len(ytd), 4), None, ytd[0]["end"], "annualized"
+    if candidates:
+        end, val, method = candidates[0]
+        return val, None, end, method
     return None, None, None, None
 
 
@@ -925,7 +1075,6 @@ def instant_value(entries):
     """재무상태표 항목 최신값과 약 1년 전 값. (값, 전기값, 기간말)"""
     instants = _dedupe_by_end([e for e in entries if not e.get("start")])
     if not instants:
-        # start가 있어도 기간이 짧으면 시점값으로 취급
         instants = _dedupe_by_end(entries)
     if not instants:
         return None, None, None
@@ -943,29 +1092,47 @@ def instant_value(entries):
     return latest["val"], prior, latest["end"]
 
 
-def extract_metrics(facts):
-    """companyfacts → 지표 dict. 평가 불가면 None."""
+# 핵심 재무가 이보다 오래되면 품질 평가를 하지 않는다. 연간 보고 해외 filer도
+# 기간말 기준 최대 ~15개월이면 새 연간이 나와야 하므로 18개월을 상한으로 둔다.
+MAX_FINANCIAL_AGE_DAYS = 550
+
+
+def extract_metrics(facts, now=None):
+    """companyfacts → 지표 dict. 평가 불가 사유는 quality_error에 남긴다."""
     if not facts or not facts.get("facts"):
         return None
+    now = now or datetime.now(timezone.utc)
     m = {}
+    # 보고 통화 먼저 확정 (매출 → 순이익 → 자산 순), 나머지는 같은 통화 선호
+    currency = None
+    for key in ("revenue", "net_income", "assets"):
+        probe = _entries(facts, CONCEPTS[key], "USD")
+        if probe:
+            currency = probe[0]["_unit"]
+            break
+    m["currency"] = currency
     period_end = None
     method = None
     for key in ("revenue", "operating_income", "net_income", "gross_profit",
                 "ocf", "capex", "interest"):
-        val, prior, end, how = ttm_value(_entries(facts, CONCEPTS[key], "USD"))
+        entries = _entries(facts, CONCEPTS[key], "USD", preferred_unit=currency)
+        val, prior, end, how = ttm_value(entries)
         m[key] = val
         m[key + "_prior"] = prior
+        m[key + "_end"] = end
+        m[key + "_unit"] = entries[0]["_unit"] if entries else None
         if key == "revenue" and end:
             period_end, method = end, how
         if period_end is None and end:
             period_end, method = end, how
     for key in ("assets", "assets_current", "liabilities", "liabilities_current",
                 "equity", "cash", "debt_noncurrent", "debt_current"):
-        val, prior, end = instant_value(_entries(facts, CONCEPTS[key], "USD"))
+        entries = _entries(facts, CONCEPTS[key], "USD", preferred_unit=currency)
+        val, prior, end = instant_value(entries)
         m[key] = val
         m[key + "_prior"] = prior
-        if period_end is None and end:
-            period_end = end
+        m[key + "_end"] = end
+        m[key + "_unit"] = entries[0]["_unit"] if entries else None
     # 주식수: dei 우선
     shares, shares_prior, _ = instant_value(
         _entries(facts, ["EntityCommonStockSharesOutstanding"], "shares"))
@@ -981,8 +1148,24 @@ def extract_metrics(facts):
     m["method"] = method
     if m.get("revenue") is None and m.get("net_income") is None and m.get("assets") is None:
         return None
+    # 평가 불가 사유를 명시한다. 핵심 데이터 결측·고령 기간은 점수를 만들지 않는다.
+    quality_error = None
+    period_age_days = None
+    if period_end:
+        try:
+            period_age_days = (now.replace(tzinfo=None)
+                               - datetime.fromisoformat(period_end)).days
+        except ValueError:
+            pass
+    m["period_age_days"] = period_age_days
+    if m.get("revenue") is None:
+        quality_error = "매출 데이터 없음 (SEC 공시 태그에서 확인 불가)"
+    elif period_age_days is not None and period_age_days > MAX_FINANCIAL_AGE_DAYS:
+        quality_error = f"재무 기간 오래됨 ({period_end})"
+    elif m.get("net_income") is None and m.get("ocf") is None:
+        quality_error = "순이익·영업현금흐름 데이터 없음"
+    m["quality_error"] = quality_error
     return m
-
 
 def _scale(x, lo, hi):
     """x를 lo→0, hi→100 선형으로. lo>hi면 역방향."""
@@ -1095,6 +1278,11 @@ def evaluate_quality(meta, m, price, market_cap):
     """지표 → quality dict (기존 구조 동일 필드). 평가 불가면 None."""
     if not m or not m.get("period_end"):
         return None
+    # 핵심 데이터 결측·고령 재무 기간은 점수를 만들지 않는다 (결측 만점 방지)
+    if m.get("quality_error") or m.get("revenue") is None:
+        return None
+    if (m.get("period_age_days") or 0) > MAX_FINANCIAL_AGE_DAYS:
+        return None
     revenue = m.get("revenue")
     net = m.get("net_income")
     ebit = m.get("operating_income")
@@ -1185,6 +1373,11 @@ def evaluate_quality(meta, m, price, market_cap):
         valuation = _avg([_scale(ebit_ev, 0, 0.12), _scale(fcf_ev, 0, 0.10),
                           _scale(pbr, 8.0, 1.0)])
 
+    # 가격 기반 지표가 하나도 없으면 밸류에이션은 중립 아래로 고정하고 표시한다.
+    # (현금 runway만으로 밸류에이션 만점이 나오는 것을 막는다)
+    valuation_limited = all(x is None for x in (psr, ebit_ev, fcf_ev, pbr))
+    if valuation_limited:
+        valuation = 45.0
     axes = [("profit", "수익성", profit), ("cashflow", "현금흐름", cashflow),
             ("growth", "성장성", growth_score), ("finance", "재무", finance),
             ("moat", "경쟁력", moat), ("shareholder", "주주가치", shareholder),
@@ -1208,6 +1401,8 @@ def evaluate_quality(meta, m, price, market_cap):
         flags.append("F-score 낮음")
     if valuation >= 65 and ex_val < 45:
         flags.append("가치함정 주의")
+    if valuation_limited:
+        flags.append("밸류에이션 평가 제한")
 
     def pct_str(x, digits=1):
         return "—" if x is None else f"{x * 100:.{digits}f}%"
@@ -1240,6 +1435,8 @@ def evaluate_quality(meta, m, price, market_cap):
 
     if m.get("method") == "annualized":
         period_label = f"{m['period_end']}까지 누적 연환산 · SEC 공시"
+    elif m.get("method") == "annual":
+        period_label = f"{m['period_end']}까지 최근 연간 · SEC 공시"
     else:
         period_label = f"{m['period_end']}까지 최근 4분기 · SEC 공시"
     return {
@@ -1249,6 +1446,8 @@ def evaluate_quality(meta, m, price, market_cap):
         "archetype": archetype,
         "archetypeLabel": ARCHETYPE_LABELS[archetype],
         "periodLabel": period_label,
+        "periodEnd": m["period_end"],
+        "method": m.get("method"),
         "categories": [{"key": k, "label": label, "score": round(clamp(s))}
                        for k, label, s in axes],
         "highlights": highlights,
@@ -1480,11 +1679,14 @@ def build_data(universe, previous, prices, price_failures, quality_results,
         signals = signal_results.get(ticker, prev.get("businessSignals") or [])
         shares = None
         if ticker in quality_results:
+            # quality가 None이면 "평가 불가 확정"이다. 옛 점수를 남기지 않는다.
+            # (일시적 수집 실패는 quality_errors로만 와서 이전 값을 유지한다)
             quality, metrics = quality_results[ticker]
             financial_fetched = now_iso
             financial_period = metrics.get("period_end")
             shares = metrics.get("shares")
-            quality_error = None
+            quality_error = (metrics.get("quality_error")
+                             if quality is None else None)
 
         if ticker not in prices:
             # 가격 실패: 이전 값 유지, 정직하게 표시
@@ -1622,6 +1824,7 @@ def build_data(universe, previous, prices, price_failures, quality_results,
             "lastSuccessAt": now_iso if priced else (previous.get("dataMeta") or {}).get("lastSuccessAt"),
             "pricedCount": priced,
             "qualityCount": quality_count,
+            "qualitySchemaVersion": QUALITY_SCHEMA_VERSION,
             "totalCount": len(stocks),
             **signal_counts,
             "signalCheckedCount": len(signal_results),
@@ -1632,13 +1835,19 @@ def build_data(universe, previous, prices, price_failures, quality_results,
     }
 
 
-def select_quality_targets(universe, previous, now_dt, limit):
-    """후보(이전 data 기준) 우선, 그다음 평가 오래된 순."""
+def select_quality_targets(universe, previous, now_dt, limit, force_all=False):
+    """후보(이전 data 기준) 우선, 그다음 평가 오래된 순.
+
+    재무 추출 방식(QUALITY_SCHEMA_VERSION)이 바뀌면 전 종목을 다시 평가한다.
+    옛 방식으로 만든 점수가 순위에 남지 않게 하기 위해서다.
+    """
+    schema_changed = ((previous.get("dataMeta") or {}).get("qualitySchemaVersion")
+                      != QUALITY_SCHEMA_VERSION)
     prev_stocks = {s["ticker"]: s for s in previous.get("stocks", [])}
     due = []
     for meta in universe["stocks"]:
         prev = prev_stocks.get(meta["ticker"], {})
-        if quality_due(prev, now_dt):
+        if force_all or schema_changed or quality_due(prev, now_dt):
             fetched = (prev.get("reliability") or {}).get("financialFetchedAt") or ""
             due.append((0 if prev.get("candidate") else 1, fetched, meta))
     due.sort(key=lambda x: (x[0], x[1]))
@@ -1692,8 +1901,42 @@ def run_signals_only(universe_path, data_path):
     return 0
 
 
+MONETARY_KEYS = ("revenue", "operating_income", "net_income", "gross_profit",
+                 "ocf", "capex", "interest", "assets", "assets_current",
+                 "liabilities", "liabilities_current", "equity", "cash",
+                 "debt_noncurrent", "debt_current")
+
+
+def convert_metrics_to_usd(metrics, fx_cache):
+    """해외 filer 재무(EUR/DKK/CAD 등)를 Yahoo 환율로 USD 환산한다.
+
+    시가총액이 USD라서 환산 없이 섞으면 PSR·EV 비율이 통화만큼 왜곡된다.
+    환율 확인 실패 시 False (호출측이 이전 값 유지로 처리).
+    """
+    currency = (metrics or {}).get("currency")
+    if not currency or currency == "USD":
+        return True
+    if currency not in fx_cache:
+        try:
+            bars, _ = fetch_yahoo_bars(f"{currency}USD=X")
+            fx_cache[currency] = bars[-1]["close"]
+        except Exception:  # noqa: BLE001
+            fx_cache[currency] = None
+    rate = fx_cache[currency]
+    if not rate:
+        return False
+    for key in MONETARY_KEYS:
+        for suffix in ("", "_prior"):
+            val = metrics.get(key + suffix)
+            if val is not None:
+                metrics[key + suffix] = val * rate
+    metrics["fx_rate"] = rate
+    metrics["currency"] = "USD"
+    return True
+
+
 def run_update(universe_path, data_path, skip_quality=False, quality_limit=500,
-               skip_signals=False):
+               skip_signals=False, quality_all=False):
     universe = load_json(universe_path, None)
     if not universe:
         print(f"universe.json을 읽을 수 없음: {universe_path}", file=sys.stderr)
@@ -1716,9 +1959,11 @@ def run_update(universe_path, data_path, skip_quality=False, quality_limit=500,
 
     quality_results, quality_errors = {}, {}
     if not skip_quality:
-        targets = select_quality_targets(universe, previous, now_dt, quality_limit)
-        print(f"기업 품질 평가 대상: {len(targets)}종목 (후보 우선, 7일+ 경과)")
+        targets = select_quality_targets(universe, previous, now_dt, quality_limit,
+                                         force_all=quality_all)
+        print(f"기업 품질 평가 대상: {len(targets)}종목 (후보 우선, 7일+ 경과/방식 변경 시 전체)")
         prev_stocks = {s["ticker"]: s for s in previous.get("stocks", [])}
+        fx_cache = {}
         for idx, meta in enumerate(targets, 1):
             if idx % 50 == 0:
                 print(f"  품질 진행 {idx}/{len(targets)} "
@@ -1727,12 +1972,23 @@ def run_update(universe_path, data_path, skip_quality=False, quality_limit=500,
             ticker = meta["ticker"]
             cik = cik_map.get(ticker.upper())
             if cik is None:
-                quality_errors[ticker] = "SEC 등록 없음 (외국 ADR 등)"
+                if cik_map:
+                    # SEC 등록 자체가 없음이 확정되면 옛 점수를 남기지 않는다.
+                    # (ticker map 수집 실패로 cik_map이 비면 일시 실패로 본다)
+                    quality_results[ticker] = (None, {
+                        "period_end": None, "shares": None,
+                        "quality_error": "SEC 등록 없음 (외국 ADR 등)"})
+                else:
+                    quality_errors[ticker] = "SEC ticker map 수집 실패"
                 continue
             try:
                 time.sleep(0.15)  # SEC 요청 간격 준수 (초당 10회 제한 이하)
                 facts = fetch_company_facts(cik)
-                metrics = extract_metrics(facts)
+                metrics = extract_metrics(facts, now=now_dt)
+                if metrics and not convert_metrics_to_usd(metrics, fx_cache):
+                    quality_errors[ticker] = (
+                        f"환율 확인 불가 ({metrics.get('currency')})")
+                    continue
                 prev = prev_stocks.get(ticker, {})
                 price = None
                 if ticker in prices:
@@ -1747,12 +2003,20 @@ def run_update(universe_path, data_path, skip_quality=False, quality_limit=500,
                     market_cap = meta.get("marketCap")
                 quality = evaluate_quality(meta, metrics, price, market_cap) if metrics else None
                 if quality is None:
-                    quality_errors[ticker] = "재무 데이터 부족"
+                    # 평가 불가 확정: 옛 점수를 지우고 사유를 남긴다
+                    if not metrics:
+                        metrics = {"period_end": None, "shares": None,
+                                   "quality_error": "재무 데이터 없음"}
+                    elif not metrics.get("quality_error"):
+                        metrics["quality_error"] = "재무 데이터 부족"
+                    quality_results[ticker] = (None, metrics)
                 else:
                     quality_results[ticker] = (quality, metrics)
             except Exception as exc:  # noqa: BLE001
                 quality_errors[ticker] = str(exc)[:120]
-        print(f"  품질 성공 {len(quality_results)} / 불가 {len(quality_errors)}")
+        evaluated = sum(1 for q, _ in quality_results.values() if q)
+        print(f"  품질 평가 {evaluated} / 평가 불가 확정 "
+              f"{len(quality_results) - evaluated} / 수집 실패 {len(quality_errors)}")
 
     signal_results, signal_errors = {}, {}
     if not skip_signals:
@@ -1842,6 +2106,8 @@ def main(argv=None):
                         help="계약·수주 사업 신호 수집 건너뛰기")
     parser.add_argument("--signals-only", action="store_true",
                         help="사업 신호만 수집해 기존 data.json에 반영")
+    parser.add_argument("--quality-all", action="store_true",
+                        help="전 종목 기업 품질 강제 재평가")
     parser.add_argument("--quality-limit", type=int, default=500,
                         help="한 번에 평가할 최대 종목 수 (기본 500, "
                              "실제로는 평가 없거나 7일+ 지난 due 종목만 평가)")
@@ -1855,6 +2121,7 @@ def main(argv=None):
     return run_update(args.universe, args.data,
                       skip_quality=args.skip_quality,
                       quality_limit=args.quality_limit,
+                      quality_all=args.quality_all,
                       skip_signals=args.skip_signals)
 
 

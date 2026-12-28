@@ -404,7 +404,7 @@ function renderCandidates(){
     <button class="cand-row" onclick="openStock('${esc(s.ticker)}')">
       ${logoHTML(s,42)}
       <span class="nm"><b>${esc(s.ticker)} · ${esc(s.name)}</b>
-        <small>${esc(s.cluster)} · 섹터 심리 ${fmtScore(s.sectorScore)}${s.quality?" · "+esc(s.quality.verdict):" · 품질 평가 대기"}${signalChipHTML(s)}</small></span>
+        <small>${esc(s.cluster)} · 섹터 심리 ${fmtScore(s.sectorScore)}${s.quality?" · "+esc(s.quality.verdict):" · 품질 평가 불가"}${signalChipHTML(s)}</small></span>
       <span class="q-pill" style="color:${s.quality?"var(--green)":"var(--faint)"}">${s.quality?"품질 "+esc(s.quality.grade):"품질 —"}</span>
       <span class="score-pill" style="color:${colorOf(s.score)};background:${hexOf(s.score)}22">${fmtScore(s.score)} ${labelOf(s.score)}</span>
     </button>`).join("")
@@ -481,7 +481,7 @@ function openStock(ticker){
           <div class="kv">${(q.highlights||[]).map(h=>`<div><small>${esc(h.label)}</small><b>${esc(h.value)}</b></div>`).join("")}</div>
           ${(q.flags||[]).length?`<p class="note">⚠ ${q.flags.map(esc).join(" · ")}</p>`:""}`
         :`<div class="huge" style="color:var(--faint)">—</div>
-          <p class="note">아직 품질 평가가 없어요. 역발상 후보부터 우선 평가합니다.</p>`}
+          <p class="note">품질 평가 불가 — 핵심 재무 데이터가 없거나 재무 기간이 오래돼 점수를 만들지 않았어요. 아래 데이터 신뢰도 사유를 확인하세요.</p>`}
         <p class="note" style="margin-top:12px">데이터 신뢰도 <b>${esc(rel.label||"—")}${rel.score!=null?" "+Math.round(rel.score)+"점":""}</b>
           ${rel.reasons?.length?"· "+rel.reasons.map(esc).join(" · "):""}</p>
       </div>
@@ -520,7 +520,7 @@ function renderMethod(){
   $("#methodBody").innerHTML=`
     <p><b>심리 점수</b> — 모멘텀(125일선 이격) 25% · RSI(14) 20% · 52주 위치 20% · 상대강도(3개월 시장 대비) 15% · 변동성 10% · 거래량 심리 10%의 가중합인 종목 심리에 섹터 ETF 심리를 20% 섞은 값입니다. 행성 색은 심리(파랑 공포 · 은색 중립 · 빨강 탐욕), 크기는 시가총액, 밝기는 거래량 강도, 금색 링은 역발상 후보를 뜻합니다.</p>
     <p><b>역발상 후보</b> — 최종 점수 35 미만(공포)인데 섹터 심리가 45 이상(살아있음)인 종목. 섹터까지 식은 종목은 '주의'로 구분합니다.</p>
-    <p><b>기업 품질</b> — SEC 공시 재무로 수익성·현금흐름·성장성·재무·경쟁력·주주가치·밸류에이션 7축을 평가하고, 금융·바이오·성장주 등 산업 유형마다 잣대를 다르게 적용합니다. EBIT/EV·FCF/EV·PBR·F-score를 함께 봅니다. 데이터 신뢰도는 품질과 별도로 평가합니다.</p>
+    <p><b>기업 품질</b> — SEC 공시 최근 4분기(TTM) 재무로(연간 보고만 있는 해외 기업은 최근 연간, 기간말 표시) 수익성·현금흐름·성장성·재무·경쟁력·주주가치·밸류에이션 7축을 평가하고, 금융·바이오·성장주 등 산업 유형마다 잣대를 다르게 적용합니다. EBIT/EV·FCF/EV·PBR·F-score를 함께 봅니다. 매출 등 핵심 데이터가 없거나 재무 기간이 18개월을 넘으면 점수를 만들지 않고 평가 불가로 표시합니다. 데이터 신뢰도는 품질과 별도로, 재무 기간의 나이까지 반영해 평가합니다.</p>
     <p><b>사업 신호 (위성)</b> — SEC 공시(8-K/6-K)를 돈 방향으로 나눕니다. 고객이 돈을 내는 <b style="color:var(--green)">매출 계약</b>만 초록 ✦ 배지(좋은 신호), 계약 해지는 빨강 ! 배지, 자금조달·주식 발행은 후보 목록·상세에서 빨강 주의로 표시하고, 회사가 돈을 내는 매입 약정·인수와 방향 미확인 기타 계약은 배지 없이 상세 타임라인에만 중립으로 남깁니다. 최근 1년 기록을 종류별로 보여주며, 심리·품질 점수와 후보 판정에는 섞지 않습니다. 규모가 공시되지 않으면 '규모 비공개'로 표시하고, 보도자료로만 낸 계약은 잡히지 않습니다.</p>
     <p><b>출처 · 갱신</b> — 가격 Yahoo Finance, 재무·사업 신호 SEC EDGAR. 매일 아침 8시 32분(KST)쯤 자동 갱신됩니다.
       마지막 성공 ${fmtTime(meta.lastSuccessAt)} · 시세 ${meta.pricedCount??"—"}/${meta.totalCount??DATA.stocks.length}종목 · 품질 평가 ${meta.qualityCount??"—"}종목 · 최근 90일 배지 신호 ${meta.signalRecentCount??"—"}종목(매출 계약 ${meta.signalGoodCount??"—"}·계약 해지 ${meta.signalBadCount??"—"}·주의 전체 ${meta.signalCautionCount??"—"})
