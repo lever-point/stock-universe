@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T07:18:25.000Z",
+ "generatedAt": "2026-12-27T23:57:24.000Z",
  "methodology": {
   "summary": "종목 심리점수(0~100)는 모멘텀·RSI·52주 위치·상대강도·변동성·거래량 심리 6개 구성요소의 가중합이고, 최종 점수 = 종목 심리 80% + 섹터 ETF 심리 20%다. 낮을수록 공포, 높을수록 탐욕. 기업 품질은 SEC 공시 재무로 따로 평가하며, 데이터 신뢰도는 가격 이력·재무 평가 여부로 별도 표시한다. 투자 권유가 아니다.",
   "components": [
@@ -151,7 +151,7 @@
    "scoreLabel": "중립",
    "changePercent": 0.72,
    "stockCount": 59,
-   "totalMarketCap": 21647013681260,
+   "totalMarketCap": 21647013681259,
    "asOf": "2026-12-24T00:00:00.000Z"
   },
   {
@@ -163,7 +163,7 @@
    "scoreLabel": "중립",
    "changePercent": 0.07,
    "stockCount": 25,
-   "totalMarketCap": 2998361907543,
+   "totalMarketCap": 2998361907542,
    "asOf": "2026-12-24T00:00:00.000Z"
   },
   {
@@ -187,7 +187,7 @@
    "scoreLabel": "탐욕",
    "changePercent": 0.25,
    "stockCount": 40,
-   "totalMarketCap": 7319303450199,
+   "totalMarketCap": 7319303450198,
    "asOf": "2026-12-24T00:00:00.000Z"
   },
   {
@@ -211,7 +211,7 @@
    "scoreLabel": "탐욕",
    "changePercent": 0.52,
    "stockCount": 58,
-   "totalMarketCap": 9363467128919,
+   "totalMarketCap": 9363467128917,
    "asOf": "2026-12-24T00:00:00.000Z"
   },
   {
@@ -464,7 +464,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -1322,7 +1322,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 136,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -2135,7 +2135,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:22:13.329Z",
     "financialPeriod": "2026-10-25"
    },
@@ -2994,7 +2994,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -3862,7 +3862,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -4686,7 +4686,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 469,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:51.926Z",
     "financialPeriod": "2026-10-02"
    },
@@ -5488,7 +5488,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:49.251Z",
     "financialPeriod": "2026-09-30"
    },
@@ -6337,7 +6337,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -7118,7 +7118,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -7934,7 +7934,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:49.640Z",
     "financialPeriod": "2026-09-30"
    },
@@ -8750,7 +8750,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -9552,7 +9552,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-28"
    },
@@ -10333,7 +10333,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2023-12-31"
    },
@@ -11124,7 +11124,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -11841,7 +11841,7 @@
      "재무 평가 불가: 재무 데이터 부족"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": null,
     "financialPeriod": null
    },
@@ -12646,7 +12646,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -13425,7 +13425,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -14227,7 +14227,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -15040,7 +15040,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -15819,7 +15819,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -16610,7 +16610,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-30"
    },
@@ -17426,7 +17426,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-05-31"
    },
@@ -18207,7 +18207,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-03-31"
    },
@@ -18986,7 +18986,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2023-12-31"
    },
@@ -19726,7 +19726,7 @@
      "재무 평가 불가: 재무 데이터 부족"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": null,
     "financialPeriod": null
    },
@@ -20598,7 +20598,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 439,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -21402,7 +21402,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:49.298Z",
     "financialPeriod": "2025-12-31"
    },
@@ -22241,7 +22241,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:49.097Z",
     "financialPeriod": "2026-09-30"
    },
@@ -23080,7 +23080,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-30"
    },
@@ -23915,7 +23915,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -24694,7 +24694,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -25485,7 +25485,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:27:07.200Z",
     "financialPeriod": "2026-09-30"
    },
@@ -26290,7 +26290,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:49.274Z",
     "financialPeriod": "2026-09-30"
    },
@@ -27092,7 +27092,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:49.901Z",
     "financialPeriod": "2026-10-31"
    },
@@ -27885,7 +27885,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -28720,7 +28720,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-27"
    },
@@ -29499,7 +29499,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:26:10.089Z",
     "financialPeriod": "2026-11-01"
    },
@@ -30356,7 +30356,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -31135,7 +31135,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2024-12-31"
    },
@@ -31852,7 +31852,7 @@
      "재무 평가 불가: 재무 데이터 부족"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": null,
     "financialPeriod": null
    },
@@ -32645,7 +32645,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-31"
    },
@@ -33424,7 +33424,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-03"
    },
@@ -34203,7 +34203,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -34994,7 +34994,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:50.967Z",
     "financialPeriod": "2026-10-31"
    },
@@ -35785,7 +35785,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -36633,7 +36633,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -37440,7 +37440,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-30"
    },
@@ -38311,7 +38311,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:51.567Z",
     "financialPeriod": "2026-09-30"
    },
@@ -39092,7 +39092,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:52.013Z",
     "financialPeriod": "2025-12-31"
    },
@@ -39896,7 +39896,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2018-09-30"
    },
@@ -40689,7 +40689,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-26"
    },
@@ -41516,7 +41516,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:52.676Z",
     "financialPeriod": "2026-09-26"
    },
@@ -42340,7 +42340,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-27"
    },
@@ -43146,7 +43146,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -43963,7 +43963,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:50.366Z",
     "financialPeriod": "2026-09-30"
    },
@@ -44692,7 +44692,7 @@
      "재무 평가 불가: 재무 데이터 부족"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": null,
     "financialPeriod": null
    },
@@ -45530,7 +45530,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2013-09-30"
    },
@@ -46321,7 +46321,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -47123,7 +47123,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-03-31"
    },
@@ -47916,7 +47916,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -48731,7 +48731,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2020-12-31"
    },
@@ -49525,7 +49525,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -50353,7 +50353,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -51144,7 +51144,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -51957,7 +51957,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -52736,7 +52736,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -53560,7 +53560,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -54373,7 +54373,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2023-12-31"
    },
@@ -55154,7 +55154,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -55933,7 +55933,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -56771,7 +56771,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-07-31"
    },
@@ -57566,7 +57566,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -58412,7 +58412,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -59258,7 +59258,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -60104,7 +60104,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2024-12-31"
    },
@@ -60895,7 +60895,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-26"
    },
@@ -61685,7 +61685,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 193,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-03-31"
    },
@@ -62500,7 +62500,7 @@
      "가격 이력 217일"
     ],
     "historyDays": 217,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -63283,7 +63283,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2024-09-30"
    },
@@ -64099,7 +64099,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:50.469Z",
     "financialPeriod": "2026-09-30"
    },
@@ -64947,7 +64947,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:50.599Z",
     "financialPeriod": "2026-09-30"
    },
@@ -65753,7 +65753,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:50.331Z",
     "financialPeriod": "2026-09-30"
    },
@@ -66580,7 +66580,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -67371,7 +67371,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -68233,7 +68233,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:52.421Z",
     "financialPeriod": "2026-09-30"
    },
@@ -69073,7 +69073,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -69935,7 +69935,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:51.518Z",
     "financialPeriod": "2026-09-30"
    },
@@ -70785,7 +70785,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:52.034Z",
     "financialPeriod": "2026-09-30"
    },
@@ -71560,7 +71560,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:51.062Z",
     "financialPeriod": "2026-09-30"
    },
@@ -72393,7 +72393,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 392,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:51.944Z",
     "financialPeriod": "2026-09-30"
    },
@@ -73227,7 +73227,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:51.487Z",
     "financialPeriod": "2026-09-30"
    },
@@ -74014,7 +74014,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2024-12-31"
    },
@@ -74838,7 +74838,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2021-06-30"
    },
@@ -75617,7 +75617,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -76410,7 +76410,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -77189,7 +77189,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -77980,7 +77980,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2019-12-31"
    },
@@ -78771,7 +78771,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2019-12-31"
    },
@@ -79564,7 +79564,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2024-12-31"
    },
@@ -80369,7 +80369,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-04-30"
    },
@@ -81240,7 +81240,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -82085,7 +82085,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:50.561Z",
     "financialPeriod": "2026-09-30"
    },
@@ -82944,7 +82944,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:50.411Z",
     "financialPeriod": "2026-09-30"
    },
@@ -83782,7 +83782,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-26T04:21:51.040Z",
     "financialPeriod": "2026-09-30"
    },
@@ -84575,7 +84575,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -85366,7 +85366,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -86157,7 +86157,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -86988,7 +86988,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2018-12-31"
    },
@@ -87801,7 +87801,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-27"
    },
@@ -88590,7 +88590,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2021-12-31"
    },
@@ -89369,7 +89369,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2018-03-31"
    },
@@ -90019,7 +90019,7 @@
    "currency": "USD",
    "volume": 18554100,
    "volumeRatio": 0.45,
-   "marketCap": 269333915976,
+   "marketCap": 269333915975,
    "score": 52.4,
    "stockScore": 48.2,
    "sectorScore": 69.3,
@@ -90184,7 +90184,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -90978,7 +90978,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -91765,7 +91765,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -92591,7 +92591,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2019-06-30"
    },
@@ -93372,7 +93372,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -94161,7 +94161,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -94940,7 +94940,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-08-30"
    },
@@ -95788,7 +95788,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-07-03"
    },
@@ -96575,7 +96575,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -97354,7 +97354,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-27"
    },
@@ -98141,7 +98141,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -98920,7 +98920,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -99702,7 +99702,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2009-12-31"
    },
@@ -100481,7 +100481,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -101274,7 +101274,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-11-01"
    },
@@ -102057,7 +102057,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -102881,7 +102881,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -103660,7 +103660,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -104462,7 +104462,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-06-30"
    },
@@ -105275,7 +105275,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -106099,7 +106099,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -106890,7 +106890,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -107714,7 +107714,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-31"
    },
@@ -108549,7 +108549,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -109408,7 +109408,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -110201,7 +110201,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-03-31"
    },
@@ -110980,7 +110980,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -111782,7 +111782,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-25"
    },
@@ -112561,7 +112561,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-28"
    },
@@ -113342,7 +113342,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-30"
    },
@@ -114133,7 +114133,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -114924,7 +114924,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2020-12-31"
    },
@@ -115717,7 +115717,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -116510,7 +116510,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-07-31"
    },
@@ -117301,7 +117301,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-03-31"
    },
@@ -118149,7 +118149,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-07-03"
    },
@@ -118928,7 +118928,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-02"
    },
@@ -119754,7 +119754,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-27"
    },
@@ -120556,7 +120556,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-31"
    },
@@ -121335,7 +121335,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-07-25"
    },
@@ -122161,7 +122161,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -122952,7 +122952,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -123602,7 +123602,7 @@
    "currency": "USD",
    "volume": 963900,
    "volumeRatio": 0.16,
-   "marketCap": 65000000000,
+   "marketCap": 64999999999,
    "score": 45.2,
    "stockScore": 42.8,
    "sectorScore": 54.6,
@@ -123745,7 +123745,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -124524,7 +124524,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -125326,7 +125326,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -126107,7 +126107,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-30"
    },
@@ -126922,7 +126922,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -127746,7 +127746,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-07-31"
    },
@@ -128525,7 +128525,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-11-28"
    },
@@ -129360,7 +129360,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -130164,7 +130164,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-11-30"
    },
@@ -130955,7 +130955,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -131736,7 +131736,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -132515,7 +132515,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -133296,7 +133296,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -134077,7 +134077,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -134879,7 +134879,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -135658,7 +135658,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -136437,7 +136437,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -137216,7 +137216,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -138007,7 +138007,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -138864,7 +138864,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-30"
    },
@@ -139666,7 +139666,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-31"
    },
@@ -140459,7 +140459,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-07-31"
    },
@@ -141238,7 +141238,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -142040,7 +142040,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -142819,7 +142819,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -143610,7 +143610,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -144434,7 +144434,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -145291,7 +145291,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2024-09-30"
    },
@@ -146093,7 +146093,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-31"
    },
@@ -146906,7 +146906,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-02"
    },
@@ -147687,7 +147687,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -148489,7 +148489,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2020-01-04"
    },
@@ -149280,7 +149280,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -150093,7 +150093,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -150898,7 +150898,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-28"
    },
@@ -151548,7 +151548,7 @@
    "currency": "USD",
    "volume": 3820100,
    "volumeRatio": 0.3,
-   "marketCap": 3269351008,
+   "marketCap": 3269351007,
    "score": 32.7,
    "stockScore": 28.7,
    "sectorScore": 48.7,
@@ -151724,7 +151724,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -152517,7 +152517,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -153354,7 +153354,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -154227,7 +154227,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2018-03-31"
    },
@@ -155075,7 +155075,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -155912,7 +155912,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -156706,7 +156706,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -157545,7 +157545,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2018-12-31"
    },
@@ -158384,7 +158384,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -159211,7 +159211,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -160016,7 +160016,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -160886,7 +160886,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -161699,7 +161699,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -162512,7 +162512,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -163293,7 +163293,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -164142,7 +164142,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2019-12-31"
    },
@@ -164944,7 +164944,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -165735,7 +165735,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -166535,7 +166535,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -167314,7 +167314,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -168116,7 +168116,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -168940,7 +168940,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -169808,7 +169808,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -170458,7 +170458,7 @@
    "currency": "USD",
    "volume": 1260100,
    "volumeRatio": 0.21,
-   "marketCap": 517239883460,
+   "marketCap": 517239883459,
    "score": 68.0,
    "stockScore": 68.2,
    "sectorScore": 67.4,
@@ -170654,7 +170654,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -171445,7 +171445,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -172260,7 +172260,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -173073,7 +173073,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -173854,7 +173854,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -174645,7 +174645,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -175436,7 +175436,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -176227,7 +176227,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -177029,7 +177029,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -177808,7 +177808,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -178602,7 +178602,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -179437,7 +179437,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -180177,7 +180177,7 @@
      "재무 평가 불가: 재무 데이터 부족"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": null,
     "financialPeriod": null
    },
@@ -180972,7 +180972,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -181796,7 +181796,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -182587,7 +182587,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-04-24"
    },
@@ -183366,7 +183366,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -184212,7 +184212,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -185014,7 +185014,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -185793,7 +185793,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -186595,7 +186595,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2022-12-31"
    },
@@ -187386,7 +187386,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-31"
    },
@@ -188232,7 +188232,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-28"
    },
@@ -189023,7 +189023,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -189802,7 +189802,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -190615,7 +190615,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -191397,7 +191397,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2018-12-31"
    },
@@ -192209,7 +192209,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -192986,7 +192986,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2019-12-31"
    },
@@ -193763,7 +193763,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -194550,7 +194550,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -195392,7 +195392,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -196201,7 +196201,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -197001,7 +197001,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -197801,7 +197801,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -198610,7 +198610,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -199419,7 +199419,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2020-12-31"
    },
@@ -200217,7 +200217,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -201015,7 +201015,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -201790,7 +201790,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -202577,7 +202577,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -203386,7 +203386,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -204173,7 +204173,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -204960,7 +204960,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -205780,7 +205780,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -206567,7 +206567,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -207342,7 +207342,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -208129,7 +208129,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2020-03-31"
    },
@@ -208938,7 +208938,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2021-12-31"
    },
@@ -209747,7 +209747,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2018-12-31"
    },
@@ -210536,7 +210536,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-30"
    },
@@ -211389,7 +211389,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -212253,7 +212253,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-03-31"
    },
@@ -213084,7 +213084,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -213901,7 +213901,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -214750,7 +214750,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -215565,7 +215565,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -216392,7 +216392,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -217253,7 +217253,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -218048,7 +218048,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -218872,7 +218872,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-08-29"
    },
@@ -219663,7 +219663,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -220498,7 +220498,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -221324,7 +221324,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -222137,7 +222137,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -222918,7 +222918,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -223764,7 +223764,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-05-31"
    },
@@ -224555,7 +224555,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -225334,7 +225334,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -226125,7 +226125,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -226916,7 +226916,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -227751,7 +227751,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-05-31"
    },
@@ -228530,7 +228530,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-02-01"
    },
@@ -229309,7 +229309,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-30"
    },
@@ -230100,7 +230100,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -230879,7 +230879,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2015-08-01"
    },
@@ -231670,7 +231670,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-02-01"
    },
@@ -232461,7 +232461,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-05-31"
    },
@@ -233263,7 +233263,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-01-31"
    },
@@ -234076,7 +234076,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-06-30"
    },
@@ -234869,7 +234869,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -235519,7 +235519,7 @@
    "currency": "USD",
    "volume": 3176000,
    "volumeRatio": 0.4,
-   "marketCap": 128783285958,
+   "marketCap": 128783285957,
    "score": 64.5,
    "stockScore": 66.3,
    "sectorScore": 57.2,
@@ -235660,7 +235660,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -236451,7 +236451,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -237230,7 +237230,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -238009,7 +238009,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-28"
    },
@@ -238811,7 +238811,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-10-03"
    },
@@ -239590,7 +239590,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -240427,7 +240427,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2018-06-30"
    },
@@ -241218,7 +241218,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -242033,7 +242033,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -242824,7 +242824,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -243641,7 +243641,7 @@
      "재무 누적 연환산"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2019-09-30"
    },
@@ -244432,7 +244432,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -245267,7 +245267,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -246091,7 +246091,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -246893,7 +246893,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -247697,7 +247697,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-11-30"
    },
@@ -248532,7 +248532,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -249345,7 +249345,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -250138,7 +250138,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -250929,7 +250929,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -251708,7 +251708,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2017-12-31"
    },
@@ -252487,7 +252487,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -253300,7 +253300,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -254081,7 +254081,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -254872,7 +254872,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -255651,7 +255651,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -256430,7 +256430,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2012-09-30"
    },
@@ -257147,7 +257147,7 @@
      "재무 평가 불가: 재무 데이터 부족"
     ],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": null,
     "financialPeriod": null
    },
@@ -257960,7 +257960,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -258784,7 +258784,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2024-12-31"
    },
@@ -259656,7 +259656,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -260469,7 +260469,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -261252,7 +261252,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -262054,7 +262054,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -262845,7 +262845,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2026-09-30"
    },
@@ -263624,7 +263624,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -264437,7 +264437,7 @@
     "label": "높음",
     "reasons": [],
     "historyDays": 501,
-    "fetchedAt": "2026-12-27T07:18:25.000Z",
+    "fetchedAt": "2026-12-27T23:57:24.000Z",
     "financialFetchedAt": "2026-12-27T06:55:50.000Z",
     "financialPeriod": "2025-12-31"
    },
@@ -265076,8 +265076,8 @@
   }
  ],
  "dataMeta": {
-  "lastAttemptAt": "2026-12-27T07:18:25.000Z",
-  "lastSuccessAt": "2026-12-27T07:18:25.000Z",
+  "lastAttemptAt": "2026-12-27T23:57:24.000Z",
+  "lastSuccessAt": "2026-12-27T23:57:24.000Z",
   "pricedCount": 329,
   "qualityCount": 323,
   "totalCount": 329,
@@ -265089,6 +265089,6 @@
   "signalCheckedCount": 329,
   "signalFailures": [],
   "failures": [],
-  "signalUpdatedAt": "2026-12-27T07:27:16.000Z"
+  "signalUpdatedAt": "2026-12-27T23:57:24.000Z"
  }
 }
