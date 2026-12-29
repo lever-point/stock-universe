@@ -86,6 +86,15 @@ METHODOLOGY = {
         "후보 종목을 우선하고 평가가 7일 이상 지난 종목을 돌아가며 갱신한다."
     ),
     "reliability": "가격 이력 일수, 재무 평가 여부와 재무 기간의 나이, 갱신 성공 여부로 매기는 데이터 신뢰도. 기업 품질과 별개다.",
+    "candidateHistory": (
+        "역발상 후보 성과 기록은 2026-12-29 구현 시점부터 시작하며, 그 이전 후보를 "
+        "소급해 만들지 않는다. 후보로 처음 관찰된 날의 공포탐욕·섹터 점수, 품질 "
+        "점수/등급, 진입 가격을 고정하고 이후 재계산으로 바꾸지 않는다. 후보에서 "
+        "빠져도 기록은 남으며, 빠진 뒤 다시 후보가 되면 새 진입으로 별도 기록한다. "
+        "같은 진입 구간 안에서는 중복 기록하지 않는다. 수익률은 진입 가격 대비 현재 "
+        "가격(기준 시각 표시)이며 배당과 환율은 반영하지 않는다. 가격 조회에 실패한 "
+        "날은 진입·이탈을 판정하지 않는다."
+    ),
     "businessSignals": (
         "사업 신호는 SEC EDGAR 공시(8-K/6-K)를 돈 방향으로 나눈다: 매출 계약(고객이 "
         "돈을 냄, 초록 좋은 신호) / 매입 약정·인수(회사가 돈을 냄, 중립이라 상세에만 표시) / "
@@ -1628,6 +1637,106 @@ def sane_market_cap(derived, meta_market_cap):
     return derived
 
 
+CANDIDATE_HISTORY_RULE = (
+    "2026-12-29 구현 시점부터 기록하며 이전 후보는 소급하지 않는다. "
+    "진입 시점 값은 고정되고, 후보에서 빠져도 기록은 남는다. "
+    "빠진 뒤 다시 후보가 되면 새 진입으로 별도 기록하고, 같은 진입 구간에서는 "
+    "중복 기록하지 않는다. 수익률은 진입 가격 대비 현재 가격이며 "
+    "배당·환율은 반영하지 않는다."
+)
+
+
+def _kst_date(now_dt):
+    if ZoneInfo is not None:
+        return now_dt.astimezone(ZoneInfo("Asia/Seoul")).date().isoformat()
+    return (now_dt + timedelta(hours=9)).date().isoformat()
+
+
+def update_candidate_history(previous, stocks, now_iso, now_dt):
+    """역발상 후보 진입 기록을 누적한다. data.json 안에 저장돼 매일 커밋된다.
+
+    규칙:
+    - 기록은 구현 시점부터 시작한다(과거 백필 없음). 첫 실행에서는 그날
+      관찰된 현재 후보가 첫 진입 기록이 된다.
+    - 진입 값(날짜·점수·품질·가격)은 고정되며 이후 재계산으로 바뀌지 않는다.
+    - 후보에서 빠지면 status만 exited로 바뀌고 기록은 남는다.
+    - 빠진 뒤 다시 후보가 되면 새 진입으로 별도 기록한다. 같은 진입 구간
+      (status=active)에서는 중복 기록하지 않는다.
+    - 가격 조회 실패(ok=False)인 날은 진입·이탈을 판정하지 않는다.
+    - 수익률은 진입 가격 대비 현재 가격. 배당·환율 미반영.
+    """
+    prev_hist = previous.get("candidateHistory") or {}
+    entries = [dict(e) for e in prev_hist.get("entries", [])]
+    started_at = prev_hist.get("startedAt") or now_iso
+    entry_date = _kst_date(now_dt)
+    by_ticker = {s["ticker"]: s for s in stocks}
+    open_entry = {e["ticker"]: e for e in entries if e.get("status") == "active"}
+    existing_ids = {e.get("id") for e in entries}
+
+    for stock in stocks:
+        if not stock.get("ok"):
+            continue  # 조회 실패일에는 진입·이탈 판정 없음
+        ticker = stock["ticker"]
+        current = open_entry.get(ticker)
+        if stock.get("candidate"):
+            if current is None and stock.get("price"):
+                quality = stock.get("quality") or {}
+                entry_id = f"{ticker}-{entry_date}"
+                suffix = 2
+                while entry_id in existing_ids:
+                    entry_id = f"{ticker}-{entry_date}-{suffix}"
+                    suffix += 1
+                existing_ids.add(entry_id)
+                current = {
+                    "id": entry_id,
+                    "ticker": ticker,
+                    "name": stock.get("name"),
+                    "entryDate": entry_date,
+                    "recordedAt": now_iso,
+                    "entryPriceAsOf": stock.get("asOf"),
+                    "score": stock.get("score"),
+                    "sectorScore": stock.get("sectorScore"),
+                    "qualityScore": quality.get("score"),
+                    "qualityGrade": quality.get("grade"),
+                    "entryPrice": stock.get("price"),
+                    "currency": stock.get("currency") or "USD",
+                    "status": "active",
+                    "lastCandidateDate": entry_date,
+                    "exitedDate": None,
+                    "currentPrice": stock.get("price"),
+                    "currentAsOf": stock.get("asOf"),
+                    "returnPercent": 0.0,
+                }
+                entries.append(current)
+                open_entry[ticker] = current
+            elif current is not None:
+                current["lastCandidateDate"] = entry_date
+        elif current is not None:
+            current["status"] = "exited"
+            current["exitedDate"] = entry_date
+            del open_entry[ticker]
+
+    # 현재 가격·수익률만 갱신한다. 진입 값은 건드리지 않는다.
+    for entry in entries:
+        stock = by_ticker.get(entry["ticker"])
+        if not stock or not stock.get("ok") or not stock.get("price"):
+            continue
+        entry["currentPrice"] = stock["price"]
+        entry["currentAsOf"] = stock.get("asOf")
+        if entry.get("entryPrice"):
+            entry["returnPercent"] = round(
+                (stock["price"] / entry["entryPrice"] - 1) * 100, 2)
+
+    entries.sort(key=lambda e: (e.get("entryDate") or "",
+                                e.get("qualityScore") or -1), reverse=True)
+    return {
+        "startedAt": started_at,
+        "updatedAt": now_iso,
+        "rule": CANDIDATE_HISTORY_RULE,
+        "entries": entries,
+    }
+
+
 def build_data(universe, previous, prices, price_failures, quality_results,
                quality_errors, now_iso, now_dt,
                signal_results=None, signal_errors=None):
@@ -1813,17 +1922,21 @@ def build_data(universe, previous, prices, price_failures, quality_results,
         if f["ticker"] not in seen:
             seen.add(f["ticker"])
             unique_failures.append(f)
+    candidate_history = update_candidate_history(previous, stocks,
+                                                 now_iso, now_dt)
     return {
         "generatedAt": now_iso,
         "methodology": METHODOLOGY,
         "market": market,
         "galaxies": galaxies,
         "stocks": stocks,
+        "candidateHistory": candidate_history,
         "dataMeta": {
             "lastAttemptAt": now_iso,
             "lastSuccessAt": now_iso if priced else (previous.get("dataMeta") or {}).get("lastSuccessAt"),
             "pricedCount": priced,
             "qualityCount": quality_count,
+            "candidateHistoryCount": len(candidate_history["entries"]),
             "qualitySchemaVersion": QUALITY_SCHEMA_VERSION,
             "totalCount": len(stocks),
             **signal_counts,

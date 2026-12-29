@@ -610,6 +610,86 @@ class TestBusinessSignals(unittest.TestCase):
                          "AAA")
 
 
+class TestCandidateHistory(unittest.TestCase):
+    def stock(self, ticker="AAA", candidate=True, price=100.0, ok=True,
+              score=30.0, sector=50.0, quality=80.0):
+        return {"ticker": ticker, "name": ticker, "candidate": candidate,
+                "price": price, "ok": ok, "score": score,
+                "sectorScore": sector, "currency": "USD",
+                "asOf": "2026-12-28T00:00:00.000Z",
+                "quality": {"score": quality, "grade": "A"} if quality else None}
+
+    def test_first_run_records_current_candidates_only(self):
+        now = datetime(2026, 12, 29, 10, 26, tzinfo=timezone.utc)
+        hist = u.update_candidate_history(
+            {}, [self.stock(), self.stock("BBB", candidate=False)],
+            "2026-12-29T10:26:00.000Z", now)
+        self.assertEqual(len(hist["entries"]), 1)
+        entry = hist["entries"][0]
+        self.assertEqual(entry["ticker"], "AAA")
+        self.assertEqual(entry["entryDate"], "2026-12-29")  # KST 날짜
+        self.assertEqual(entry["entryPrice"], 100.0)
+        self.assertEqual(entry["returnPercent"], 0.0)
+        self.assertEqual(hist["startedAt"], "2026-12-29T10:26:00.000Z")
+
+    def test_entry_values_frozen_and_return_updates(self):
+        now = datetime(2026, 12, 29, tzinfo=timezone.utc)
+        hist = u.update_candidate_history({}, [self.stock()],
+                                         "2026-12-29T00:00:00.000Z", now)
+        later = datetime(2027, 1, 5, tzinfo=timezone.utc)
+        hist2 = u.update_candidate_history(
+            {"candidateHistory": hist},
+            [self.stock(price=110.0, score=20.0, quality=10.0)],
+            "2027-01-05T00:00:00.000Z", later)
+        self.assertEqual(len(hist2["entries"]), 1)  # 같은 구간 중복 없음
+        entry = hist2["entries"][0]
+        self.assertEqual(entry["entryPrice"], 100.0)   # 진입 값 고정
+        self.assertEqual(entry["score"], 30.0)
+        self.assertEqual(entry["qualityScore"], 80.0)
+        self.assertEqual(entry["currentPrice"], 110.0)
+        self.assertEqual(entry["returnPercent"], 10.0)
+        self.assertEqual(hist2["startedAt"], hist["startedAt"])
+
+    def test_exit_keeps_record_and_reentry_is_new_entry(self):
+        now = datetime(2026, 12, 29, tzinfo=timezone.utc)
+        hist = u.update_candidate_history({}, [self.stock()],
+                                         "2026-12-29T00:00:00.000Z", now)
+        exited = u.update_candidate_history(
+            {"candidateHistory": hist},
+            [self.stock(candidate=False, price=90.0)],
+            "2027-01-05T00:00:00.000Z",
+            datetime(2027, 1, 5, tzinfo=timezone.utc))
+        self.assertEqual(len(exited["entries"]), 1)
+        self.assertEqual(exited["entries"][0]["status"], "exited")
+        self.assertEqual(exited["entries"][0]["returnPercent"], -10.0)
+        reentered = u.update_candidate_history(
+            {"candidateHistory": exited},
+            [self.stock(price=95.0)],
+            "2027-02-01T00:00:00.000Z",
+            datetime(2027, 2, 1, tzinfo=timezone.utc))
+        self.assertEqual(len(reentered["entries"]), 2)
+        statuses = sorted(e["status"] for e in reentered["entries"])
+        self.assertEqual(statuses, ["active", "exited"])
+        ids = [e["id"] for e in reentered["entries"]]
+        self.assertEqual(len(set(ids)), 2)
+
+    def test_failed_price_day_makes_no_entry_or_exit(self):
+        now = datetime(2026, 12, 29, tzinfo=timezone.utc)
+        hist = u.update_candidate_history(
+            {}, [self.stock(ok=False)], "2026-12-29T00:00:00.000Z", now)
+        self.assertEqual(hist["entries"], [])
+        hist = u.update_candidate_history({}, [self.stock()],
+                                         "2026-12-29T00:00:00.000Z", now)
+        after_fail = u.update_candidate_history(
+            {"candidateHistory": hist},
+            [self.stock(candidate=False, price=50.0, ok=False)],
+            "2026-12-30T00:00:00.000Z",
+            datetime(2026, 12, 30, tzinfo=timezone.utc))
+        entry = after_fail["entries"][0]
+        self.assertEqual(entry["status"], "active")      # 이탈 판정 없음
+        self.assertEqual(entry["currentPrice"], 100.0)   # stale 가격 미반영
+
+
 class TestInitialDataFiles(unittest.TestCase):
     """초기 universe.json/data.json 정합성 (파일이 있을 때만)."""
 

@@ -88,6 +88,24 @@ section{margin-top:26px}
 .cand-row .nm small{color:var(--muted)}
 .score-pill{font-weight:800;border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
 .q-pill{font-weight:800;white-space:nowrap}
+/* 후보 성과 기록 */
+.hist{margin-top:22px}
+.hist-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hist-head h3{margin:0;font-size:17px}
+.hist-head .hint{color:var(--muted);font-size:12.5px}
+.hist-summary{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.hist-summary span{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted)}
+.hist-summary b{color:var(--text);font-size:15px}
+.hist-list{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto}
+.hist-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#ffffff06;
+  border:1px solid #ffffff10;border-radius:12px;padding:8px 12px;color:var(--text);font:inherit;cursor:pointer;min-height:50px}
+.hist-row .nm{flex:1;min-width:0}
+.hist-row .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-row .nm small{color:var(--muted)}
+.hist-row .ret{font-weight:800;white-space:nowrap}
+.hist-row .st{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap;color:var(--gold);background:#e8c4761c}
+.hist-row .st.exited{color:var(--muted);background:#ffffff10}
+.hist details{margin-top:12px;padding:12px 14px}
 /* galaxies / planets */
 .galaxy-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .galaxy-nav::-webkit-scrollbar{display:none}
@@ -360,6 +378,7 @@ function render(){
     </div>
     <div class="cand" id="candList"></div>
     <p class="note">역발상 후보는 심리 기준(최종 점수 35 미만 + 섹터 심리 45 이상)입니다. 품질 등급이 낮은 후보는 가치함정일 수 있으니 펀더멘탈을 함께 보세요.</p>
+    <div class="hist" id="candHistory"></div>
   </section>
 
   <section id="explore">
@@ -381,7 +400,7 @@ function render(){
     </div>
     <div class="rank" id="rankList"></div>
   </section>`;
-  renderCandidates(); renderGalaxies(); renderRanking(); renderMethod();
+  renderCandidates(); renderHistory(); renderGalaxies(); renderRanking(); renderMethod();
 }
 
 function markChips(){
@@ -409,6 +428,49 @@ function renderCandidates(){
       <span class="score-pill" style="color:${colorOf(s.score)};background:${hexOf(s.score)}22">${fmtScore(s.score)} ${labelOf(s.score)}</span>
     </button>`).join("")
     :'<p class="note">조건에 맞는 후보가 없어요.</p>';
+}
+
+function renderHistory(){
+  const box=$("#candHistory"); if(!box)return;
+  const hist=DATA.candidateHistory||{}, entries=hist.entries||[];
+  const started=hist.startedAt?new Date(hist.startedAt).toLocaleDateString("ko-KR",
+    {timeZone:"Asia/Seoul",year:"numeric",month:"numeric",day:"numeric"}):"—";
+  if(!entries.length){
+    box.innerHTML=`<div class="hist-head"><h3>후보 성과 기록</h3>
+      <span class="hint">${started}부터 기록 시작 · 이전 후보는 소급하지 않습니다</span></div>
+      <p class="note">아직 기록된 후보가 없어요. 다음 자동 갱신부터 쌓입니다.</p>`;
+    return;
+  }
+  const rets=entries.map(e=>e.returnPercent).filter(v=>v!=null).sort((a,b)=>a-b);
+  const avg=rets.length?rets.reduce((a,b)=>a+b,0)/rets.length:null;
+  const med=rets.length?(rets.length%2?rets[(rets.length-1)/2]
+    :(rets[rets.length/2-1]+rets[rets.length/2])/2):null;
+  const plus=rets.filter(v=>v>0).length;
+  const active=entries.filter(e=>e.status==="active").length;
+  const retColor=v=>v==null?"var(--faint)":v>0?"var(--green)":v<0?"var(--greed)":"var(--muted)";
+  box.innerHTML=`
+    <div class="hist-head"><h3>후보 성과 기록</h3>
+      <span class="hint">검증·추적 · ${started}부터 기록 · 이전 후보 소급 없음 · 진입 값 고정</span></div>
+    <div class="hist-summary">
+      <span>기록 <b>${entries.length}건</b> (후보 유지 ${active})</span>
+      <span>평균 수익률 <b style="color:${retColor(avg)}">${fmtPct(avg)}</b></span>
+      <span>중앙값 <b style="color:${retColor(med)}">${fmtPct(med)}</b></span>
+      <span>플러스 <b>${plus}/${rets.length}</b></span>
+    </div>
+    <div class="hist-list">${entries.map(e=>`
+      <button class="hist-row" onclick="openStock('${esc(e.ticker)}')">
+        <span class="nm"><b>${esc(e.ticker)} · ${esc(e.name||"")}</b>
+          <small>${esc(e.entryDate)} 진입 · 심리 ${fmtScore(e.score)} · 섹터 ${fmtScore(e.sectorScore)} · 품질 ${e.qualityGrade?esc(e.qualityGrade)+" "+fmtScore(e.qualityScore):"—"} · ${fmtPrice(e.entryPrice)} → ${fmtPrice(e.currentPrice)}</small></span>
+        <span class="st ${e.status==="active"?"":"exited"}">${e.status==="active"?"후보 유지":"후보 이탈"}</span>
+        <span class="ret" style="color:${retColor(e.returnPercent)}">${fmtPct(e.returnPercent)}</span>
+      </button>`).join("")}
+    </div>
+    <details><summary>기록 규칙</summary>
+      <div class="note">후보로 처음 관찰된 날의 공포탐욕·섹터 점수, 품질 점수/등급, 진입 가격을 고정해 이후 재계산으로 바꾸지 않습니다.
+      후보에서 빠져도 기록은 남고, 빠진 뒤 다시 후보가 되면 새 진입으로 별도 기록합니다. 같은 진입 구간에서는 중복 기록하지 않습니다.
+      수익률은 진입 가격 대비 현재 가격이며, 현재 가격 기준 시각은 데이터 갱신 시각과 같습니다. 배당과 환율은 반영하지 않습니다.
+      플러스와 마이너스를 모두 공개합니다. 이 기록은 상태 설명이며 종목 추천이 아닙니다.</div>
+    </details>`;
 }
 
 function renderGalaxies(){
@@ -521,6 +583,7 @@ function renderMethod(){
     <p><b>심리 점수</b> — 모멘텀(125일선 이격) 25% · RSI(14) 20% · 52주 위치 20% · 상대강도(3개월 시장 대비) 15% · 변동성 10% · 거래량 심리 10%의 가중합인 종목 심리에 섹터 ETF 심리를 20% 섞은 값입니다. 행성 색은 심리(파랑 공포 · 은색 중립 · 빨강 탐욕), 크기는 시가총액, 밝기는 거래량 강도, 금색 링은 역발상 후보를 뜻합니다.</p>
     <p><b>역발상 후보</b> — 최종 점수 35 미만(공포)인데 섹터 심리가 45 이상(살아있음)인 종목. 섹터까지 식은 종목은 '주의'로 구분합니다.</p>
     <p><b>기업 품질</b> — SEC 공시 최근 4분기(TTM) 재무로(연간 보고만 있는 해외 기업은 최근 연간, 기간말 표시) 수익성·현금흐름·성장성·재무·경쟁력·주주가치·밸류에이션 7축을 평가하고, 금융·바이오·성장주 등 산업 유형마다 잣대를 다르게 적용합니다. EBIT/EV·FCF/EV·PBR·F-score를 함께 봅니다. 매출 등 핵심 데이터가 없거나 재무 기간이 18개월을 넘으면 점수를 만들지 않고 평가 불가로 표시합니다. 데이터 신뢰도는 품질과 별도로, 재무 기간의 나이까지 반영해 평가합니다.</p>
+    <p><b>후보 성과 기록</b> — 2026-12-29 구현 시점부터 기록하며 이전 후보는 소급하지 않습니다. 진입 시점의 점수·품질·가격을 고정하고, 후보에서 빠져도 기록은 남으며, 다시 후보가 되면 새 진입으로 별도 기록합니다. 수익률은 진입 가격 대비 현재 가격이고 배당·환율은 반영하지 않습니다. 플러스와 마이너스를 모두 공개합니다.</p>
     <p><b>사업 신호 (위성)</b> — SEC 공시(8-K/6-K)를 돈 방향으로 나눕니다. 고객이 돈을 내는 <b style="color:var(--green)">매출 계약</b>만 초록 ✦ 배지(좋은 신호), 계약 해지는 빨강 ! 배지, 자금조달·주식 발행은 후보 목록·상세에서 빨강 주의로 표시하고, 회사가 돈을 내는 매입 약정·인수와 방향 미확인 기타 계약은 배지 없이 상세 타임라인에만 중립으로 남깁니다. 최근 1년 기록을 종류별로 보여주며, 심리·품질 점수와 후보 판정에는 섞지 않습니다. 규모가 공시되지 않으면 '규모 비공개'로 표시하고, 보도자료로만 낸 계약은 잡히지 않습니다.</p>
     <p><b>출처 · 갱신</b> — 가격 Yahoo Finance, 재무·사업 신호 SEC EDGAR. 매일 아침 8시 32분(KST)쯤 자동 갱신됩니다.
       마지막 성공 ${fmtTime(meta.lastSuccessAt)} · 시세 ${meta.pricedCount??"—"}/${meta.totalCount??DATA.stocks.length}종목 · 품질 평가 ${meta.qualityCount??"—"}종목 · 최근 90일 배지 신호 ${meta.signalRecentCount??"—"}종목(매출 계약 ${meta.signalGoodCount??"—"}·계약 해지 ${meta.signalBadCount??"—"}·주의 전체 ${meta.signalCautionCount??"—"})
