@@ -154,6 +154,16 @@ section{margin-top:26px}
 .search{flex:1;min-width:160px;background:#ffffff0d;border:1px solid var(--line);border-radius:999px;
   color:var(--text);padding:10px 16px;font:inherit;font-size:14px;min-height:42px}
 .search::placeholder{color:var(--faint)}
+/* top search */
+.top-search{position:relative;margin:14px 0 4px}
+.top-search svg{position:absolute;left:18px;top:27px;transform:translateY(-50%);width:22px;height:22px;color:var(--gold);pointer-events:none}
+.top-search input{width:100%;box-sizing:border-box;font-size:17px;padding:15px 18px 15px 52px;border-radius:16px;
+  border:1px solid #e8c47655;background:#0b1122cc;color:var(--text);outline:none;min-height:54px;font-family:inherit}
+.top-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8c47626}
+.top-search input::placeholder{color:var(--faint)}
+.top-results{display:none;margin-top:8px;background:#0b1122f2;border:1px solid var(--line);border-radius:16px;padding:6px}
+.top-results.open{display:flex;flex-direction:column;gap:4px}
+.top-results .note{margin:8px 10px}
 /* detail sheet */
 .sheet-back{position:fixed;inset:0;background:#02040acc;z-index:40;display:none}
 .sheet-back.open{display:block}
@@ -217,6 +227,13 @@ footer{margin-top:28px;color:var(--faint);font-size:12px;text-align:center;line-
     <a class="ghost" href="#explore">행성 탐험하기</a>
   </div>
   <div class="steps"><span><b>1</b> 시장 온도</span><span>→</span><span><b>2</b> 역발상 후보</span><span>→</span><span><b>3</b> 행성 상세</span></div>
+
+  <div class="top-search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input id="topSearch" type="search" placeholder="종목 검색 · 티커 또는 종목명 (예: NVDA, 엔비디아)" aria-label="종목 검색" autocomplete="off"
+      oninput="setQuery(this.value,'top')" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('ranking')?.scrollIntoView({behavior:'smooth'});}">
+    <div class="top-results" id="topResults" aria-live="polite"></div>
+  </div>
 
   <main id="app"><div class="loading">우주를 불러오는 중…</div></main>
 
@@ -383,13 +400,13 @@ function render(){
   <section id="ranking">
     <div class="sec-head"><span class="no">04</span><h2>행성 순위</h2><span class="hint">검색 · 정렬</span></div>
     <div class="toolbar">
-      <input class="search" id="search" type="search" placeholder="종목명 · 티커 검색" value="${esc(query)}" oninput="setQuery(this.value)">
+      <input class="search" id="search" type="search" placeholder="종목명 · 티커 검색" value="${esc(query)}" oninput="setQuery(this.value,'rank')">
       <button class="chip on" data-chip="rank:fear" onclick="setRank('fear')">공포순</button>
       <button class="chip" data-chip="rank:greed" onclick="setRank('greed')">탐욕순</button>
     </div>
     <div class="rank" id="rankList"></div>
   </section>`;
-  renderCandidates(); renderGalaxies(); renderRanking(); renderMethod();
+  renderCandidates(); renderGalaxies(); renderRanking(); renderTopResults(); renderMethod();
 }
 
 function markChips(){
@@ -400,7 +417,36 @@ function markChips(){
 }
 function setCand(kind,val){if(kind==="filter")candFilter=val;else candSort=val;markChips();renderCandidates();}
 function setRank(v){rankSort=v;markChips();renderRanking();}
-function setQuery(v){query=v;renderRanking();}
+function setQuery(v,source){
+  query=v;
+  const top=$("#topSearch"), rank=$("#search");
+  if(top&&source!=="top"&&top.value!==v)top.value=v;
+  if(rank&&source!=="rank"&&rank.value!==v)rank.value=v;
+  if(DATA){renderRanking();renderTopResults();}
+}
+function searchRows(){
+  const q=query.trim().toLowerCase();
+  if(!q)return[];
+  return DATA.stocks.filter(s=>s.score!=null&&(s.ticker.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)||(s.cluster||"").toLowerCase().includes(q)))
+    .sort((a,b)=>{
+      const rank=s=>s.ticker.toLowerCase()===q?0:s.ticker.toLowerCase().startsWith(q)?1:s.name.toLowerCase().startsWith(q)?2:3;
+      return rank(a)-rank(b)||a.score-b.score;
+    });
+}
+function renderTopResults(){
+  const box=$("#topResults");if(!box)return;
+  const q=query.trim();
+  if(!q){box.className="top-results";box.innerHTML="";return;}
+  const rows=searchRows().slice(0,8);
+  box.className="top-results open";
+  box.innerHTML=rows.length?rows.map(s=>`
+    <button class="rank-row" onclick="openStock('${esc(s.ticker)}')">
+      ${logoHTML(s,34)}
+      <span class="nm"><b>${esc(s.ticker)}</b> <small>${esc(s.name)} · ${esc(s.cluster)}</small></span>
+      ${s.quality?`<span class="q-pill" style="color:var(--green)">품질 ${esc(s.quality.grade)}</span>`:""}
+      <span class="score-pill" style="color:${colorOf(s.score)};background:${hexOf(s.score)}22">${fmtScore(s.score)} ${labelOf(s.score)}</span>
+    </button>`).join(""):'<p class="note">검색 결과가 없어요. 티커나 종목명을 다시 확인해 주세요.</p>';
+}
 
 function renderCandidates(){
   let rows=candidates();
@@ -441,8 +487,8 @@ function renderGalaxies(){
 
 function renderRanking(){
   const q=query.trim().toLowerCase();
-  let rows=DATA.stocks.filter(s=>s.score!=null&&(!q||s.ticker.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)));
-  rows.sort(rankSort==="fear"?(a,b)=>a.score-b.score:(a,b)=>b.score-a.score);
+  let rows=q?searchRows():DATA.stocks.filter(s=>s.score!=null);
+  if(!q)rows.sort(rankSort==="fear"?(a,b)=>a.score-b.score:(a,b)=>b.score-a.score);
   $("#rankList").innerHTML=rows.slice(0,40).map((s,i)=>`
     <button class="rank-row" onclick="openStock('${esc(s.ticker)}')">
       <small style="width:26px">${i+1}</small>${logoHTML(s,34)}
