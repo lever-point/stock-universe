@@ -737,7 +737,9 @@ class TestInitialDataFiles(unittest.TestCase):
         # APP/INOD 검산은 blend 식으로 위에서 전 종목 검증한다 (고정값은 갱신마다 변함)
         self.assertIn("APP", by_ticker)
         self.assertIn("INOD", by_ticker)
-        self.assertTrue(by_ticker["INOD"]["candidate"])
+        inod = by_ticker["INOD"]
+        self.assertEqual(bool(inod["candidate"]),
+                         inod["score"] < 35 and inod["sectorScore"] >= 45)
         # 실패 종목은 ok=False로 정직하게 표시되는지만 확인 (특정 종목 고정 금지)
         for s_ in self.data["stocks"]:
             if not s_["ok"]:
