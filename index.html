@@ -118,6 +118,9 @@ section{margin-top:26px}
 .planet.candidate .orb::after{border-color:var(--gold);box-shadow:0 0 14px #e8c47666}
 .planet.overheat .orb::after{border-color:var(--greed)}
 .planet.caution .orb::after{border-color:#5b9dff88;border-style:dashed}
+.planet.watch .orb::after{border-color:#c7cede;border-style:dashed}
+.watch-head{margin:16px 2px 8px;font-size:14px;color:var(--muted)}
+.watch-head b{color:var(--text)}
 .planet .tk{font-size:12px;font-weight:700;line-height:1.1}
 .planet .sc{font-size:11.5px;font-weight:800;line-height:1.1}
 .planet .qg{font-size:10.5px;color:var(--green);font-weight:700;line-height:1}
@@ -333,6 +336,28 @@ fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status
  .catch(()=>{$("#app").innerHTML='<div class="loading">데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>';});
 
 function candidates(){return DATA.stocks.filter(s=>s.candidate);}
+/* 관찰: 종목은 공포(<35)·품질 있음·섹터 심리 40~45. 후보가 아니며
+   후보 수에 넣지 않는다. 진입 기준(섹터 45 이상)은 불변. */
+function isWatch(s){
+  return !s.candidate&&s.score!=null&&s.score<35
+    &&s.sectorScore!=null&&s.sectorScore>=40&&s.sectorScore<45
+    &&s.quality?.score!=null;
+}
+function watchStocks(){
+  return DATA.stocks.filter(isWatch)
+    .sort((a,b)=>b.quality.score-a.quality.score);
+}
+/* 상위 표시 섹터 상한: 같은 클러스터 최대 2개를 먼저 보여주고,
+   나머지는 뒤에 이어 붙인다. 전체 목록에서 빼지 않는다. */
+function capClusterOrder(rows,per=2){
+  const seen={},first=[],rest=[];
+  for(const s of rows){
+    const key=s.cluster||s.ticker;
+    seen[key]=(seen[key]||0)+1;
+    (seen[key]<=per?first:rest).push(s);
+  }
+  return first.concat(rest);
+}
 function topQualityCandidate(){
   return candidates().filter(s=>s.quality).sort((a,b)=>b.quality.score-a.quality.score)[0]||null;
 }
@@ -394,7 +419,8 @@ function render(){
       <button class="chip" data-chip="sort:fear" onclick="setCand('sort','fear')">공포순</button>
     </div>
     <div class="cand" id="candList"></div>
-    <p class="note">역발상 후보는 심리 기준(최종 점수 35 미만 + 섹터 심리 45 이상)입니다. 품질 등급이 낮은 후보는 가치함정일 수 있으니 펀더멘탈을 함께 보세요.</p>
+    <div id="watchList"></div>
+    <p class="note">역발상 후보는 심리 기준(최종 점수 35 미만 + 섹터 심리 45 이상)입니다. 상위 표시는 같은 클러스터 최대 2개까지 먼저 보여주고 전체 후보는 아래에 이어집니다. 품질 등급이 낮은 후보는 가치함정일 수 있으니 펀더멘탈을 함께 보세요. 후보에서 빠지는 것은 매도 신호가 아닙니다. 보유 판단은 품질 붕괴·극단적 탐욕(75 이상 7일 연속)·정한 기간 도래 때 다시 합니다.</p>
   </section>
 
   <section id="explore">
@@ -423,7 +449,7 @@ function render(){
     <div class="extreme-grid" id="extremeGrid"></div>
     <p class="note">극단 구간은 심리 표시일 뿐 매수·매도 신호가 아니에요. 공유 카드에는 기준 시각과 종목 페이지 링크가 함께 복사됩니다.</p>
   </section>`;
-  renderCandidates(); renderGalaxies(); renderRanking(); renderExtreme(); renderTopResults(); renderMethod();
+  renderCandidates(); renderWatch(); renderGalaxies(); renderRanking(); renderExtreme(); renderTopResults(); renderMethod();
 }
 
 function markChips(){
@@ -530,6 +556,7 @@ function renderCandidates(){
   rows.sort(candSort==="quality"
     ?(a,b)=>((b.quality?.score??-1)-(a.quality?.score??-1))||a.score-b.score
     :(a,b)=>a.score-b.score);
+  rows=capClusterOrder(rows);
   $("#candList").innerHTML=rows.length?rows.map(s=>`
     <button class="cand-row" onclick="openStock('${esc(s.ticker)}')">
       ${logoHTML(s,42)}
@@ -541,6 +568,22 @@ function renderCandidates(){
     :'<p class="note">조건에 맞는 후보가 없어요.</p>';
 }
 
+function renderWatch(){
+  const all=watchStocks();
+  const rows=capClusterOrder(all).slice(0,5);
+  const box=$("#watchList");if(!box)return;
+  box.innerHTML=all.length?`
+    <p class="watch-head"><b>관찰 ${all.length}종목${all.length>rows.length?` 중 품질 상위 ${rows.length}`:""}</b> · 종목은 공포, 섹터 심리가 기준(45) 바로 아래 · 후보 아님</p>
+    <div class="cand">${rows.map(s=>`
+      <button class="cand-row" onclick="openStock('${esc(s.ticker)}')">
+        ${logoHTML(s,42)}
+        <span class="nm"><b>${esc(s.ticker)} · ${esc(s.name)}</b>
+          <small>${esc(s.cluster)} · 섹터 심리 ${fmtScore(s.sectorScore)} · ${esc(s.quality.verdict||"")}${signalChipHTML(s)}</small></span>
+        <span class="q-pill" style="color:var(--muted)">관찰 · 품질 ${esc(s.quality.grade)}</span>
+        <span class="score-pill" style="color:${colorOf(s.score)};background:${hexOf(s.score)}22">${fmtScore(s.score)} ${labelOf(s.score)}</span>
+      </button>`).join("")}</div>`:"";
+}
+
 function renderGalaxies(){
   $("#galaxies").innerHTML=DATA.galaxies.map(g=>{
     const stocks=DATA.stocks.filter(s=>s.galaxy===g.key);
@@ -550,12 +593,12 @@ function renderGalaxies(){
         <span class="gscore" style="color:${colorOf(g.score)}">${fmtScore(g.score)} ${esc(g.scoreLabel||labelOf(g.score))}</span></div>
       ${clusters.map(cl=>`<div class="cluster"><h4>${esc(cl)}</h4><div class="planets">
         ${stocks.filter(s=>s.cluster===cl).map(s=>`
-          <button class="planet ${s.candidate?"candidate":s.score>=75?"overheat":s.flag?"caution":""}"
-            onclick="openStock('${esc(s.ticker)}')" aria-label="${esc(s.name)} 심리 ${fmtScore(s.score)}${recentSignal(s)?", "+toneWord(recentSignal(s).tone)+" "+esc(recentSignal(s).label):""}">
+          <button class="planet ${s.candidate?"candidate":s.score>=75?"overheat":isWatch(s)?"watch":s.flag?"caution":""}"
+            onclick="openStock('${esc(s.ticker)}')" aria-label="${esc(s.name)} 심리 ${fmtScore(s.score)}${isWatch(s)?", 관찰":""}${recentSignal(s)?", "+toneWord(recentSignal(s).tone)+" "+esc(recentSignal(s).label):""}">
             ${logoHTML(s,planetSize(s.marketCap))}
             <span class="tk">${esc(s.ticker)}</span>
             <span class="sc" style="color:${colorOf(s.score)}">${s.score==null?"조회 실패":fmtScore(s.score)+" "+labelOf(s.score)}</span>
-            ${s.quality?`<span class="qg">품질 ${esc(s.quality.grade)}</span>`:""}
+            ${s.quality?`<span class="qg">품질 ${esc(s.quality.grade)}${isWatch(s)?" · 관찰":""}</span>`:""}
           </button>`).join("")}
       </div></div>`).join("")}
     </div>`;}).join("");
@@ -594,7 +637,8 @@ function openStock(ticker){
       </div>
       <button class="close" onclick="closeSheet()" aria-label="닫기">✕</button>
     </div>
-    ${s.flag?`<div class="flagline">${s.candidate?"✦ ":""}${esc(s.flag)}</div>`:""}
+    ${isWatch(s)?`<div class="flagline">관찰 · 종목은 공포인데 섹터 심리 ${fmtScore(s.sectorScore)}로 기준(45) 바로 아래예요. 후보는 아닙니다.</div>`
+      :s.flag?`<div class="flagline">${s.candidate?"✦ ":""}${esc(s.flag)}</div>`:""}
     <div class="duo">
       <div class="box"><h4>공포탐욕 심리</h4>
         <div class="huge" style="color:${colorOf(s.score)}">${fmtScore(s.score)} <small style="font-size:17px">${labelOf(s.score)}</small></div>
@@ -650,7 +694,7 @@ function renderMethod(){
   const fails=(meta.failures||[]).map(f=>f.ticker).join(", ");
   $("#methodBody").innerHTML=`
     <p><b>심리 점수</b> — 모멘텀(125일선 이격) 25% · RSI(14) 20% · 52주 위치 20% · 상대강도(3개월 시장 대비) 15% · 변동성 10% · 거래량 심리 10%의 가중합인 종목 심리에 섹터 ETF 심리를 20% 섞은 값입니다. 행성 색은 심리(파랑 공포 · 은색 중립 · 빨강 탐욕), 크기는 시가총액, 밝기는 거래량 강도, 금색 링은 역발상 후보를 뜻합니다.</p>
-    <p><b>역발상 후보</b> — 최종 점수 35 미만(공포)인데 섹터 심리가 45 이상(살아있음)인 종목. 섹터까지 식은 종목은 '주의'로 구분합니다.</p>
+    <p><b>역발상 후보</b> — 최종 점수 35 미만(공포)인데 섹터 심리가 45 이상(살아있음)인 종목. 품질이 있는데 섹터 심리가 40~45로 기준 바로 아래면 후보가 아닌 '관찰'로 따로 보여주고, 섹터까지 식은 종목은 '주의'로 구분합니다. 상위 표시는 같은 클러스터 최대 2개까지 먼저 보여주며 전체 후보 목록은 그대로 둡니다. 진입과 보유는 분리합니다. 후보에서 빠지는 것은 매도 신호가 아니며, 보유 판단은 품질 붕괴·극단적 탐욕(75 이상 7일 연속)·정한 기간 도래 때 다시 합니다.</p>
     <p><b>기업 품질</b> — SEC 공시 최근 4분기(TTM) 재무로(연간 보고만 있는 해외 기업은 최근 연간, 기간말 표시) 수익성·현금흐름·성장성·재무·경쟁력·주주가치·밸류에이션 7축을 평가하고, 금융·바이오·성장주 등 산업 유형마다 잣대를 다르게 적용합니다. EBIT/EV·FCF/EV·PBR·F-score를 함께 봅니다. 매출 등 핵심 데이터가 없거나 재무 기간이 18개월을 넘으면 점수를 만들지 않고 평가 불가로 표시합니다. 데이터 신뢰도는 품질과 별도로, 재무 기간의 나이까지 반영해 평가합니다.</p>
     <p><b>사업 신호 (위성)</b> — SEC 공시(8-K/6-K)를 돈 방향으로 나눕니다. 고객이 돈을 내는 <b style="color:var(--green)">매출 계약</b>만 초록 ✦ 배지(좋은 신호), 계약 해지는 빨강 ! 배지, 자금조달·주식 발행은 후보 목록·상세에서 빨강 주의로 표시하고, 회사가 돈을 내는 매입 약정·인수와 방향 미확인 기타 계약은 배지 없이 상세 타임라인에만 중립으로 남깁니다. 최근 1년 기록을 종류별로 보여주며, 심리·품질 점수와 후보 판정에는 섞지 않습니다. 규모가 공시되지 않으면 '규모 비공개'로 표시하고, 보도자료로만 낸 계약은 잡히지 않습니다.</p>
     <p><b>출처 · 갱신</b> — 가격 Yahoo Finance, 재무·사업 신호 SEC EDGAR. 매일 아침 8시 32분(KST)쯤 자동 갱신됩니다.

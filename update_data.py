@@ -73,9 +73,19 @@ METHODOLOGY = {
     "labels": "25 미만 극단적 공포 · 25~44 공포 · 45~55 중립 · 56~74 탐욕 · 75 이상 극단적 탐욕",
     "flags": {
         "candidate": "최종 점수 < 35 이고 섹터 점수 >= 45 → 역발상 후보 · 종목은 공포, 섹터는 살아있음",
+        "watch": "최종 점수 < 35, 섹터 점수 40 이상 45 미만, 품질 평가 있음 → 관찰 · 후보가 아니며 후보 수와 성과 기록에 넣지 않음",
         "caution": "최종 점수 < 35 이고 섹터 점수 < 45 → 주의 · 섹터까지 식음",
         "overheat": "최종 점수 >= 75 → 과열 · 탐욕 구간",
     },
+    "holding": (
+        "진입과 보유는 분리한다. 후보에서 빠지는 것은 매도 신호가 아니며, "
+        "보유 판단은 품질 붕괴, 극단적 탐욕 75 이상 7일 연속, 정한 기간 "
+        "도래 때 다시 한다."
+    ),
+    "displayCap": (
+        "상위 표시는 같은 클러스터 최대 2개까지 먼저 보여준다. "
+        "후보 전체 목록과 후보 판정 자체는 바꾸지 않는다."
+    ),
     "quality": (
         "SEC EDGAR companyfacts 최근 4분기(TTM: 누적+직전 연간-전년 동기 누적) 재무로 "
         "7축(수익성/현금흐름/성장성/재무/경쟁력/주주가치/밸류에이션)을 평가한다. "
@@ -166,6 +176,19 @@ def flag_for(score, sector_score):
     if score < 35 and sector_score < 45:
         return FLAG_CAUTION, False
     return None, False
+
+
+def is_watch(score, sector_score, quality, candidate=False):
+    """관찰 구간: 종목은 공포(<35), 품질은 있으나 섹터가 기준 바로 아래.
+
+    섹터 심리 40 이상 45 미만만 관찰이다. 후보가 아니므로 후보 수와
+    candidateHistory에 넣지 않는다. 진입 기준(섹터 45 이상)은 불변.
+    """
+    if candidate or score is None or sector_score is None:
+        return False
+    if not isinstance(quality, dict) or quality.get("score") is None:
+        return False
+    return score < 35 and 40 <= sector_score < 45
 
 
 def blend(stock_score, sector_score):
@@ -1829,6 +1852,9 @@ def build_data(universe, previous, prices, price_failures, quality_results,
             })
             if entry.get("sectorScore") is None:
                 entry["sectorScore"] = sector_score
+            entry["watch"] = is_watch(entry.get("score"),
+                                      entry.get("sectorScore"), quality,
+                                      bool(entry.get("candidate")))
             rel = reliability_for(
                 (rel_prev.get("historyDays") or 0), entry.get("price") is not None,
                 entry.get("marketCap") is not None, entry.get("volume") is not None,
@@ -1875,6 +1901,7 @@ def build_data(universe, previous, prices, price_failures, quality_results,
             "score": final, "stockScore": stock_score,
             "sectorScore": sector_score, "label": score_label(final),
             "flag": flag, "candidate": candidate,
+            "watch": is_watch(final, sector_score, quality, candidate),
             "components": snap["components"], "quality": quality,
             "businessSignals": signals,
             "reliability": rel, "spark": snap["spark"],

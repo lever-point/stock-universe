@@ -639,6 +639,37 @@ def recent_signal(s, data, kinds=("revenue", "termination")):
     return max(hits, key=lambda x: x.get("date") or "") if hits else None
 
 
+def is_watch(s):
+    """Watch zone: fear (<35) + quality, sector sentiment 40-45.
+
+    Not a candidate: excluded from the candidate count and from
+    candidate history. The entry rule (sector >= 45) is unchanged.
+    """
+    q = s.get("quality") or {}
+    score, sector = s.get("score"), s.get("sectorScore")
+    return bool(not s.get("candidate") and score is not None and score < 35
+                and sector is not None and 40 <= sector < 45
+                and q.get("score") is not None)
+
+
+def cap_cluster(rows, limit, per=2):
+    """Top-display cluster cap: at most `per` rows per cluster.
+
+    Selection only — the full candidate list elsewhere is untouched.
+    Rows without a cluster are never capped against each other.
+    """
+    seen, out = {}, []
+    for s in rows:
+        if len(out) >= limit:
+            break
+        key = s.get("cluster") or s.get("ticker")
+        if seen.get(key, 0) >= per:
+            continue
+        seen[key] = seen.get(key, 0) + 1
+        out.append(s)
+    return out
+
+
 def planet_html(s, data, link=True):
     t = s["ticker"]
     zlabel, zcolor = zone(s["score"])
@@ -658,7 +689,8 @@ def planet_html(s, data, link=True):
         img = (f'<img src="{esc(s["logoUrl"])}" alt="" width="{size}" height="{size}" '
                f'loading="lazy" decoding="async" onerror="this.remove()">')
     cls = "planet candidate" if s.get("candidate") else (
-        "planet overheat" if s["score"] >= 75 else "planet")
+        "planet overheat" if s["score"] >= 75 else
+        "planet watch" if is_watch(s) else "planet")
     quality_txt = (f"Quality {qgrade} {q['score']:.1f}" if qgrade
                    else "Quality not evaluated")
     name_en = s.get("nameEn") or ""
@@ -674,7 +706,8 @@ def planet_html(s, data, link=True):
         f'<span class="tk">{t}</span>'
         f'<span class="sc" style="color:{zcolor}">{s["score"]:.1f}</span>'
         f'<span class="qg">{esc(qgrade) if qgrade else "—"}</span>'
-        f'<span class="sr-only">{esc(name_en)} {zlabel} {esc(quality_txt)} '
+        f'<span class="sr-only">{esc(name_en)} {zlabel} {esc(quality_txt)}'
+        f'{" watch, not a candidate" if is_watch(s) else ""} '
         f'as of {esc(date_only(s.get("asOf")))}</span>{close_tag}')
 
 
@@ -758,6 +791,9 @@ filter:brightness(var(--bright));box-shadow:0 0 26px color-mix(in srgb,var(--glo
 .planet .orb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;pointer-events:none}
 .planet.candidate .orb::after{border-color:var(--gold);box-shadow:0 0 14px rgba(232,196,118,.4)}
 .planet.overheat .orb::after{border-color:var(--greed)}
+.planet.watch .orb::after{border-color:#c7cede;border-style:dashed}
+.watch-head{margin:16px 2px 8px;font-size:14px;color:var(--muted)}
+.watch-head b{color:var(--text)}
 .planet .tk{font-size:12px;font-weight:700;line-height:1.1}
 .planet .sc{font-size:11.5px;font-weight:800;line-height:1.1}
 .planet .qg{font-size:10.5px;color:#52d273;font-weight:700;line-height:1}
@@ -868,7 +904,19 @@ def en_page(stocks, data):
                 f'{qtxt}<span class="score-pill" style="color:{zcolor};background:{zcolor}22">'
                 f'{s["score"]:.1f} {zlabel}</span></a>')
 
-    cand_rows = "\n".join(cand_row(s) for s in cand_by_quality[:12])
+    cand_top = cap_cluster(cand_by_quality, 12)
+    cand_rows = "\n".join(cand_row(s) for s in cand_top)
+    watch = sorted((s for s in stocks if is_watch(s)),
+                   key=lambda s: -((s.get("quality") or {}).get("score") or -1))
+    watch_html = ""
+    if watch:
+        watch_top = cap_cluster(watch, 5)
+        shown = (f' · top {len(watch_top)} by quality'
+                 if len(watch) > len(watch_top) else "")
+        watch_html = (f'<p class="watch-head"><b>Watch {len(watch)}</b>{shown} · '
+                      f'fear, sector just below the line · not candidates</p>'
+                      f'<div class="cand">'
+                      + "\n".join(cand_row(s) for s in watch_top) + "</div>")
     top_card = ""
     if top:
         tq = top.get("quality") or {}
@@ -891,9 +939,13 @@ def en_page(stocks, data):
 </div>
 <div class="cand" id="candList">
 {cand_rows}</div>
+{watch_html}
 <details class="fold"><summary>Candidate rule</summary>
 <p class="muted">Score &lt;35 + sector ≥45. Low quality can be a value trap — check fundamentals.
-Top {min(12, len(cand_by_quality))} of {len(candidates)} shown; gold rings below mark every candidate.</p></details>
+Top {len(cand_top)} of {len(candidates)} shown, at most 2 per cluster; gold rings below mark every candidate.
+Watch = score &lt;35 with quality but sector 40–45: not a candidate, not counted above.
+Entry and holding are separate: leaving the candidate list is not a sell signal.
+Revisit a holding on quality breakdown, extreme greed (75+ for 7 straight days), or your set period.</p></details>
 </section>
 """
 
@@ -959,6 +1011,7 @@ Top {min(12, len(cand_by_quality))} of {len(candidates)} shown; gold rings below
             "grade": q.get("grade") or "",
             "price": fmt_price(s), "sector": s.get("sectorScore"),
             "candidate": bool(s.get("candidate")),
+            "watch": is_watch(s),
             "asOf": date_only(s.get("asOf")),
             "signal": (f"{SIGNAL_EN.get(sig['kind'], sig['kind'])} · {sig.get('date')}"
                        if sig else ""),
@@ -1064,6 +1117,8 @@ strength vs. SPY, volatility, volume sentiment — blended with sector ETF senti
 <strong>final = stock × 0.8 + sector × 0.2</strong>.
 Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.
 Contrarian candidate = final score below 35 with sector sentiment at least 45.
+Watch = below 35 with quality but sector 40–45 (not a candidate). Top lists show at most
+2 per cluster. Leaving the candidate list is not a sell signal; entry and holding are separate.
 Quality is scored separately from SEC filings (profitability, cash flow, growth, balance
 sheet, competitive edge, shareholder value, valuation); {len(evaluated)} of {len(stocks)}
 stocks evaluated{missing_note}.
@@ -1092,7 +1147,8 @@ var q=s.quality===null?'<div class="huge" style="color:var(--muted)">—</div><d
 document.getElementById('sheetBody').innerHTML=
 '<div class="sheet-head"><div><h3>'+escHtml(s.t)+' · '+escHtml(s.en)+'</h3>'+
 '<div class="meta">'+escHtml(s.galaxy)+' Galaxy · '+escHtml(s.cluster)+
-(s.candidate?' · <b style="color:var(--gold)">✦ Contrarian candidate</b>':'')+
+(s.candidate?' · <b style="color:var(--gold)">✦ Contrarian candidate</b>'
+:s.watch?' · <b>Watch — sector just below the line, not a candidate</b>':'')+
 '<br>Score and price as of '+escHtml(s.asOf)+'</div></div>'+
 '<button class="close" onclick="closeSheet()" aria-label="Close">✕</button></div>'+
 '<div class="duo"><div class="box"><h4>Fear &amp; Greed</h4>'+

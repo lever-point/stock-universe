@@ -45,6 +45,22 @@ class TestLabelsAndFlags(unittest.TestCase):
         self.assertEqual(u.flag_for(75, 60), (u.FLAG_OVERHEAT, False))
         self.assertEqual(u.flag_for(None, 50), (None, False))
 
+    def test_watch_boundaries(self):
+        q = {"score": 81.2, "grade": "A"}
+        # INOD 사례: 점수 25.9, 품질 A, 섹터 41.3 → 관찰 (후보 아님)
+        self.assertTrue(u.is_watch(25.9, 41.3, q))
+        self.assertTrue(u.is_watch(34.9, 40, q))
+        self.assertTrue(u.is_watch(34.9, 44.9, q))
+        self.assertFalse(u.is_watch(34.9, 45, q))       # 45부터 후보 구간
+        self.assertFalse(u.is_watch(34.9, 39.9, q))     # 섹터까지 식음
+        self.assertFalse(u.is_watch(35, 41.3, q))       # 종목 공포 아님
+        self.assertFalse(u.is_watch(25.9, 41.3, None))  # 품질 없으면 아님
+        self.assertFalse(u.is_watch(25.9, 41.3, q, candidate=True))
+        self.assertFalse(u.is_watch(None, 41.3, q))
+        self.assertFalse(u.is_watch(25.9, None, q))
+        # 진입 기준 불변: 관찰 구간에서도 후보 판정은 그대로 False
+        self.assertEqual(u.flag_for(25.9, 41.3), (u.FLAG_CAUTION, False))
+
     def test_blend_app_inod(self):
         # 초기 data.json 검산값
         self.assertEqual(u.blend(82.4, 54.4), 76.8)   # APP
@@ -633,6 +649,14 @@ class TestCandidateHistory(unittest.TestCase):
         self.assertEqual(entry["returnPercent"], 0.0)
         self.assertEqual(hist["startedAt"], "2026-12-29T10:26:00.000Z")
 
+    def test_watch_stock_never_recorded(self):
+        now = datetime(2027, 1, 2, tzinfo=timezone.utc)
+        watch = self.stock("INOD", candidate=False, score=25.9, sector=41.3)
+        watch["watch"] = True
+        hist = u.update_candidate_history(
+            {}, [watch], "2027-01-02T00:00:00.000Z", now)
+        self.assertEqual(hist["entries"], [])
+
     def test_entry_values_frozen_and_return_updates(self):
         now = datetime(2026, 12, 29, tzinfo=timezone.utc)
         hist = u.update_candidate_history({}, [self.stock()],
@@ -811,6 +835,18 @@ class TestExtremeShareCard(unittest.TestCase):
         for word in ("결제", "구독료", "유료 전환"):
             self.assertNotIn(word, self.html)
 
+    def test_watch_cluster_cap_and_holding_rule(self):
+        # 관찰 구간(섹터 40~45) + 후보 수 제외, 클러스터 상한, 보유 분리
+        self.assertIn("s.sectorScore>=40&&s.sectorScore<45", self.html)
+        self.assertIn("function capClusterOrder", self.html)
+        self.assertIn("rows=capClusterOrder(rows)", self.html)
+        self.assertIn("같은 클러스터 최대 2개", self.html)
+        self.assertIn("후보 아님", self.html)
+        self.assertIn("후보에서 빠지는 것은 매도 신호가 아닙니다", self.html)
+        self.assertIn("75 이상 7일 연속", self.html)
+        # 후보 수는 candidate 플래그만 센다 (관찰 미포함)
+        self.assertIn("DATA.stocks.filter(s=>s.candidate)", self.html)
+
 
 
 class TestEmbedBadge(unittest.TestCase):
@@ -951,6 +987,49 @@ class TestEnglishUniverseInterface(unittest.TestCase):
         self.assertIn("SHEET_DATA[window.currentTicker].share", page)
         self.assertIn("Extreme-zone share cards", page)
         self.assertNotIn("candidateHistory", page)
+
+    def test_cluster_cap_watch_and_holding_rule(self):
+        base = TestSeoPagesEnglishNames()._stock()
+
+        def cand(ticker, cluster, qscore):
+            return dict(base, ticker=ticker, nameEn=f"{ticker} Co.",
+                        cluster=cluster, score=30.0, sectorScore=45.2,
+                        candidate=True,
+                        quality={"score": qscore, "grade": "A"})
+
+        stocks = [cand("KGC", "금 채굴", 89.9), cand("AU", "금 채굴", 89.8),
+                  cand("PAAS", "금 채굴", 81.3), cand("HOOD", "핀테크", 73.6),
+                  dict(base, ticker="INOD", nameEn="Innodata Inc.",
+                       cluster="데이터", score=25.9, sectorScore=41.3,
+                       candidate=False,
+                       quality={"score": 81.2, "grade": "A"})]
+        data = {"generatedAt": "2027-01-02T00:00:00.000Z",
+                "market": {"score": 49.8, "asOf": "2027-01-01"},
+                "galaxies": []}
+        page = bp.en_page(stocks, data)
+        cand_section = page.split('id="candList"')[1].split(
+            '<p class="watch-head">')[0]
+        # 같은 클러스터(금 채굴) 최대 2개: PAAS는 상위 목록에서 빠진다
+        self.assertIn("KGC", cand_section)
+        self.assertIn("AU", cand_section)
+        self.assertNotIn("PAAS", cand_section)
+        self.assertIn("HOOD", cand_section)
+        # 관찰: 후보 수(4)에 안 들어가고 따로 표시된다
+        self.assertIn("<b>Watch 1</b>", page)
+        self.assertIn("INOD", page.split('<p class="watch-head">')[1])
+        self.assertIn("not candidates", page)
+        self.assertIn("at most 2 per cluster", page)
+        # 보유 분리 원칙은 접기 안에
+        self.assertIn("leaving the candidate list is not a sell signal", page)
+        self.assertIn("75+ for 7 straight days", page)
+        self.assertNotIn("candidateHistory", page)
+        # cap_cluster 단위 동작
+        rows = [{"ticker": t, "cluster": c} for t, c in
+                (("A", "x"), ("B", "x"), ("C", "x"), ("D", "y"))]
+        self.assertEqual([r["ticker"] for r in bp.cap_cluster(rows, 3)],
+                         ["A", "B", "D"])
+        self.assertTrue(bp.is_watch(stocks[-1]))
+        self.assertFalse(bp.is_watch(stocks[0]))
 
     def test_visible_text_is_folded(self):
         stocks, data = self._data()
