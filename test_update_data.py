@@ -863,7 +863,7 @@ class TestEnglishHomeProposals(unittest.TestCase):
         self.assertIn("Extreme-zone share cards", page)
         self.assertIn("Extreme Fear", page)
         self.assertIn("Extreme Greed", page)
-        self.assertIn("Copy Threads share card", page)
+        self.assertIn("Copy card", page)
         self.assertIn("EXTREME_SHARE", page)
         # share text: thresholds, links, slogan, disclaimer, quality honesty
         self.assertIn("stocks/FEAR/", page)
@@ -871,7 +871,6 @@ class TestEnglishHomeProposals(unittest.TestCase):
         self.assertIn("When others are afraid, we look at the stars", page)
         self.assertIn("not investment advice", page)
         self.assertIn("Quality not evaluated", page)
-        self.assertIn("not a buy or sell signal", page)
 
     def test_en_no_paywall_or_public_candidate_history(self):
         page = self._en()
@@ -950,6 +949,18 @@ class TestEnglishUniverseInterface(unittest.TestCase):
         self.assertIn("SHEET_DATA[window.currentTicker].share", page)
         self.assertIn("Extreme-zone share cards", page)
         self.assertNotIn("candidateHistory", page)
+
+    def test_visible_text_is_folded(self):
+        stocks, data = self._data()
+        page = bp.en_page(stocks, data)
+        # long explanations live inside <details>, not as loose paragraphs
+        self.assertIn("<summary>How to read a planet</summary>", page)
+        self.assertIn("<summary>Candidate rule</summary>", page)
+        self.assertIn("<summary>Graham · Buffett · Munger · Marks</summary>", page)
+        self.assertIn("<summary>How the score works</summary>", page)
+        self.assertNotIn('class="masters-row"', page)
+        self.assertNotIn('class="steps"', page)
+        self.assertNotIn("· sector sentiment", page)
 
 
 if __name__ == "__main__":

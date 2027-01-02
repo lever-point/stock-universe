@@ -817,11 +817,11 @@ def en_page(stocks, data):
     market_html = ""
     if market.get("score") is not None:
         mzlabel, mzcolor = zone(market["score"])
-        say = ("The market is afraid. Time to look for neglected planets."
+        say = ("Afraid market. Hunt neglected planets."
                if market["score"] < 45 else
-               "The market is neutral. Explore the galaxies for neglected planets."
+               "Neutral market. Explore the galaxies."
                if market["score"] <= 55 else
-               "The market leans greedy. Beware overheated planets; hunt the neglected ones.")
+               "Greedy market. Avoid overheated planets.")
         ang = math.pi * (1 - max(0, min(100, market["score"])) / 100)
         dx, dy = 95 + 78 * math.cos(ang), 102 - 78 * math.sin(ang)
         market_html = f"""
@@ -838,13 +838,8 @@ def en_page(stocks, data):
 <div class="val"><b style="color:{mzcolor}">{market["score"]:.0f}</b>
 <span style="color:{mzcolor}">{mzlabel}</span></div></div>
 <div class="say"><p>{say}</p>
-<small class="muted">S&amp;P 500 (SPY) sentiment {market["score"]:.1f} · {fmt_price(market)}
-({fmt_change(market)}) · {len(stocks)} planets · {len(galaxies)} galaxies · updated {esc(updated)}</small>
-<div class="legend">
-<span><i class="dot" style="background:#5b9dff"></i>Fear 0–44</span>
-<span><i class="dot" style="background:#c0c6d4"></i>Neutral 45–55</span>
-<span><i class="dot" style="background:#ff6b5e"></i>Greed 56–100</span>
-</div></div></div></section>
+<small class="muted">SPY {market["score"]:.1f} · {len(stocks)} planets · {esc(updated)}</small>
+</div></div></section>
 """
 
     # ---- 02 contrarian candidates ----
@@ -869,7 +864,7 @@ def en_page(stocks, data):
                 f'data-fear="{s["score"]}">'
                 f'{planet_html(s, data, link=False)}'
                 f'<span class="nm"><b>{s["ticker"]} · {esc(s.get("nameEn") or "")}</b>'
-                f'<small>{esc(cluster)} · sector sentiment {s.get("sectorScore")}{chip}</small></span>'
+                f'<small>{chip}</small></span>'
                 f'{qtxt}<span class="score-pill" style="color:{zcolor};background:{zcolor}22">'
                 f'{s["score"]:.1f} {zlabel}</span></a>')
 
@@ -878,17 +873,17 @@ def en_page(stocks, data):
     if top:
         tq = top.get("quality") or {}
         top_card = (f'<a class="opp-card" href="../stocks/{top["ticker"]}/" data-ticker="{top["ticker"]}">'
-                    f'<small>Highest-quality candidate</small>{planet_html(top, data, link=False)}'
+                    f'<small>Top quality</small>{planet_html(top, data, link=False)}'
                     f'<div class="big">{top["ticker"]} <span style="color:#52d273">{esc(tq.get("grade", ""))}</span></div>'
-                    f'<span class="sub2">Sentiment {top["score"]:.1f} · {esc(top.get("nameEn") or "")}</span></a>')
+                    f'<span class="sub2">{esc(top.get("nameEn") or "")}</span></a>')
     candidates_html = f"""
 <section class="blk" id="candidates">
 <div class="sec-head"><span class="no">02</span><h2>Contrarian candidates</h2>
-<span class="hint">stock in fear · sector still alive</span></div>
+<span class="hint">fear + alive sector</span></div>
 <div class="opp-grid">
-<a class="opp-card" href="#candList"><small>Contrarian candidates</small>
-<div class="big" style="color:#4fe3c1">{len(candidates)} planets</div>
-<span class="sub2">Quality B or better: {b_plus}</span></a>
+<a class="opp-card" href="#candList"><small>Candidates</small>
+<div class="big" style="color:#4fe3c1">{len(candidates)}</div>
+<span class="sub2">Quality B+: {b_plus}</span></a>
 {top_card}</div>
 <div class="toolbar" role="group" aria-label="Candidate sorting">
 <button class="chip on" data-sort="quality" onclick="sortCand('quality',this)">By quality</button>
@@ -896,10 +891,9 @@ def en_page(stocks, data):
 </div>
 <div class="cand" id="candList">
 {cand_rows}</div>
-<p class="muted">Candidates pass a sentiment rule (final score below 35 with sector
-sentiment at least 45). A low quality grade can mean a value trap — always check
-fundamentals. Showing top {min(12, len(cand_by_quality))} of {len(candidates)} by quality;
-every candidate also wears a gold ring in its galaxy below.</p>
+<details class="fold"><summary>Candidate rule</summary>
+<p class="muted">Score &lt;35 + sector ≥45. Low quality can be a value trap — check fundamentals.
+Top {min(12, len(cand_by_quality))} of {len(candidates)} shown; gold rings below mark every candidate.</p></details>
 </section>
 """
 
@@ -920,13 +914,13 @@ every candidate also wears a gold ring in its galaxy below.</p>
             planets = sorted((s for s in members if s.get("cluster") == cl),
                              key=lambda s: -(s.get("marketCap") or 0))
             cluster_html += (f'<div class="cluster"><h4>{esc(en_label(CLUSTER_EN, cl, galaxy_en(g["key"])))}'
-                             f' · {len(planets)} planets</h4><div class="planets">'
+                             f'</h4><div class="planets">'
                              + "".join(planet_html(s, data) for s in planets)
                              + "</div></div>")
         galaxy_secs += f"""
 <div class="galaxy-sec" id="gal-{esc(g["key"])}" style="--nebula:{gzcolor}26">
 <div class="galaxy-head"><h3>{esc(galaxy_en(g["key"]))} Galaxy</h3>
-<span class="desc">{len(members)} planets · proxy {esc(g.get("proxyTicker") or "—")} ({fmt_change(g)})</span>
+<span class="desc">{len(members)} planets</span>
 <span class="gscore" style="color:{gzcolor}">{g["score"]:.1f} {gzlabel}</span></div>
 {cluster_html}</div>
 """
@@ -934,14 +928,12 @@ every candidate also wears a gold ring in its galaxy below.</p>
     explore_html = f"""
 <section class="blk" id="explore">
 <div class="sec-head"><span class="no">03</span><h2>Explore the galaxies</h2>
-<span class="hint">tap a planet for its preview</span></div>
+<span class="hint">tap a planet</span></div>
 <div class="galaxy-nav">{nav}</div>
-<p class="howto">How to read a planet — <b>size</b> = market cap · <b>color</b> = fear &amp; greed
-(blue fear, silver neutral, red greed) · <b>brightness</b> = trading volume ·
-<b style="color:var(--gold)">gold ring</b> = contrarian candidate ·
-<b style="color:#52d273">✦ green satellite</b> = revenue contract in the last 90 days ·
-<b style="color:var(--greed)">! red satellite</b> = contract terminated (SEC filings).
-The letter under each planet is its company-quality grade.</p>
+<details class="fold"><summary>How to read a planet</summary>
+<p class="howto"><b>Size</b> market cap · <b>color</b> fear &amp; greed · <b>brightness</b> volume ·
+<b style="color:var(--gold)">gold ring</b> candidate · <b style="color:#52d273">✦</b> revenue contract (90d) ·
+<b style="color:var(--greed)">!</b> contract terminated · letter = quality grade.</p></details>
 {galaxy_secs}</section>
 """
 
@@ -1000,7 +992,7 @@ The letter under each planet is its company-quality grade.</p>
             '<p class="muted">No stocks in this zone right now.</p>'
         button = (f'<button class="share-btn" '
                   f'onclick="copyShareText(EXTREME_SHARE.{kind},this)">'
-                  f'Copy Threads share card</button>') if rows else ""
+                  f'Copy card</button>') if rows else ""
         return (f'<div class="extreme-col"><h3 style="color:{color}">'
                 f'{title} · {len(rows)} stocks</h3>'
                 f'<p class="sub3">{desc}</p>{body}{button}</div>')
@@ -1008,12 +1000,10 @@ The letter under each planet is its company-quality grade.</p>
     extreme_html = f"""
 <section class="blk" id="extreme">
 <div class="sec-head"><span class="no">04</span><h2>Extreme-zone share cards</h2>
-<span class="hint">below 25 extreme fear · 75+ extreme greed</span></div>
-<p class="muted">Extreme zones are a sentiment display, not a buy or sell signal. The copied
-card includes the as-of date and stock page links.</p>
+<span class="hint">&lt;25 · 75+</span></div>
 <div class="extreme-grid">
-{extreme_col("fear", "🔵 Extreme Fear", "Score below 25 · most feared planets first", "#5b9dff")}
-{extreme_col("greed", "🔴 Extreme Greed", "Score 75 or above · most overheated planets first", "#ff6b5e")}
+{extreme_col("fear", "🔵 Extreme Fear", "&lt;25", "#5b9dff")}
+{extreme_col("greed", "🔴 Extreme Greed", "75+", "#ff6b5e")}
 </div></section>
 """
     extreme_share = {"fear": extreme_share_text("fear", stocks, updated),
@@ -1052,21 +1042,14 @@ card includes the as-of date and stock page links.</p>
 <div class="top"><div class="brand">STOCK UNIVERSE</div>
 <h1>Contrarian Long-Term Investing</h1>
 <div class="slogan">When others are afraid, we look at the stars</div></div>
-<div class="masters-row" aria-label="Principles of the four masters">
-<div><b>Benjamin Graham</b><span>Margin of safety</span></div>
-<div><b>Warren Buffett</b><span>Moat &amp; compounding</span></div>
-<div><b>Charlie Munger</b><span>Contrarian psychology</span></div>
-<div><b>Howard Marks</b><span>Cycles &amp; second-level thinking</span></div>
-</div></header>
+</header>
+<details class="fold"><summary>Graham · Buffett · Munger · Marks</summary>
+<p class="muted">Margin of safety · Moat &amp; compounding · Contrarian psychology · Cycles &amp; second-level thinking</p></details>
 <div class="cta">
 <a class="gold" href="#candidates">See {len(candidates)} contrarian candidates</a>
 <a class="ghost" href="#explore">Explore the galaxies</a></div>
-<div class="steps"><span><b>1</b> Market temperature</span><span>→</span>
-<span><b>2</b> Contrarian candidates</span><span>→</span>
-<span><b>3</b> Tap a planet</span>
-<span style="margin-left:auto"><a href="../stocks/">All stocks</a> · <a href="../" hreflang="ko">한국어</a></span></div>
-<p class="muted" style="margin:12px 2px 0">{len(stocks)} US stocks as planets · {len(galaxies)} galaxies ·
-updated {esc(updated)} · Discover · Analyze · Verify · Track</p>
+<p class="muted" style="margin:10px 2px 0">{len(stocks)} planets · {len(galaxies)} galaxies · {esc(updated)}
+<span style="float:right"><a href="../stocks/">All stocks</a> · <a href="../" hreflang="ko">한국어</a></span></p>
 <div class="searchbox" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="q" type="search" inputmode="search" autocomplete="off"
 placeholder="Search ticker or company — e.g. NVDA, Nvidia" aria-label="Search by ticker or company name"></div>
 <ul class="rank search-results" id="searchResults"></ul>
@@ -1075,7 +1058,7 @@ placeholder="Search ticker or company — e.g. NVDA, Nvidia" aria-label="Search 
 {candidates_html}
 {explore_html}
 {extreme_html}
-<details class="fold"><summary>How the score works — and what is missing</summary>
+<details class="fold"><summary>How the score works</summary>
 <p class="muted">Six components — momentum vs. 125-day average, RSI, 52-week position, relative
 strength vs. SPY, volatility, volume sentiment — blended with sector ETF sentiment:
 <strong>final = stock × 0.8 + sector × 0.2</strong>.
@@ -1089,10 +1072,7 @@ Embeddable daily badges live on each stock page.</p>
 </details>
 <p><a href="../stocks/">Browse all {len(stocks)} stocks</a> ·
 <a href="../" hreflang="ko">Korean universe</a></p>
-<footer>
-<p>Updated {esc(data.get("generatedAt", ""))} (UTC) · Prices: public market data · Fundamentals: SEC EDGAR</p>
-<p>For information only — not investment advice.</p>
-</footer>
+<footer><p>{esc(updated)} · SEC EDGAR · Not investment advice.</p></footer>
 </div>
 <div class="sheet-back" id="sheetBack" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Planet preview">
@@ -1122,8 +1102,7 @@ document.getElementById('sheetBody').innerHTML=
 (s.signal?'<p class="muted">Business signal (SEC filing): '+escHtml(s.signal)+'</p>':'')+
 '<div class="actions"><a class="go" href="../stocks/'+s.t+'/">Open planet page</a>'+
 '<button class="ghost2" onclick="copyShareText(SHEET_DATA[window.currentTicker].share,this)">Copy share card</button></div>'+
-'<p class="muted" style="margin-top:10px">Sentiment indicator only — not investment advice. '+
-'Embed badge: <a href="../stocks/'+s.t+'/">stock page</a></p>';
+'<p class="muted" style="margin-top:10px">Not investment advice · <a href="../stocks/'+s.t+'/">badge</a></p>';
 document.getElementById('sheetBack').className='sheet-back open';
 document.getElementById('sheet').className='sheet open';}}
 function closeSheet(){{document.getElementById('sheetBack').className='sheet-back';
