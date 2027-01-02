@@ -128,6 +128,7 @@
   {
    "ticker": "IONQ",
    "name": "아이온큐",
+   "nameEn": "IonQ, Inc.",
    "galaxy": "ai",
    "cluster": "양자컴퓨팅",
    "sectorTicker": "ARKQ",
@@ -137,6 +138,7 @@
   {
    "ticker": "SPCX",
    "name": "스페이스X",
+   "nameEn": "Space Exploration Technologies Corp.",
    "galaxy": "space",
    "cluster": "우주발사",
    "sectorTicker": "ARKX",
@@ -146,6 +148,7 @@
   {
    "ticker": "NVDA",
    "name": "엔비디아",
+   "nameEn": "NVIDIA Corp.",
    "galaxy": "semiconductor",
    "cluster": "GPU·AI칩",
    "sectorTicker": "SMH",
@@ -155,6 +158,7 @@
   {
    "ticker": "RKLB",
    "name": "로켓랩",
+   "nameEn": "Rocket Lab Corp.",
    "galaxy": "space",
    "cluster": "우주발사",
    "sectorTicker": "ARKX",
@@ -164,6 +168,7 @@
   {
    "ticker": "VST",
    "name": "비스트라",
+   "nameEn": "Vistra Corp.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -173,6 +178,7 @@
   {
    "ticker": "SNDK",
    "name": "샌디스크",
+   "nameEn": "Sandisk Corp.",
    "galaxy": "semiconductor",
    "cluster": "메모리",
    "sectorTicker": "SMH",
@@ -182,6 +188,7 @@
   {
    "ticker": "INOD",
    "name": "이노데이터",
+   "nameEn": "Innodata Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -191,6 +198,7 @@
   {
    "ticker": "TEM",
    "name": "템퍼스AI",
+   "nameEn": "Tempus AI, Inc.",
    "galaxy": "bio",
    "cluster": "AI 신약·진단",
    "sectorTicker": "IBB",
@@ -200,6 +208,7 @@
   {
    "ticker": "NTRA",
    "name": "나테라",
+   "nameEn": "Natera, Inc.",
    "galaxy": "bio",
    "cluster": "AI 신약·진단",
    "sectorTicker": "IBB",
@@ -209,6 +218,7 @@
   {
    "ticker": "CRSP",
    "name": "크리스퍼 테라퓨틱스",
+   "nameEn": "CRISPR Therapeutics AG",
    "galaxy": "bio",
    "cluster": "유전자·mRNA",
    "sectorTicker": "IBB",
@@ -218,6 +228,7 @@
   {
    "ticker": "MRNA",
    "name": "모더나",
+   "nameEn": "Moderna, Inc.",
    "galaxy": "bio",
    "cluster": "유전자·mRNA",
    "sectorTicker": "IBB",
@@ -227,6 +238,7 @@
   {
    "ticker": "JNJ",
    "name": "존슨 앤 존슨",
+   "nameEn": "Johnson & Johnson",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -236,6 +248,7 @@
   {
    "ticker": "PFE",
    "name": "화이자",
+   "nameEn": "Pfizer Inc.",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -245,6 +258,7 @@
   {
    "ticker": "LLY",
    "name": "일라이 릴리",
+   "nameEn": "ELI LILLY & Co.",
    "galaxy": "bio",
    "cluster": "비만·당뇨",
    "sectorTicker": "IBB",
@@ -254,6 +268,7 @@
   {
    "ticker": "NVO",
    "name": "노보노디스크",
+   "nameEn": "Novo Nordisk A S",
    "galaxy": "bio",
    "cluster": "비만·당뇨",
    "sectorTicker": "IBB",
@@ -263,6 +278,7 @@
   {
    "ticker": "RXRX",
    "name": "리커전 파마슈티컬스",
+   "nameEn": "Recursion Pharmaceuticals, Inc.",
    "galaxy": "bio",
    "cluster": "AI 신약·진단",
    "sectorTicker": "IBB",
@@ -272,6 +288,7 @@
   {
    "ticker": "ISRG",
    "name": "인튜이티브 서지컬",
+   "nameEn": "Intuitive Surgical Inc.",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -281,6 +298,7 @@
   {
    "ticker": "TMO",
    "name": "써모 피셔 사이언티픽",
+   "nameEn": "Thermo Fisher Scientific Inc.",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -290,6 +308,7 @@
   {
    "ticker": "DHR",
    "name": "다나허",
+   "nameEn": "Danaher Corp. /De/",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -299,6 +318,7 @@
   {
    "ticker": "UNH",
    "name": "유나이티드헬스 그룹",
+   "nameEn": "Unitedhealth Group Inc.",
    "galaxy": "bio",
    "cluster": "건강보험",
    "sectorTicker": "IBB",
@@ -308,6 +328,7 @@
   {
    "ticker": "MSFT",
    "name": "마이크로소프트",
+   "nameEn": "Microsoft Corp.",
    "galaxy": "ai",
    "cluster": "클라우드",
    "sectorTicker": "AIQ",
@@ -317,6 +338,7 @@
   {
    "ticker": "ORCL",
    "name": "오라클",
+   "nameEn": "Oracle Corp.",
    "galaxy": "ai",
    "cluster": "클라우드",
    "sectorTicker": "AIQ",
@@ -326,6 +348,7 @@
   {
    "ticker": "BABA",
    "name": "알리바바",
+   "nameEn": "Alibaba Group Holding Ltd",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -335,6 +358,7 @@
   {
    "ticker": "SHOP",
    "name": "쇼피파이",
+   "nameEn": "Shopify Inc.",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -344,6 +368,7 @@
   {
    "ticker": "SPOT",
    "name": "스포티파이",
+   "nameEn": "Spotify Technology S.A.",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -353,6 +378,7 @@
   {
    "ticker": "CRWV",
    "name": "코어위브",
+   "nameEn": "CoreWeave, Inc.",
    "galaxy": "ai",
    "cluster": "AI 인프라",
    "sectorTicker": "AIQ",
@@ -362,6 +388,7 @@
   {
    "ticker": "NBIS",
    "name": "네비우스 그룹",
+   "nameEn": "Nebius Group N.V.",
    "galaxy": "ai",
    "cluster": "AI 인프라",
    "sectorTicker": "AIQ",
@@ -371,6 +398,7 @@
   {
    "ticker": "IREN",
    "name": "아이렌",
+   "nameEn": "IREN Ltd",
    "galaxy": "ai",
    "cluster": "AI 인프라",
    "sectorTicker": "AIQ",
@@ -380,6 +408,7 @@
   {
    "ticker": "SMCI",
    "name": "슈퍼 마이크로 컴퓨터",
+   "nameEn": "Super Micro Computer, Inc.",
    "galaxy": "ai",
    "cluster": "AI 인프라",
    "sectorTicker": "AIQ",
@@ -389,6 +418,7 @@
   {
    "ticker": "VRT",
    "name": "버티브 홀딩스",
+   "nameEn": "Vertiv Holdings Co.",
    "galaxy": "ai",
    "cluster": "AI 인프라",
    "sectorTicker": "AIQ",
@@ -398,6 +428,7 @@
   {
    "ticker": "PLTR",
    "name": "팔란티어",
+   "nameEn": "Palantir Technologies Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -407,6 +438,7 @@
   {
    "ticker": "APP",
    "name": "앱러빈",
+   "nameEn": "AppLovin Corp.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -416,6 +448,7 @@
   {
    "ticker": "BBAI",
    "name": "빅베어 AI 홀딩스",
+   "nameEn": "BigBear.ai Holdings, Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -425,6 +458,7 @@
   {
    "ticker": "CRM",
    "name": "세일즈포스",
+   "nameEn": "Salesforce, Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -434,6 +468,7 @@
   {
    "ticker": "PGY",
    "name": "파가야 테크놀로지스",
+   "nameEn": "Pagaya Technologies Ltd.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -443,6 +478,7 @@
   {
    "ticker": "AMD",
    "name": "AMD",
+   "nameEn": "Advanced Micro Devices Inc.",
    "galaxy": "semiconductor",
    "cluster": "GPU·AI칩",
    "sectorTicker": "SMH",
@@ -452,6 +488,7 @@
   {
    "ticker": "AVGO",
    "name": "브로드컴",
+   "nameEn": "Broadcom Inc.",
    "galaxy": "semiconductor",
    "cluster": "GPU·AI칩",
    "sectorTicker": "SMH",
@@ -461,6 +498,7 @@
   {
    "ticker": "MRVL",
    "name": "마벨 테크놀로지",
+   "nameEn": "Marvell Technology, Inc.",
    "galaxy": "semiconductor",
    "cluster": "GPU·AI칩",
    "sectorTicker": "SMH",
@@ -470,6 +508,7 @@
   {
    "ticker": "TSM",
    "name": "TSMC",
+   "nameEn": "Taiwan Semiconductor Manufacturing Co. Ltd",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -479,6 +518,7 @@
   {
    "ticker": "ASML",
    "name": "ASML 홀딩",
+   "nameEn": "Asml Holding Nv",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -488,6 +528,7 @@
   {
    "ticker": "SNPS",
    "name": "시놉시스",
+   "nameEn": "Synopsys Inc.",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -497,6 +538,7 @@
   {
    "ticker": "MU",
    "name": "마이크론 테크놀로지",
+   "nameEn": "Micron Technology Inc.",
    "galaxy": "semiconductor",
    "cluster": "메모리",
    "sectorTicker": "SMH",
@@ -506,6 +548,7 @@
   {
    "ticker": "ANET",
    "name": "아리스타 네트웍스",
+   "nameEn": "Arista Networks, Inc.",
    "galaxy": "semiconductor",
    "cluster": "네트워크·연결",
    "sectorTicker": "SMH",
@@ -515,6 +558,7 @@
   {
    "ticker": "CRDO",
    "name": "크레도 테크놀로지",
+   "nameEn": "Credo Technology Group Holding Ltd",
    "galaxy": "semiconductor",
    "cluster": "네트워크·연결",
    "sectorTicker": "SMH",
@@ -524,6 +568,7 @@
   {
    "ticker": "ALAB",
    "name": "아스테라 랩스",
+   "nameEn": "Astera Labs, Inc.",
    "galaxy": "semiconductor",
    "cluster": "네트워크·연결",
    "sectorTicker": "SMH",
@@ -533,6 +578,7 @@
   {
    "ticker": "APH",
    "name": "암페놀",
+   "nameEn": "Amphenol Corp. /De/",
    "galaxy": "semiconductor",
    "cluster": "네트워크·연결",
    "sectorTicker": "SMH",
@@ -542,6 +588,7 @@
   {
    "ticker": "COHR",
    "name": "코히런트",
+   "nameEn": "Coherent Corp.",
    "galaxy": "semiconductor",
    "cluster": "광통신",
    "sectorTicker": "SMH",
@@ -551,6 +598,7 @@
   {
    "ticker": "AAOI",
    "name": "어플라이드 옵토일렉트로닉스",
+   "nameEn": "Applied Optoelectronics, Inc.",
    "galaxy": "semiconductor",
    "cluster": "광통신",
    "sectorTicker": "SMH",
@@ -560,6 +608,7 @@
   {
    "ticker": "POET",
    "name": "포엣 테크놀로지스",
+   "nameEn": "Poet Technologies Inc.",
    "galaxy": "semiconductor",
    "cluster": "광통신",
    "sectorTicker": "SMH",
@@ -569,6 +618,7 @@
   {
    "ticker": "GLW",
    "name": "코닝",
+   "nameEn": "Corning Inc. /Ny",
    "galaxy": "semiconductor",
    "cluster": "광통신",
    "sectorTicker": "SMH",
@@ -578,6 +628,7 @@
   {
    "ticker": "FN",
    "name": "패브리넷",
+   "nameEn": "Fabrinet",
    "galaxy": "semiconductor",
    "cluster": "광통신",
    "sectorTicker": "SMH",
@@ -587,6 +638,7 @@
   {
    "ticker": "INTC",
    "name": "인텔",
+   "nameEn": "Intel Corp.",
    "galaxy": "semiconductor",
    "cluster": "CPU·모바일",
    "sectorTicker": "SMH",
@@ -596,6 +648,7 @@
   {
    "ticker": "QCOM",
    "name": "퀄컴",
+   "nameEn": "Qualcomm Inc./De",
    "galaxy": "semiconductor",
    "cluster": "CPU·모바일",
    "sectorTicker": "SMH",
@@ -605,6 +658,7 @@
   {
    "ticker": "CEG",
    "name": "컨스털레이션 에너지",
+   "nameEn": "Constellation Energy Corp.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -614,6 +668,7 @@
   {
    "ticker": "OKLO",
    "name": "오클로",
+   "nameEn": "Oklo Inc.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -623,6 +678,7 @@
   {
    "ticker": "CCJ",
    "name": "카메코",
+   "nameEn": "Cameco Corp.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -632,6 +688,7 @@
   {
    "ticker": "NEE",
    "name": "넥스트에라 에너지",
+   "nameEn": "Nextera Energy Inc.",
    "galaxy": "power",
    "cluster": "재생에너지",
    "sectorTicker": "XLU",
@@ -641,6 +698,7 @@
   {
    "ticker": "FSLR",
    "name": "퍼스트 솔라",
+   "nameEn": "First Solar, Inc.",
    "galaxy": "power",
    "cluster": "재생에너지",
    "sectorTicker": "XLU",
@@ -650,6 +708,7 @@
   {
    "ticker": "NXT",
    "name": "넥스트래커",
+   "nameEn": "Nextpower Inc.",
    "galaxy": "power",
    "cluster": "재생에너지",
    "sectorTicker": "XLU",
@@ -659,6 +718,7 @@
   {
    "ticker": "RUN",
    "name": "썬런",
+   "nameEn": "Sunrun Inc.",
    "galaxy": "power",
    "cluster": "재생에너지",
    "sectorTicker": "XLU",
@@ -668,6 +728,7 @@
   {
    "ticker": "ORA",
    "name": "오마트 테크놀로지스",
+   "nameEn": "Ormat Technologies, Inc.",
    "galaxy": "power",
    "cluster": "재생에너지",
    "sectorTicker": "XLU",
@@ -677,6 +738,7 @@
   {
    "ticker": "BE",
    "name": "블룸 에너지",
+   "nameEn": "Bloom Energy Corp.",
    "galaxy": "power",
    "cluster": "재생에너지",
    "sectorTicker": "XLU",
@@ -686,6 +748,7 @@
   {
    "ticker": "FLNC",
    "name": "플루언스 에너지",
+   "nameEn": "Fluence Energy, Inc.",
    "galaxy": "power",
    "cluster": "ESS·전력기기",
    "sectorTicker": "XLU",
@@ -695,6 +758,7 @@
   {
    "ticker": "GEV",
    "name": "GE 버노바",
+   "nameEn": "GE Vernova Inc.",
    "galaxy": "power",
    "cluster": "ESS·전력기기",
    "sectorTicker": "XLU",
@@ -704,6 +768,7 @@
   {
    "ticker": "ETN",
    "name": "이튼 코퍼레이션",
+   "nameEn": "Eaton Corp. plc",
    "galaxy": "power",
    "cluster": "ESS·전력기기",
    "sectorTicker": "XLU",
@@ -713,6 +778,7 @@
   {
    "ticker": "CVX",
    "name": "셰브론",
+   "nameEn": "Chevron Corp.",
    "galaxy": "power",
    "cluster": "석유·가스",
    "sectorTicker": "XLE",
@@ -722,6 +788,7 @@
   {
    "ticker": "OXY",
    "name": "옥시덴탈 페트롤리움",
+   "nameEn": "Occidental Petroleum Corp. /De/",
    "galaxy": "power",
    "cluster": "석유·가스",
    "sectorTicker": "XLE",
@@ -731,6 +798,7 @@
   {
    "ticker": "EQT",
    "name": "EQT",
+   "nameEn": "EQT Corp.",
    "galaxy": "power",
    "cluster": "석유·가스",
    "sectorTicker": "XLE",
@@ -740,6 +808,7 @@
   {
    "ticker": "RBRK",
    "name": "루브릭",
+   "nameEn": "Rubrik, Inc.",
    "galaxy": "ai",
    "cluster": "사이버보안",
    "sectorTicker": "CIBR",
@@ -749,6 +818,7 @@
   {
    "ticker": "FTNT",
    "name": "포티넷",
+   "nameEn": "Fortinet, Inc.",
    "galaxy": "ai",
    "cluster": "사이버보안",
    "sectorTicker": "CIBR",
@@ -758,6 +828,7 @@
   {
    "ticker": "PANW",
    "name": "팰로 앨토 네트웍스",
+   "nameEn": "Palo Alto Networks Inc.",
    "galaxy": "ai",
    "cluster": "사이버보안",
    "sectorTicker": "CIBR",
@@ -767,6 +838,7 @@
   {
    "ticker": "CRWD",
    "name": "크라우드스트라이크",
+   "nameEn": "CrowdStrike Holdings, Inc.",
    "galaxy": "ai",
    "cluster": "사이버보안",
    "sectorTicker": "CIBR",
@@ -776,6 +848,7 @@
   {
    "ticker": "META",
    "name": "메타",
+   "nameEn": "Meta Platforms, Inc.",
    "galaxy": "ai",
    "cluster": "빅테크",
    "sectorTicker": "QQQ",
@@ -785,6 +858,7 @@
   {
    "ticker": "AMZN",
    "name": "아마존",
+   "nameEn": "Amazon Com Inc.",
    "galaxy": "ai",
    "cluster": "빅테크",
    "sectorTicker": "QQQ",
@@ -794,6 +868,7 @@
   {
    "ticker": "GOOG",
    "name": "알파벳",
+   "nameEn": "Alphabet Inc.",
    "galaxy": "ai",
    "cluster": "빅테크",
    "sectorTicker": "QQQ",
@@ -803,6 +878,7 @@
   {
    "ticker": "AAPL",
    "name": "애플",
+   "nameEn": "Apple Inc.",
    "galaxy": "ai",
    "cluster": "빅테크",
    "sectorTicker": "QQQ",
@@ -812,6 +888,7 @@
   {
    "ticker": "XNDU",
    "name": "제너두 퀀텀",
+   "nameEn": "Xanadu Quantum Technologies Ltd",
    "galaxy": "ai",
    "cluster": "양자컴퓨팅",
    "sectorTicker": "ARKQ",
@@ -821,6 +898,7 @@
   {
    "ticker": "INFQ",
    "name": "인플렉션",
+   "nameEn": "Infleqtion, Inc.",
    "galaxy": "ai",
    "cluster": "양자컴퓨팅",
    "sectorTicker": "ARKQ",
@@ -830,6 +908,7 @@
   {
    "ticker": "ARQQ",
    "name": "아킷 퀀텀",
+   "nameEn": "Arqit Quantum Inc.",
    "galaxy": "ai",
    "cluster": "양자컴퓨팅",
    "sectorTicker": "ARKQ",
@@ -839,6 +918,7 @@
   {
    "ticker": "QUBT",
    "name": "퀀텀 컴퓨팅",
+   "nameEn": "Quantum Computing Inc.",
    "galaxy": "ai",
    "cluster": "양자컴퓨팅",
    "sectorTicker": "ARKQ",
@@ -848,6 +928,7 @@
   {
    "ticker": "QBTS",
    "name": "디 웨이브 퀀텀",
+   "nameEn": "D-Wave Quantum Inc.",
    "galaxy": "ai",
    "cluster": "양자컴퓨팅",
    "sectorTicker": "ARKQ",
@@ -857,6 +938,7 @@
   {
    "ticker": "RGTI",
    "name": "리게티 컴퓨팅",
+   "nameEn": "Rigetti Computing, Inc.",
    "galaxy": "ai",
    "cluster": "양자컴퓨팅",
    "sectorTicker": "ARKQ",
@@ -866,6 +948,7 @@
   {
    "ticker": "LAES",
    "name": "실SQ",
+   "nameEn": "SEALSQ Corp.",
    "galaxy": "ai",
    "cluster": "양자컴퓨팅",
    "sectorTicker": "ARKQ",
@@ -875,6 +958,7 @@
   {
    "ticker": "IBM",
    "name": "IBM",
+   "nameEn": "International Business Machines Corp.",
    "galaxy": "ai",
    "cluster": "양자컴퓨팅",
    "sectorTicker": "AIQ",
@@ -884,6 +968,7 @@
   {
    "ticker": "WULF",
    "name": "테라울프",
+   "nameEn": "Terawulf Inc.",
    "galaxy": "finance",
    "cluster": "코인 채굴",
    "sectorTicker": "BLOK",
@@ -893,6 +978,7 @@
   {
    "ticker": "HUT",
    "name": "허트 8",
+   "nameEn": "Hut 8 Corp.",
    "galaxy": "finance",
    "cluster": "코인 채굴",
    "sectorTicker": "BLOK",
@@ -902,6 +988,7 @@
   {
    "ticker": "MARA",
    "name": "마라 홀딩스",
+   "nameEn": "MARA Holdings, Inc.",
    "galaxy": "finance",
    "cluster": "코인 채굴",
    "sectorTicker": "BLOK",
@@ -911,6 +998,7 @@
   {
    "ticker": "CIFR",
    "name": "사이퍼 디지털",
+   "nameEn": "Cipher Digital Inc.",
    "galaxy": "finance",
    "cluster": "코인 채굴",
    "sectorTicker": "BLOK",
@@ -920,6 +1008,7 @@
   {
    "ticker": "COIN",
    "name": "코인베이스",
+   "nameEn": "Coinbase Global, Inc.",
    "galaxy": "finance",
    "cluster": "코인·비트코인",
    "sectorTicker": "BLOK",
@@ -929,6 +1018,7 @@
   {
    "ticker": "CRCL",
    "name": "써클 인터넷 그룹",
+   "nameEn": "Circle Internet Group, Inc.",
    "galaxy": "finance",
    "cluster": "코인·비트코인",
    "sectorTicker": "BLOK",
@@ -938,6 +1028,7 @@
   {
    "ticker": "MSTR",
    "name": "스트래티지",
+   "nameEn": "Strategy Inc.",
    "galaxy": "finance",
    "cluster": "코인·비트코인",
    "sectorTicker": "BLOK",
@@ -947,6 +1038,7 @@
   {
    "ticker": "NU",
    "name": "누 홀딩스",
+   "nameEn": "Nu Holdings Ltd.",
    "galaxy": "finance",
    "cluster": "핀테크",
    "sectorTicker": "XLF",
@@ -956,6 +1048,7 @@
   {
    "ticker": "HOOD",
    "name": "로빈후드",
+   "nameEn": "Robinhood Markets, Inc.",
    "galaxy": "finance",
    "cluster": "핀테크",
    "sectorTicker": "XLF",
@@ -965,6 +1058,7 @@
   {
    "ticker": "SOFI",
    "name": "소파이 테크놀로지스",
+   "nameEn": "SoFi Technologies, Inc.",
    "galaxy": "finance",
    "cluster": "핀테크",
    "sectorTicker": "XLF",
@@ -974,6 +1068,7 @@
   {
    "ticker": "TSLA",
    "name": "테슬라",
+   "nameEn": "Tesla, Inc.",
    "galaxy": "consumer",
    "cluster": "자동차·EV",
    "sectorTicker": "XLY",
@@ -983,6 +1078,7 @@
   {
    "ticker": "RTX",
    "name": "RTX",
+   "nameEn": "RTX Corp.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -992,6 +1088,7 @@
   {
    "ticker": "LMT",
    "name": "록히드 마틴",
+   "nameEn": "Lockheed Martin Corp.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1001,6 +1098,7 @@
   {
    "ticker": "BA",
    "name": "보잉",
+   "nameEn": "Boeing Co.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1010,6 +1108,7 @@
   {
    "ticker": "GE",
    "name": "GE 에어로스페이스",
+   "nameEn": "General Electric Co.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1019,6 +1118,7 @@
   {
    "ticker": "AVAV",
    "name": "에어로바이런먼트",
+   "nameEn": "AeroVironment Inc.",
    "galaxy": "space",
    "cluster": "드론",
    "sectorTicker": "ARKX",
@@ -1028,6 +1128,7 @@
   {
    "ticker": "ONDS",
    "name": "온다스",
+   "nameEn": "Ondas Inc.",
    "galaxy": "space",
    "cluster": "드론",
    "sectorTicker": "ARKX",
@@ -1037,6 +1138,7 @@
   {
    "ticker": "RCAT",
    "name": "레드 캣 홀딩스",
+   "nameEn": "Red Cat Holdings, Inc.",
    "galaxy": "space",
    "cluster": "드론",
    "sectorTicker": "ARKX",
@@ -1046,6 +1148,7 @@
   {
    "ticker": "RDW",
    "name": "레드와이어",
+   "nameEn": "Redwire Corp.",
    "galaxy": "space",
    "cluster": "위성·우주서비스",
    "sectorTicker": "ARKX",
@@ -1055,6 +1158,7 @@
   {
    "ticker": "ASTS",
    "name": "AST 스페이스모바일",
+   "nameEn": "AST SpaceMobile, Inc.",
    "galaxy": "space",
    "cluster": "위성·우주서비스",
    "sectorTicker": "ARKX",
@@ -1064,6 +1168,7 @@
   {
    "ticker": "UPS",
    "name": "유나이티드 파셀 서비스",
+   "nameEn": "United Parcel Service Inc.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -1073,6 +1178,7 @@
   {
    "ticker": "NEM",
    "name": "뉴몬트",
+   "nameEn": "NEWMONT Corp. /DE/",
    "galaxy": "materials",
    "cluster": "금 채굴",
    "sectorTicker": "XLB",
@@ -1082,6 +1188,7 @@
   {
    "ticker": "MCD",
    "name": "맥도날드",
+   "nameEn": "Mcdonalds Corp.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLY",
@@ -1091,6 +1198,7 @@
   {
    "ticker": "O",
    "name": "리얼티 인컴",
+   "nameEn": "Realty Income Corp.",
    "galaxy": "finance",
    "cluster": "리츠",
    "sectorTicker": "XLRE",
@@ -1100,6 +1208,7 @@
   {
    "ticker": "PEP",
    "name": "펩시코",
+   "nameEn": "Pepsico Inc.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLP",
@@ -1109,6 +1218,7 @@
   {
    "ticker": "MA",
    "name": "마스터카드",
+   "nameEn": "Mastercard Inc.",
    "galaxy": "finance",
    "cluster": "결제 네트워크",
    "sectorTicker": "XLF",
@@ -1118,6 +1228,7 @@
   {
    "ticker": "MS",
    "name": "모건스탠리",
+   "nameEn": "Morgan Stanley",
    "galaxy": "finance",
    "cluster": "은행·투자은행",
    "sectorTicker": "XLF",
@@ -1127,6 +1238,7 @@
   {
    "ticker": "NFLX",
    "name": "넷플릭스",
+   "nameEn": "Netflix Inc.",
    "galaxy": "consumer",
    "cluster": "플랫폼·미디어",
    "sectorTicker": "XLC",
@@ -1136,6 +1248,7 @@
   {
    "ticker": "CROX",
    "name": "크록스",
+   "nameEn": "Crocs, Inc.",
    "galaxy": "consumer",
    "cluster": "유통·소비",
    "sectorTicker": "XLY",
@@ -1145,6 +1258,7 @@
   {
    "ticker": "BAC",
    "name": "뱅크오브아메리카",
+   "nameEn": "Bank Of America Corp. /De/",
    "galaxy": "finance",
    "cluster": "은행·투자은행",
    "sectorTicker": "XLF",
@@ -1154,6 +1268,7 @@
   {
    "ticker": "UBER",
    "name": "우버",
+   "nameEn": "Uber Technologies, Inc.",
    "galaxy": "consumer",
    "cluster": "플랫폼·미디어",
    "sectorTicker": "XLY",
@@ -1163,6 +1278,7 @@
   {
    "ticker": "MNST",
    "name": "몬스터 베버리지",
+   "nameEn": "Monster Beverage Corp.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLP",
@@ -1172,6 +1288,7 @@
   {
    "ticker": "GS",
    "name": "골드만삭스",
+   "nameEn": "Goldman Sachs Group Inc.",
    "galaxy": "finance",
    "cluster": "은행·투자은행",
    "sectorTicker": "XLF",
@@ -1181,6 +1298,7 @@
   {
    "ticker": "COST",
    "name": "코스트코",
+   "nameEn": "Costco Wholesale Corp. /New",
    "galaxy": "consumer",
    "cluster": "유통·소비",
    "sectorTicker": "XLP",
@@ -1190,6 +1308,7 @@
   {
    "ticker": "STX",
    "name": "씨게이트",
+   "nameEn": "Seagate Technology Holdings plc",
    "galaxy": "semiconductor",
    "cluster": "메모리",
    "sectorTicker": "SMH",
@@ -1199,6 +1318,7 @@
   {
    "ticker": "AXP",
    "name": "아메리칸 익스프레스",
+   "nameEn": "American Express Co.",
    "galaxy": "finance",
    "cluster": "결제 네트워크",
    "sectorTicker": "XLF",
@@ -1208,6 +1328,7 @@
   {
    "ticker": "SBUX",
    "name": "스타벅스",
+   "nameEn": "Starbucks Corp.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLY",
@@ -1217,6 +1338,7 @@
   {
    "ticker": "V",
    "name": "비자",
+   "nameEn": "Visa Inc.",
    "galaxy": "finance",
    "cluster": "결제 네트워크",
    "sectorTicker": "XLF",
@@ -1226,6 +1348,7 @@
   {
    "ticker": "KO",
    "name": "코카콜라",
+   "nameEn": "Coca Cola Co.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLP",
@@ -1235,6 +1358,7 @@
   {
    "ticker": "AEM",
    "name": "애그니코 이글 마인스",
+   "nameEn": "Agnico Eagle Mines Ltd",
    "galaxy": "materials",
    "cluster": "금 채굴",
    "sectorTicker": "XLB",
@@ -1244,6 +1368,7 @@
   {
    "ticker": "B",
    "name": "배릭 마이닝",
+   "nameEn": "Barrick Mining Corp.",
    "galaxy": "materials",
    "cluster": "금 채굴",
    "sectorTicker": "XLB",
@@ -1253,6 +1378,7 @@
   {
    "ticker": "DE",
    "name": "디어",
+   "nameEn": "Deere & Co.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -1262,6 +1388,7 @@
   {
    "ticker": "MP",
    "name": "MP 머티리얼스",
+   "nameEn": "MP Materials Corp.. / DE",
    "galaxy": "materials",
    "cluster": "희토류·특수소재",
    "sectorTicker": "XLB",
@@ -1271,6 +1398,7 @@
   {
    "ticker": "HUBB",
    "name": "허벨",
+   "nameEn": "Hubbell Inc.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -1280,6 +1408,7 @@
   {
    "ticker": "CRS",
    "name": "카펜터 테크놀로지",
+   "nameEn": "Carpenter Technology Corp.",
    "galaxy": "materials",
    "cluster": "희토류·특수소재",
    "sectorTicker": "XLB",
@@ -1289,6 +1418,7 @@
   {
    "ticker": "BHP",
    "name": "BHP 그룹",
+   "nameEn": "BHP Group Ltd",
    "galaxy": "materials",
    "cluster": "구리·광산 채굴",
    "sectorTicker": "XLB",
@@ -1298,6 +1428,7 @@
   {
    "ticker": "XYL",
    "name": "자일럼",
+   "nameEn": "Xylem Inc.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -1307,6 +1438,7 @@
   {
    "ticker": "FCX",
    "name": "프리포트 맥모란",
+   "nameEn": "Freeport-Mcmoran Inc.",
    "galaxy": "materials",
    "cluster": "구리·광산 채굴",
    "sectorTicker": "XLB",
@@ -1316,6 +1448,7 @@
   {
    "ticker": "TXN",
    "name": "텍사스 인스트루먼트",
+   "nameEn": "Texas Instruments Inc.",
    "galaxy": "semiconductor",
    "cluster": "아날로그·전력반도체",
    "sectorTicker": "SMH",
@@ -1325,6 +1458,7 @@
   {
    "ticker": "ADI",
    "name": "아날로그 디바이스",
+   "nameEn": "Analog Devices Inc.",
    "galaxy": "semiconductor",
    "cluster": "아날로그·전력반도체",
    "sectorTicker": "SMH",
@@ -1334,6 +1468,7 @@
   {
    "ticker": "NXPI",
    "name": "NXP 반도체",
+   "nameEn": "NXP Semiconductors N.V.",
    "galaxy": "semiconductor",
    "cluster": "아날로그·전력반도체",
    "sectorTicker": "SMH",
@@ -1343,6 +1478,7 @@
   {
    "ticker": "ON",
    "name": "온세미",
+   "nameEn": "On Semiconductor Corp.",
    "galaxy": "semiconductor",
    "cluster": "아날로그·전력반도체",
    "sectorTicker": "SMH",
@@ -1352,6 +1488,7 @@
   {
    "ticker": "MCHP",
    "name": "마이크로칩 테크놀로지",
+   "nameEn": "Microchip Technology Inc.",
    "galaxy": "semiconductor",
    "cluster": "아날로그·전력반도체",
    "sectorTicker": "SMH",
@@ -1361,6 +1498,7 @@
   {
    "ticker": "MPWR",
    "name": "모놀리식 파워 시스템즈",
+   "nameEn": "Monolithic Power Systems, Inc.",
    "galaxy": "semiconductor",
    "cluster": "아날로그·전력반도체",
    "sectorTicker": "SMH",
@@ -1370,6 +1508,7 @@
   {
    "ticker": "AMAT",
    "name": "어플라이드 머티어리얼즈",
+   "nameEn": "Applied Materials Inc. /De",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -1379,6 +1518,7 @@
   {
    "ticker": "LRCX",
    "name": "램 리서치",
+   "nameEn": "Lam Research Corp.",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -1388,6 +1528,7 @@
   {
    "ticker": "KLAC",
    "name": "KLA",
+   "nameEn": "Kla Corp.",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -1397,6 +1538,7 @@
   {
    "ticker": "CDNS",
    "name": "케이던스 디자인 시스템즈",
+   "nameEn": "Cadence Design Systems Inc.",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -1406,6 +1548,7 @@
   {
    "ticker": "TER",
    "name": "테라다인",
+   "nameEn": "Teradyne, Inc.",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -1415,6 +1558,7 @@
   {
    "ticker": "ENTG",
    "name": "엔테그리스",
+   "nameEn": "Entegris Inc.",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -1424,6 +1568,7 @@
   {
    "ticker": "KEYS",
    "name": "키사이트 테크놀로지스",
+   "nameEn": "Keysight Technologies, Inc.",
    "galaxy": "semiconductor",
    "cluster": "파운드리·장비",
    "sectorTicker": "SMH",
@@ -1433,6 +1578,7 @@
   {
    "ticker": "ARM",
    "name": "Arm 홀딩스",
+   "nameEn": "Arm Holdings Plc /Uk",
    "galaxy": "semiconductor",
    "cluster": "CPU·모바일",
    "sectorTicker": "SMH",
@@ -1442,6 +1588,7 @@
   {
    "ticker": "WDC",
    "name": "웨스턴 디지털",
+   "nameEn": "Western Digital Corp.",
    "galaxy": "semiconductor",
    "cluster": "메모리",
    "sectorTicker": "SMH",
@@ -1451,6 +1598,7 @@
   {
    "ticker": "MTSI",
    "name": "MACOM 테크놀로지",
+   "nameEn": "MACOM Technology Solutions Holdings, Inc.",
    "galaxy": "semiconductor",
    "cluster": "광통신",
    "sectorTicker": "SMH",
@@ -1460,6 +1608,7 @@
   {
    "ticker": "LITE",
    "name": "루멘텀 홀딩스",
+   "nameEn": "Lumentum Holdings Inc.",
    "galaxy": "semiconductor",
    "cluster": "광통신",
    "sectorTicker": "SMH",
@@ -1469,6 +1618,7 @@
   {
    "ticker": "CIEN",
    "name": "시에나",
+   "nameEn": "Ciena Corp.",
    "galaxy": "semiconductor",
    "cluster": "광통신",
    "sectorTicker": "SMH",
@@ -1478,6 +1628,7 @@
   {
    "ticker": "CSCO",
    "name": "시스코 시스템즈",
+   "nameEn": "Cisco Systems, Inc.",
    "galaxy": "semiconductor",
    "cluster": "네트워크·연결",
    "sectorTicker": "SMH",
@@ -1487,6 +1638,7 @@
   {
    "ticker": "NOW",
    "name": "서비스나우",
+   "nameEn": "ServiceNow, Inc.",
    "galaxy": "ai",
    "cluster": "클라우드",
    "sectorTicker": "AIQ",
@@ -1496,6 +1648,7 @@
   {
    "ticker": "SNOW",
    "name": "스노우플레이크",
+   "nameEn": "Snowflake Inc.",
    "galaxy": "ai",
    "cluster": "클라우드",
    "sectorTicker": "AIQ",
@@ -1505,6 +1658,7 @@
   {
    "ticker": "DDOG",
    "name": "데이터독",
+   "nameEn": "Datadog, Inc.",
    "galaxy": "ai",
    "cluster": "클라우드",
    "sectorTicker": "AIQ",
@@ -1514,6 +1668,7 @@
   {
    "ticker": "MDB",
    "name": "몽고DB",
+   "nameEn": "MongoDB, Inc.",
    "galaxy": "ai",
    "cluster": "클라우드",
    "sectorTicker": "AIQ",
@@ -1523,6 +1678,7 @@
   {
    "ticker": "NET",
    "name": "클라우드플레어",
+   "nameEn": "Cloudflare, Inc.",
    "galaxy": "ai",
    "cluster": "클라우드",
    "sectorTicker": "AIQ",
@@ -1532,6 +1688,7 @@
   {
    "ticker": "TEAM",
    "name": "아틀라시안",
+   "nameEn": "Atlassian Corp.",
    "galaxy": "ai",
    "cluster": "클라우드",
    "sectorTicker": "AIQ",
@@ -1541,6 +1698,7 @@
   {
    "ticker": "WDAY",
    "name": "워크데이",
+   "nameEn": "Workday, Inc.",
    "galaxy": "ai",
    "cluster": "클라우드",
    "sectorTicker": "AIQ",
@@ -1550,6 +1708,7 @@
   {
    "ticker": "INTU",
    "name": "인튜이트",
+   "nameEn": "Intuit Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -1559,6 +1718,7 @@
   {
    "ticker": "ADBE",
    "name": "어도비",
+   "nameEn": "Adobe Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -1568,6 +1728,7 @@
   {
    "ticker": "ADSK",
    "name": "오토데스크",
+   "nameEn": "Autodesk, Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -1577,6 +1738,7 @@
   {
    "ticker": "ACN",
    "name": "액센츄어",
+   "nameEn": "Accenture plc",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -1586,6 +1748,7 @@
   {
    "ticker": "TTD",
    "name": "트레이드 데스크",
+   "nameEn": "Trade Desk, Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -1595,6 +1758,7 @@
   {
    "ticker": "DUOL",
    "name": "듀오링고",
+   "nameEn": "Duolingo, Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -1604,6 +1768,7 @@
   {
    "ticker": "U",
    "name": "유니티 소프트웨어",
+   "nameEn": "Unity Software Inc.",
    "galaxy": "ai",
    "cluster": "AI 소프트웨어·SaaS",
    "sectorTicker": "AIQ",
@@ -1613,6 +1778,7 @@
   {
    "ticker": "RBLX",
    "name": "로블록스",
+   "nameEn": "Roblox Corp.",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -1622,6 +1788,7 @@
   {
    "ticker": "RDDT",
    "name": "레딧",
+   "nameEn": "Reddit, Inc.",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -1631,6 +1798,7 @@
   {
    "ticker": "MELI",
    "name": "메르카도리브레",
+   "nameEn": "Mercadolibre Inc.",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -1640,6 +1808,7 @@
   {
    "ticker": "SE",
    "name": "씨 리미티드",
+   "nameEn": "Sea Ltd",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -1649,6 +1818,7 @@
   {
    "ticker": "PDD",
    "name": "PDD 홀딩스",
+   "nameEn": "PDD Holdings Inc.",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -1658,6 +1828,7 @@
   {
    "ticker": "EBAY",
    "name": "이베이",
+   "nameEn": "Ebay Inc.",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -1667,6 +1838,7 @@
   {
    "ticker": "DASH",
    "name": "도어대시",
+   "nameEn": "DoorDash, Inc.",
    "galaxy": "ai",
    "cluster": "플랫폼·커머스",
    "sectorTicker": "AIQ",
@@ -1676,6 +1848,7 @@
   {
    "ticker": "DELL",
    "name": "델 테크놀로지스",
+   "nameEn": "Dell Technologies Inc.",
    "galaxy": "ai",
    "cluster": "AI 인프라",
    "sectorTicker": "AIQ",
@@ -1685,6 +1858,7 @@
   {
    "ticker": "HPE",
    "name": "휴렛팩커드 엔터프라이즈",
+   "nameEn": "Hewlett Packard Enterprise Co.",
    "galaxy": "ai",
    "cluster": "AI 인프라",
    "sectorTicker": "AIQ",
@@ -1694,6 +1868,7 @@
   {
    "ticker": "ZS",
    "name": "지스케일러",
+   "nameEn": "Zscaler, Inc.",
    "galaxy": "ai",
    "cluster": "사이버보안",
    "sectorTicker": "CIBR",
@@ -1703,6 +1878,7 @@
   {
    "ticker": "OKTA",
    "name": "옥타",
+   "nameEn": "Okta, Inc.",
    "galaxy": "ai",
    "cluster": "사이버보안",
    "sectorTicker": "CIBR",
@@ -1712,6 +1888,7 @@
   {
    "ticker": "CHKP",
    "name": "체크포인트 소프트웨어",
+   "nameEn": "Check Point Software Technologies Ltd",
    "galaxy": "ai",
    "cluster": "사이버보안",
    "sectorTicker": "CIBR",
@@ -1721,6 +1898,7 @@
   {
    "ticker": "NOC",
    "name": "노스롭 그루먼",
+   "nameEn": "Northrop Grumman Corp. /De/",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1730,6 +1908,7 @@
   {
    "ticker": "GD",
    "name": "제너럴 다이내믹스",
+   "nameEn": "General Dynamics Corp.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1739,6 +1918,7 @@
   {
    "ticker": "HWM",
    "name": "하우메트 에어로스페이스",
+   "nameEn": "Howmet Aerospace Inc.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1748,6 +1928,7 @@
   {
    "ticker": "TDG",
    "name": "트랜스다임 그룹",
+   "nameEn": "TransDigm Group INC",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1757,6 +1938,7 @@
   {
    "ticker": "HEI",
    "name": "헤이코",
+   "nameEn": "Heico Corp.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1766,6 +1948,7 @@
   {
    "ticker": "LHX",
    "name": "L3해리스 테크놀로지스",
+   "nameEn": "L3Harris Technologies, Inc.. /De/",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1775,6 +1958,7 @@
   {
    "ticker": "HII",
    "name": "헌팅턴 잉걸스 인더스트리스",
+   "nameEn": "Huntington Ingalls Industries, Inc.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1784,6 +1968,7 @@
   {
    "ticker": "TXT",
    "name": "텍스트론",
+   "nameEn": "Textron Inc.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1793,6 +1978,7 @@
   {
    "ticker": "CW",
    "name": "커티스라이트",
+   "nameEn": "Curtiss Wright Corp.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1802,6 +1988,7 @@
   {
    "ticker": "DRS",
    "name": "레오나르도 DRS",
+   "nameEn": "Leonardo DRS, Inc.",
    "galaxy": "space",
    "cluster": "방산·항공",
    "sectorTicker": "ARKX",
@@ -1811,6 +1998,7 @@
   {
    "ticker": "KTOS",
    "name": "크라토스 디펜스",
+   "nameEn": "Kratos Defense & Security Solutions, Inc.",
    "galaxy": "space",
    "cluster": "드론",
    "sectorTicker": "ARKX",
@@ -1820,6 +2008,7 @@
   {
    "ticker": "PL",
    "name": "플래닛 랩스",
+   "nameEn": "Planet Labs PBC",
    "galaxy": "space",
    "cluster": "위성·우주서비스",
    "sectorTicker": "ARKX",
@@ -1829,6 +2018,7 @@
   {
    "ticker": "GSAT",
    "name": "글로벌스타",
+   "nameEn": "Globalstar, Inc.",
    "galaxy": "space",
    "cluster": "위성·우주서비스",
    "sectorTicker": "ARKX",
@@ -1838,6 +2028,7 @@
   {
    "ticker": "LUNR",
    "name": "인튜이티브 머신스",
+   "nameEn": "Intuitive Machines, Inc.",
    "galaxy": "space",
    "cluster": "우주발사",
    "sectorTicker": "ARKX",
@@ -1847,6 +2038,7 @@
   {
    "ticker": "DUK",
    "name": "듀크 에너지",
+   "nameEn": "Duke Energy CORP",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1856,6 +2048,7 @@
   {
    "ticker": "SO",
    "name": "서던 컴퍼니",
+   "nameEn": "Southern Co.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1865,6 +2058,7 @@
   {
    "ticker": "D",
    "name": "도미니언 에너지",
+   "nameEn": "Dominion Energy, Inc.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1874,6 +2068,7 @@
   {
    "ticker": "EXC",
    "name": "엑셀론",
+   "nameEn": "Exelon Corp.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1883,6 +2078,7 @@
   {
    "ticker": "XEL",
    "name": "엑셀 에너지",
+   "nameEn": "Xcel Energy Inc.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1892,6 +2088,7 @@
   {
    "ticker": "NRG",
    "name": "NRG 에너지",
+   "nameEn": "Nrg Energy, Inc.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1901,6 +2098,7 @@
   {
    "ticker": "TLN",
    "name": "탈렌 에너지",
+   "nameEn": "Talen Energy Corp.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1910,6 +2108,7 @@
   {
    "ticker": "SMR",
    "name": "뉴스케일 파워",
+   "nameEn": "NUSCALE POWER Corp.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1919,6 +2118,7 @@
   {
    "ticker": "LEU",
    "name": "센트러스 에너지",
+   "nameEn": "Centrus Energy Corp.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1928,6 +2128,7 @@
   {
    "ticker": "BWXT",
    "name": "BWX 테크놀로지스",
+   "nameEn": "BWX Technologies, Inc.",
    "galaxy": "power",
    "cluster": "전력·원자력",
    "sectorTicker": "XLU",
@@ -1937,6 +2138,7 @@
   {
    "ticker": "ENPH",
    "name": "인페이즈 에너지",
+   "nameEn": "Enphase Energy, Inc.",
    "galaxy": "power",
    "cluster": "재생에너지",
    "sectorTicker": "XLU",
@@ -1946,6 +2148,7 @@
   {
    "ticker": "SEDG",
    "name": "솔라엣지 테크놀로지스",
+   "nameEn": "Solaredge Technologies, Inc.",
    "galaxy": "power",
    "cluster": "재생에너지",
    "sectorTicker": "XLU",
@@ -1955,6 +2158,7 @@
   {
    "ticker": "CWEN",
    "name": "클리어웨이 에너지",
+   "nameEn": "Clearway Energy, Inc.",
    "galaxy": "power",
    "cluster": "재생에너지",
    "sectorTicker": "XLU",
@@ -1964,6 +2168,7 @@
   {
    "ticker": "PWR",
    "name": "콴타 서비스",
+   "nameEn": "Quanta Services, Inc.",
    "galaxy": "power",
    "cluster": "ESS·전력기기",
    "sectorTicker": "XLU",
@@ -1973,6 +2178,7 @@
   {
    "ticker": "GNRC",
    "name": "제너랙 홀딩스",
+   "nameEn": "Generac Holdings Inc.",
    "galaxy": "power",
    "cluster": "ESS·전력기기",
    "sectorTicker": "XLU",
@@ -1982,6 +2188,7 @@
   {
    "ticker": "XOM",
    "name": "엑슨모빌",
+   "nameEn": "ExxonMobil Holdings Corp.",
    "galaxy": "power",
    "cluster": "석유·가스",
    "sectorTicker": "XLE",
@@ -1991,6 +2198,7 @@
   {
    "ticker": "COP",
    "name": "코노코필립스",
+   "nameEn": "Conocophillips",
    "galaxy": "power",
    "cluster": "석유·가스",
    "sectorTicker": "XLE",
@@ -2000,6 +2208,7 @@
   {
    "ticker": "SLB",
    "name": "SLB",
+   "nameEn": "Slb Limited/Nv",
    "galaxy": "power",
    "cluster": "석유·가스",
    "sectorTicker": "XLE",
@@ -2009,6 +2218,7 @@
   {
    "ticker": "WMB",
    "name": "윌리엄스 컴퍼니스",
+   "nameEn": "Williams Companies, Inc.",
    "galaxy": "power",
    "cluster": "석유·가스",
    "sectorTicker": "XLE",
@@ -2018,6 +2228,7 @@
   {
    "ticker": "LNG",
    "name": "셰니에르 에너지",
+   "nameEn": "Cheniere Energy, Inc.",
    "galaxy": "power",
    "cluster": "석유·가스",
    "sectorTicker": "XLE",
@@ -2027,6 +2238,7 @@
   {
    "ticker": "ABBV",
    "name": "애브비",
+   "nameEn": "AbbVie Inc.",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2036,6 +2248,7 @@
   {
    "ticker": "MRK",
    "name": "머크",
+   "nameEn": "Merck & Co.., Inc.",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2045,6 +2258,7 @@
   {
    "ticker": "AMGN",
    "name": "암젠",
+   "nameEn": "Amgen Inc.",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2054,6 +2268,7 @@
   {
    "ticker": "GILD",
    "name": "길리어드 사이언스",
+   "nameEn": "Gilead Sciences, Inc.",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2063,6 +2278,7 @@
   {
    "ticker": "BMY",
    "name": "브리스톨 마이어스 스큅",
+   "nameEn": "Bristol Myers Squibb Co.",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2072,6 +2288,7 @@
   {
    "ticker": "AZN",
    "name": "아스트라제네카",
+   "nameEn": "Astrazeneca Plc",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2081,6 +2298,7 @@
   {
    "ticker": "VRTX",
    "name": "버텍스 파마슈티컬스",
+   "nameEn": "Vertex Pharmaceuticals Inc. / Ma",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2090,6 +2308,7 @@
   {
    "ticker": "REGN",
    "name": "리제네론 파마슈티컬스",
+   "nameEn": "Regeneron Pharmaceuticals, Inc.",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2099,6 +2318,7 @@
   {
    "ticker": "BIIB",
    "name": "바이오젠",
+   "nameEn": "Biogen Inc.",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2108,6 +2328,7 @@
   {
    "ticker": "ALNY",
    "name": "앨나이램 파마슈티컬스",
+   "nameEn": "Alnylam Pharmaceuticals, Inc.",
    "galaxy": "bio",
    "cluster": "대형 제약",
    "sectorTicker": "IBB",
@@ -2117,6 +2338,7 @@
   {
    "ticker": "VKTX",
    "name": "바이킹 테라퓨틱스",
+   "nameEn": "Viking Therapeutics, Inc.",
    "galaxy": "bio",
    "cluster": "비만·당뇨",
    "sectorTicker": "IBB",
@@ -2126,6 +2348,7 @@
   {
    "ticker": "HIMS",
    "name": "힘스 앤 허스 헬스",
+   "nameEn": "Hims & Hers Health, Inc.",
    "galaxy": "bio",
    "cluster": "비만·당뇨",
    "sectorTicker": "IBB",
@@ -2135,6 +2358,7 @@
   {
    "ticker": "BNTX",
    "name": "바이오엔텍",
+   "nameEn": "BioNTech SE",
    "galaxy": "bio",
    "cluster": "유전자·mRNA",
    "sectorTicker": "IBB",
@@ -2144,6 +2368,7 @@
   {
    "ticker": "SRPT",
    "name": "사렙타 테라퓨틱스",
+   "nameEn": "Sarepta Therapeutics, Inc.",
    "galaxy": "bio",
    "cluster": "유전자·mRNA",
    "sectorTicker": "IBB",
@@ -2153,6 +2378,7 @@
   {
    "ticker": "ABT",
    "name": "애보트 래버러토리스",
+   "nameEn": "Abbott Laboratories",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -2162,6 +2388,7 @@
   {
    "ticker": "MDT",
    "name": "메드트로닉",
+   "nameEn": "Medtronic plc",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -2171,6 +2398,7 @@
   {
    "ticker": "SYK",
    "name": "스트라이커",
+   "nameEn": "Stryker Corp.",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -2180,6 +2408,7 @@
   {
    "ticker": "BSX",
    "name": "보스턴 사이언티픽",
+   "nameEn": "Boston Scientific Corp.",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -2189,6 +2418,7 @@
   {
    "ticker": "EW",
    "name": "에드워즈 라이프사이언시스",
+   "nameEn": "Edwards Lifesciences Corp.",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -2198,6 +2428,7 @@
   {
    "ticker": "DXCM",
    "name": "덱스컴",
+   "nameEn": "Dexcom Inc.",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -2207,6 +2438,7 @@
   {
    "ticker": "PODD",
    "name": "인슐렛",
+   "nameEn": "Insulet Corp.",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -2216,6 +2448,7 @@
   {
    "ticker": "A",
    "name": "애질런트 테크놀로지스",
+   "nameEn": "Agilent Technologies, Inc.",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -2225,6 +2458,7 @@
   {
    "ticker": "ILMN",
    "name": "일루미나",
+   "nameEn": "Illumina, Inc.",
    "galaxy": "bio",
    "cluster": "의료기기·도구",
    "sectorTicker": "IBB",
@@ -2234,6 +2468,7 @@
   {
    "ticker": "ELV",
    "name": "엘리밴스 헬스",
+   "nameEn": "Elevance Health, Inc.",
    "galaxy": "bio",
    "cluster": "건강보험",
    "sectorTicker": "IBB",
@@ -2243,6 +2478,7 @@
   {
    "ticker": "CI",
    "name": "시그나 그룹",
+   "nameEn": "Cigna Group",
    "galaxy": "bio",
    "cluster": "건강보험",
    "sectorTicker": "IBB",
@@ -2252,6 +2488,7 @@
   {
    "ticker": "HUM",
    "name": "휴마나",
+   "nameEn": "Humana Inc.",
    "galaxy": "bio",
    "cluster": "건강보험",
    "sectorTicker": "IBB",
@@ -2261,6 +2498,7 @@
   {
    "ticker": "CVS",
    "name": "CVS 헬스",
+   "nameEn": "CVS HEALTH Corp.",
    "galaxy": "bio",
    "cluster": "건강보험",
    "sectorTicker": "IBB",
@@ -2270,6 +2508,7 @@
   {
    "ticker": "JPM",
    "name": "JP모건 체이스",
+   "nameEn": "Jpmorgan Chase & Co.",
    "galaxy": "finance",
    "cluster": "은행·투자은행",
    "sectorTicker": "XLF",
@@ -2279,6 +2518,7 @@
   {
    "ticker": "WFC",
    "name": "웰스파고",
+   "nameEn": "Wells Fargo & Company/Mn",
    "galaxy": "finance",
    "cluster": "은행·투자은행",
    "sectorTicker": "XLF",
@@ -2288,6 +2528,7 @@
   {
    "ticker": "C",
    "name": "씨티그룹",
+   "nameEn": "Citigroup Inc.",
    "galaxy": "finance",
    "cluster": "은행·투자은행",
    "sectorTicker": "XLF",
@@ -2297,6 +2538,7 @@
   {
    "ticker": "USB",
    "name": "US 뱅코프",
+   "nameEn": "Us Bancorp \\De\\",
    "galaxy": "finance",
    "cluster": "은행·투자은행",
    "sectorTicker": "XLF",
@@ -2306,6 +2548,7 @@
   {
    "ticker": "SCHW",
    "name": "찰스 슈왑",
+   "nameEn": "Schwab Charles Corp.",
    "galaxy": "finance",
    "cluster": "은행·투자은행",
    "sectorTicker": "XLF",
@@ -2315,6 +2558,7 @@
   {
    "ticker": "COF",
    "name": "캐피털 원 파이낸셜",
+   "nameEn": "Capital One Financial Corp.",
    "galaxy": "finance",
    "cluster": "은행·투자은행",
    "sectorTicker": "XLF",
@@ -2324,6 +2568,7 @@
   {
    "ticker": "BRK-B",
    "name": "버크셔 해서웨이",
+   "nameEn": "Berkshire Hathaway Inc.",
    "galaxy": "finance",
    "cluster": "보험·자산운용",
    "sectorTicker": "XLF",
@@ -2333,6 +2578,7 @@
   {
    "ticker": "BLK",
    "name": "블랙록",
+   "nameEn": "BlackRock, Inc.",
    "galaxy": "finance",
    "cluster": "보험·자산운용",
    "sectorTicker": "XLF",
@@ -2342,6 +2588,7 @@
   {
    "ticker": "BX",
    "name": "블랙스톤",
+   "nameEn": "Blackstone Inc.",
    "galaxy": "finance",
    "cluster": "보험·자산운용",
    "sectorTicker": "XLF",
@@ -2351,6 +2598,7 @@
   {
    "ticker": "KKR",
    "name": "KKR",
+   "nameEn": "KKR & Co.. Inc.",
    "galaxy": "finance",
    "cluster": "보험·자산운용",
    "sectorTicker": "XLF",
@@ -2360,6 +2608,7 @@
   {
    "ticker": "APO",
    "name": "아폴로 글로벌 매니지먼트",
+   "nameEn": "Apollo Global Management, Inc.",
    "galaxy": "finance",
    "cluster": "보험·자산운용",
    "sectorTicker": "XLF",
@@ -2369,6 +2618,7 @@
   {
    "ticker": "TRV",
    "name": "트래블러스 컴퍼니스",
+   "nameEn": "Travelers Companies, Inc.",
    "galaxy": "finance",
    "cluster": "보험·자산운용",
    "sectorTicker": "XLF",
@@ -2378,6 +2628,7 @@
   {
    "ticker": "CB",
    "name": "처브",
+   "nameEn": "Chubb Ltd",
    "galaxy": "finance",
    "cluster": "보험·자산운용",
    "sectorTicker": "XLF",
@@ -2387,6 +2638,7 @@
   {
    "ticker": "PGR",
    "name": "프로그레시브",
+   "nameEn": "Progressive Corp./Oh/",
    "galaxy": "finance",
    "cluster": "보험·자산운용",
    "sectorTicker": "XLF",
@@ -2396,6 +2648,7 @@
   {
    "ticker": "SPGI",
    "name": "S&P 글로벌",
+   "nameEn": "S&P Global Inc.",
    "galaxy": "finance",
    "cluster": "거래소·금융데이터",
    "sectorTicker": "XLF",
@@ -2405,6 +2658,7 @@
   {
    "ticker": "MCO",
    "name": "무디스",
+   "nameEn": "Moodys Corp. /De/",
    "galaxy": "finance",
    "cluster": "거래소·금융데이터",
    "sectorTicker": "XLF",
@@ -2414,6 +2668,7 @@
   {
    "ticker": "CME",
    "name": "CME 그룹",
+   "nameEn": "Cme Group Inc.",
    "galaxy": "finance",
    "cluster": "거래소·금융데이터",
    "sectorTicker": "XLF",
@@ -2423,6 +2678,7 @@
   {
    "ticker": "ICE",
    "name": "인터컨티넨털 익스체인지",
+   "nameEn": "Intercontinental Exchange, Inc.",
    "galaxy": "finance",
    "cluster": "거래소·금융데이터",
    "sectorTicker": "XLF",
@@ -2432,6 +2688,7 @@
   {
    "ticker": "NDAQ",
    "name": "나스닥",
+   "nameEn": "Nasdaq, Inc.",
    "galaxy": "finance",
    "cluster": "거래소·금융데이터",
    "sectorTicker": "XLF",
@@ -2441,6 +2698,7 @@
   {
    "ticker": "IBKR",
    "name": "인터랙티브 브로커스",
+   "nameEn": "Interactive Brokers Group, Inc.",
    "galaxy": "finance",
    "cluster": "거래소·금융데이터",
    "sectorTicker": "XLF",
@@ -2450,6 +2708,7 @@
   {
    "ticker": "PYPL",
    "name": "페이팔 홀딩스",
+   "nameEn": "PayPal Holdings, Inc.",
    "galaxy": "finance",
    "cluster": "결제 네트워크",
    "sectorTicker": "XLF",
@@ -2459,6 +2718,7 @@
   {
    "ticker": "FISV",
    "name": "피서브",
+   "nameEn": "Fiserv Inc.",
    "galaxy": "finance",
    "cluster": "결제 네트워크",
    "sectorTicker": "XLF",
@@ -2468,6 +2728,7 @@
   {
    "ticker": "XYZ",
    "name": "블록",
+   "nameEn": "Block, Inc.",
    "galaxy": "finance",
    "cluster": "결제 네트워크",
    "sectorTicker": "XLF",
@@ -2477,6 +2738,7 @@
   {
    "ticker": "AFRM",
    "name": "어펌 홀딩스",
+   "nameEn": "Affirm Holdings, Inc.",
    "galaxy": "finance",
    "cluster": "결제 네트워크",
    "sectorTicker": "XLF",
@@ -2486,6 +2748,7 @@
   {
    "ticker": "AMT",
    "name": "아메리칸 타워",
+   "nameEn": "American Tower Corp. /Ma/",
    "galaxy": "finance",
    "cluster": "리츠",
    "sectorTicker": "XLRE",
@@ -2495,6 +2758,7 @@
   {
    "ticker": "PLD",
    "name": "프롤로지스",
+   "nameEn": "Prologis, Inc.",
    "galaxy": "finance",
    "cluster": "리츠",
    "sectorTicker": "XLRE",
@@ -2504,6 +2768,7 @@
   {
    "ticker": "EQIX",
    "name": "에퀴닉스",
+   "nameEn": "Equinix Inc.",
    "galaxy": "finance",
    "cluster": "리츠",
    "sectorTicker": "XLRE",
@@ -2513,6 +2778,7 @@
   {
    "ticker": "CLSK",
    "name": "클린스파크",
+   "nameEn": "Cleanspark, Inc.",
    "galaxy": "finance",
    "cluster": "코인 채굴",
    "sectorTicker": "BLOK",
@@ -2522,6 +2788,7 @@
   {
    "ticker": "RIOT",
    "name": "라이엇 플랫폼스",
+   "nameEn": "Riot Platforms, Inc.",
    "galaxy": "finance",
    "cluster": "코인 채굴",
    "sectorTicker": "BLOK",
@@ -2531,6 +2798,7 @@
   {
    "ticker": "GM",
    "name": "제너럴 모터스",
+   "nameEn": "General Motors Co.",
    "galaxy": "consumer",
    "cluster": "자동차·EV",
    "sectorTicker": "XLY",
@@ -2540,6 +2808,7 @@
   {
    "ticker": "F",
    "name": "포드 모터",
+   "nameEn": "Ford Motor Co.",
    "galaxy": "consumer",
    "cluster": "자동차·EV",
    "sectorTicker": "XLY",
@@ -2549,6 +2818,7 @@
   {
    "ticker": "RIVN",
    "name": "리비안 오토모티브",
+   "nameEn": "Rivian Automotive, Inc.. / DE",
    "galaxy": "consumer",
    "cluster": "자동차·EV",
    "sectorTicker": "XLY",
@@ -2558,6 +2828,7 @@
   {
    "ticker": "NIO",
    "name": "니오",
+   "nameEn": "NIO Inc.",
    "galaxy": "consumer",
    "cluster": "자동차·EV",
    "sectorTicker": "XLY",
@@ -2567,6 +2838,7 @@
   {
    "ticker": "AZO",
    "name": "오토존",
+   "nameEn": "Autozone Inc.",
    "galaxy": "consumer",
    "cluster": "자동차·EV",
    "sectorTicker": "XLY",
@@ -2576,6 +2848,7 @@
   {
    "ticker": "CAT",
    "name": "캐터필러",
+   "nameEn": "Caterpillar Inc.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2585,6 +2858,7 @@
   {
    "ticker": "HON",
    "name": "허니웰 인터내셔널",
+   "nameEn": "Honeywell International Inc.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2594,6 +2868,7 @@
   {
    "ticker": "MMM",
    "name": "3M",
+   "nameEn": "3M Co.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2603,6 +2878,7 @@
   {
    "ticker": "EMR",
    "name": "에머슨 일렉트릭",
+   "nameEn": "Emerson Electric Co.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2612,6 +2888,7 @@
   {
    "ticker": "CMI",
    "name": "커민스",
+   "nameEn": "Cummins Inc.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2621,6 +2898,7 @@
   {
    "ticker": "FDX",
    "name": "페덱스",
+   "nameEn": "Fedex Corp.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2630,6 +2908,7 @@
   {
    "ticker": "CSX",
    "name": "CSX",
+   "nameEn": "Csx Corp.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2639,6 +2918,7 @@
   {
    "ticker": "UNP",
    "name": "유니언 퍼시픽",
+   "nameEn": "Union Pacific Corp.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2648,6 +2928,7 @@
   {
    "ticker": "WM",
    "name": "웨이스트 매니지먼트",
+   "nameEn": "Waste Management Inc.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2657,6 +2938,7 @@
   {
    "ticker": "FAST",
    "name": "패스널",
+   "nameEn": "Fastenal Co.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2666,6 +2948,7 @@
   {
    "ticker": "CTAS",
    "name": "신타스",
+   "nameEn": "Cintas Corp.",
    "galaxy": "consumer",
    "cluster": "산업재·물류",
    "sectorTicker": "XLI",
@@ -2675,6 +2958,7 @@
   {
    "ticker": "HD",
    "name": "홈디포",
+   "nameEn": "Home Depot, Inc.",
    "galaxy": "consumer",
    "cluster": "유통·소비",
    "sectorTicker": "XLY",
@@ -2684,6 +2968,7 @@
   {
    "ticker": "LOW",
    "name": "로우스 컴퍼니스",
+   "nameEn": "Lowes Companies Inc.",
    "galaxy": "consumer",
    "cluster": "유통·소비",
    "sectorTicker": "XLY",
@@ -2693,6 +2978,7 @@
   {
    "ticker": "TGT",
    "name": "타겟",
+   "nameEn": "Target Corp.",
    "galaxy": "consumer",
    "cluster": "유통·소비",
    "sectorTicker": "XLY",
@@ -2702,6 +2988,7 @@
   {
    "ticker": "TJX",
    "name": "TJX 컴퍼니스",
+   "nameEn": "Tjx Companies Inc. /De/",
    "galaxy": "consumer",
    "cluster": "유통·소비",
    "sectorTicker": "XLY",
@@ -2711,6 +2998,7 @@
   {
    "ticker": "LULU",
    "name": "룰루레몬 애틀레티카",
+   "nameEn": "lululemon athletica inc.",
    "galaxy": "consumer",
    "cluster": "유통·소비",
    "sectorTicker": "XLY",
@@ -2720,6 +3008,7 @@
   {
    "ticker": "NKE",
    "name": "나이키",
+   "nameEn": "NIKE, Inc.",
    "galaxy": "consumer",
    "cluster": "유통·소비",
    "sectorTicker": "XLY",
@@ -2729,6 +3018,7 @@
   {
    "ticker": "WMT",
    "name": "월마트",
+   "nameEn": "Walmart Inc.",
    "galaxy": "consumer",
    "cluster": "유통·소비",
    "sectorTicker": "XLP",
@@ -2738,6 +3028,7 @@
   {
    "ticker": "PG",
    "name": "프록터 앤 갬블",
+   "nameEn": "PROCTER & GAMBLE Co.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLP",
@@ -2747,6 +3038,7 @@
   {
    "ticker": "MDLZ",
    "name": "몬델리즈 인터내셔널",
+   "nameEn": "Mondelez International, Inc.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLP",
@@ -2756,6 +3048,7 @@
   {
    "ticker": "MO",
    "name": "알트리아 그룹",
+   "nameEn": "Altria Group, Inc.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLP",
@@ -2765,6 +3058,7 @@
   {
    "ticker": "PM",
    "name": "필립모리스 인터내셔널",
+   "nameEn": "Philip Morris International Inc.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLP",
@@ -2774,6 +3068,7 @@
   {
    "ticker": "CMG",
    "name": "치폴레 멕시칸 그릴",
+   "nameEn": "Chipotle Mexican Grill Inc.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLY",
@@ -2783,6 +3078,7 @@
   {
    "ticker": "DPZ",
    "name": "도미노피자",
+   "nameEn": "Dominos Pizza Inc.",
    "galaxy": "consumer",
    "cluster": "음식·음료",
    "sectorTicker": "XLY",
@@ -2792,6 +3088,7 @@
   {
    "ticker": "DIS",
    "name": "월트 디즈니",
+   "nameEn": "Walt Disney Co.",
    "galaxy": "consumer",
    "cluster": "플랫폼·미디어",
    "sectorTicker": "XLC",
@@ -2801,6 +3098,7 @@
   {
    "ticker": "CMCSA",
    "name": "컴캐스트",
+   "nameEn": "Comcast Corp.",
    "galaxy": "consumer",
    "cluster": "플랫폼·미디어",
    "sectorTicker": "XLC",
@@ -2810,6 +3108,7 @@
   {
    "ticker": "T",
    "name": "AT&T",
+   "nameEn": "At&T Inc.",
    "galaxy": "consumer",
    "cluster": "플랫폼·미디어",
    "sectorTicker": "XLC",
@@ -2819,6 +3118,7 @@
   {
    "ticker": "VZ",
    "name": "버라이즌 커뮤니케이션스",
+   "nameEn": "Verizon Communications Inc.",
    "galaxy": "consumer",
    "cluster": "플랫폼·미디어",
    "sectorTicker": "XLC",
@@ -2828,6 +3128,7 @@
   {
    "ticker": "TMUS",
    "name": "티모바일 US",
+   "nameEn": "T-Mobile US, Inc.",
    "galaxy": "consumer",
    "cluster": "플랫폼·미디어",
    "sectorTicker": "XLC",
@@ -2837,6 +3138,7 @@
   {
    "ticker": "ABNB",
    "name": "에어비앤비",
+   "nameEn": "Airbnb, Inc.",
    "galaxy": "consumer",
    "cluster": "여행·레저",
    "sectorTicker": "XLY",
@@ -2846,6 +3148,7 @@
   {
    "ticker": "BKNG",
    "name": "부킹 홀딩스",
+   "nameEn": "Booking Holdings Inc.",
    "galaxy": "consumer",
    "cluster": "여행·레저",
    "sectorTicker": "XLY",
@@ -2855,6 +3158,7 @@
   {
    "ticker": "MAR",
    "name": "메리어트 인터내셔널",
+   "nameEn": "Marriott International Inc. /Md/",
    "galaxy": "consumer",
    "cluster": "여행·레저",
    "sectorTicker": "XLY",
@@ -2864,6 +3168,7 @@
   {
    "ticker": "RCL",
    "name": "로열 캐리비언 그룹",
+   "nameEn": "Royal Caribbean Cruises Ltd",
    "galaxy": "consumer",
    "cluster": "여행·레저",
    "sectorTicker": "XLY",
@@ -2873,6 +3178,7 @@
   {
    "ticker": "DAL",
    "name": "델타항공",
+   "nameEn": "Delta Air Lines, Inc.",
    "galaxy": "consumer",
    "cluster": "여행·레저",
    "sectorTicker": "XLY",
@@ -2882,6 +3188,7 @@
   {
    "ticker": "DHI",
    "name": "D.R. 호튼",
+   "nameEn": "Horton D R Inc. /De/",
    "galaxy": "consumer",
    "cluster": "주택·건설",
    "sectorTicker": "XLY",
@@ -2891,6 +3198,7 @@
   {
    "ticker": "LEN",
    "name": "레나",
+   "nameEn": "Lennar Corp. /New/",
    "galaxy": "consumer",
    "cluster": "주택·건설",
    "sectorTicker": "XLY",
@@ -2900,6 +3208,7 @@
   {
    "ticker": "SHW",
    "name": "셔윈 윌리엄스",
+   "nameEn": "Sherwin Williams Co.",
    "galaxy": "consumer",
    "cluster": "주택·건설",
    "sectorTicker": "XLI",
@@ -2909,6 +3218,7 @@
   {
    "ticker": "TT",
    "name": "트레인 테크놀로지스",
+   "nameEn": "Trane Technologies plc",
    "galaxy": "consumer",
    "cluster": "주택·건설",
    "sectorTicker": "XLI",
@@ -2918,6 +3228,7 @@
   {
    "ticker": "CARR",
    "name": "캐리어 글로벌",
+   "nameEn": "CARRIER GLOBAL Corp.",
    "galaxy": "consumer",
    "cluster": "주택·건설",
    "sectorTicker": "XLI",
@@ -2927,6 +3238,7 @@
   {
    "ticker": "WPM",
    "name": "휘튼 프레셔스 메탈스",
+   "nameEn": "Wheaton Precious Metals Corp.",
    "galaxy": "materials",
    "cluster": "금 채굴",
    "sectorTicker": "XLB",
@@ -2936,6 +3248,7 @@
   {
    "ticker": "FNV",
    "name": "프랑코 네바다",
+   "nameEn": "FRANCO NEVADA Corp.",
    "galaxy": "materials",
    "cluster": "금 채굴",
    "sectorTicker": "XLB",
@@ -2945,6 +3258,7 @@
   {
    "ticker": "KGC",
    "name": "킨로스 골드",
+   "nameEn": "Kinross Gold Corp.",
    "galaxy": "materials",
    "cluster": "금 채굴",
    "sectorTicker": "XLB",
@@ -2954,6 +3268,7 @@
   {
    "ticker": "AU",
    "name": "앵글로골드 아샨티",
+   "nameEn": "AngloGold Ashanti PLC",
    "galaxy": "materials",
    "cluster": "금 채굴",
    "sectorTicker": "XLB",
@@ -2963,6 +3278,7 @@
   {
    "ticker": "PAAS",
    "name": "팬 아메리칸 실버",
+   "nameEn": "Pan American Silver Corp.",
    "galaxy": "materials",
    "cluster": "금 채굴",
    "sectorTicker": "XLB",
@@ -2972,6 +3288,7 @@
   {
    "ticker": "SCCO",
    "name": "서던 코퍼",
+   "nameEn": "Southern Copper Corp./",
    "galaxy": "materials",
    "cluster": "구리·광산 채굴",
    "sectorTicker": "XLB",
@@ -2981,6 +3298,7 @@
   {
    "ticker": "RIO",
    "name": "리오 틴토",
+   "nameEn": "Rio Tinto Plc",
    "galaxy": "materials",
    "cluster": "구리·광산 채굴",
    "sectorTicker": "XLB",
@@ -2990,6 +3308,7 @@
   {
    "ticker": "VALE",
    "name": "발레",
+   "nameEn": "Vale S.A.",
    "galaxy": "materials",
    "cluster": "구리·광산 채굴",
    "sectorTicker": "XLB",
@@ -2999,6 +3318,7 @@
   {
    "ticker": "TECK",
    "name": "텍 리소시스",
+   "nameEn": "Teck Resources Ltd",
    "galaxy": "materials",
    "cluster": "구리·광산 채굴",
    "sectorTicker": "XLB",
@@ -3008,6 +3328,7 @@
   {
    "ticker": "ALB",
    "name": "앨버말",
+   "nameEn": "Albemarle Corp.",
    "galaxy": "materials",
    "cluster": "희토류·특수소재",
    "sectorTicker": "XLB",
@@ -3017,6 +3338,7 @@
   {
    "ticker": "SQM",
    "name": "SQM",
+   "nameEn": "Chemical & Mining Co. Of Chile Inc.",
    "galaxy": "materials",
    "cluster": "희토류·특수소재",
    "sectorTicker": "XLB",
@@ -3026,6 +3348,7 @@
   {
    "ticker": "UUUU",
    "name": "에너지 퓨얼스",
+   "nameEn": "Energy Fuels Inc.",
    "galaxy": "materials",
    "cluster": "희토류·특수소재",
    "sectorTicker": "XLB",
@@ -3035,6 +3358,7 @@
   {
    "ticker": "LIN",
    "name": "린데",
+   "nameEn": "Linde Plc",
    "galaxy": "materials",
    "cluster": "화학·철강",
    "sectorTicker": "XLB",
@@ -3044,6 +3368,7 @@
   {
    "ticker": "APD",
    "name": "에어 프로덕츠 앤 케미컬스",
+   "nameEn": "Air Products & Chemicals, Inc.",
    "galaxy": "materials",
    "cluster": "화학·철강",
    "sectorTicker": "XLB",
@@ -3053,6 +3378,7 @@
   {
    "ticker": "ECL",
    "name": "에코랩",
+   "nameEn": "Ecolab Inc.",
    "galaxy": "materials",
    "cluster": "화학·철강",
    "sectorTicker": "XLB",
@@ -3062,6 +3388,7 @@
   {
    "ticker": "DD",
    "name": "듀폰 드 느무르",
+   "nameEn": "DuPont de Nemours, Inc.",
    "galaxy": "materials",
    "cluster": "화학·철강",
    "sectorTicker": "XLB",
@@ -3071,6 +3398,7 @@
   {
    "ticker": "NUE",
    "name": "뉴코어",
+   "nameEn": "Nucor Corp.",
    "galaxy": "materials",
    "cluster": "화학·철강",
    "sectorTicker": "XLB",
@@ -3080,6 +3408,7 @@
   {
    "ticker": "CF",
    "name": "CF 인더스트리스",
+   "nameEn": "CF Industries Holdings, Inc.",
    "galaxy": "materials",
    "cluster": "화학·철강",
    "sectorTicker": "XLB",

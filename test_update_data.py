@@ -8,6 +8,7 @@ import os
 import unittest
 from datetime import datetime, timezone
 
+import build_pages as bp
 import update_data as u
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -705,6 +706,14 @@ class TestInitialDataFiles(unittest.TestCase):
             with open(dpath, encoding="utf-8") as fh:
                 cls.data = json.load(fh)
 
+    def test_universe_english_names(self):
+        if not self.universe:
+            self.skipTest("universe.json 없음")
+        for s in self.universe["stocks"]:
+            self.assertTrue(s.get("nameEn"), s["ticker"])
+        by_ticker = {s["ticker"]: s for s in self.universe["stocks"]}
+        self.assertIn("NVIDIA", by_ticker["NVDA"]["nameEn"])
+
     def test_universe_shape(self):
         if not self.universe:
             self.skipTest("universe.json 없음")
@@ -740,6 +749,88 @@ class TestInitialDataFiles(unittest.TestCase):
                 self.assertIn(sig["form"], ("8-K", "8-K/A", "6-K", "6-K/A"))
                 self.assertTrue(sig["url"].startswith(
                     "https://www.sec.gov/Archives/edgar/data/"))
+
+
+
+class TestSeoPagesEnglishNames(unittest.TestCase):
+    """제안 1: 종목 페이지 정적 점수·기준일·영어명 메타."""
+
+    def _stock(self):
+        return {"ticker": "NVDA", "name": "엔비디아", "nameEn": "NVIDIA Corp.",
+                "galaxy": "semiconductor", "cluster": "GPU·AI칩",
+                "sectorTicker": "SMH", "sectorLabel": "반도체",
+                "logoUrl": "https://images.financialmodelingprep.com/symbol/NVDA.png",
+                "price": 141.85, "changePercent": 1.0, "marketCap": 3_000_000_000_000,
+                "score": 30.3, "stockScore": 29.0, "sectorScore": 35.9,
+                "components": [], "quality": None, "reliability": {},
+                "spark": [1, 2], "scoreHistory": [], "asOf": "2026-12-28T00:00:00.000Z"}
+
+    def test_stock_page_static_score_date_names(self):
+        page = bp.stock_page(self._stock(),
+                             {"generatedAt": "2026-12-29T00:00:00.000Z",
+                              "market": {"score": 50.0}},
+                             [], 329)
+        self.assertIn("NVIDIA Corp. (NVDA) Fear and Greed", page)
+        self.assertIn("엔비디아", page)
+        self.assertIn("30.3", page)
+        self.assertIn("score as of 2026-12-28", page)
+        self.assertIn('property="og:image"', page)
+        self.assertIn('property="og:title"', page)
+
+    def test_stocks_index_search_includes_english_name(self):
+        page = bp.index_page([self._stock()],
+                             {"generatedAt": "2026-12-29T00:00:00.000Z"})
+        self.assertIn("nvidia corp.", page.lower())
+        self.assertIn("Nvidia", page)
+
+
+
+class TestExtremeShareCard(unittest.TestCase):
+    """제안 2: 극단 구간 공유 카드 (유료화·성과기록 공개 없음)."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(HERE, "index.html"), encoding="utf-8") as fh:
+            cls.html = fh.read()
+
+    def test_extreme_thresholds_match_labels(self):
+        self.assertIn('kind==="fear"?s.score<25:s.score>=75', self.html)
+        self.assertIn("극단 구간 공유 카드", self.html)
+        self.assertIn("copyExtremeShare", self.html)
+        self.assertIn("copyStockShare", self.html)
+
+    def test_share_text_has_link_date_disclaimer(self):
+        self.assertIn("/stocks/${s.ticker}/", self.html)
+        self.assertIn("심리 지표이며 투자 권유가 아닙니다", self.html)
+        self.assertIn("남들이 두려워할 때, 우리는 별을 본다", self.html)
+
+    def test_no_paywall_or_public_candidate_history(self):
+        self.assertNotIn("candidateHistory", self.html)
+        for word in ("결제", "구독료", "유료 전환"):
+            self.assertNotIn(word, self.html)
+
+
+
+class TestEmbedBadge(unittest.TestCase):
+    """제안 3: 종목별 임베드 배지 (백링크)."""
+
+    def test_badge_svg_contents(self):
+        s = TestSeoPagesEnglishNames()._stock()
+        svg = bp.badge_svg(s)
+        self.assertTrue(svg.startswith("<svg"))
+        self.assertIn("NVDA", svg)
+        self.assertIn("30.3", svg)
+        self.assertIn("Fear", svg)
+        self.assertIn("2026-12-28", svg)
+        self.assertIn("not investment advice", svg)
+
+    def test_stock_page_has_embed_snippet(self):
+        s = TestSeoPagesEnglishNames()._stock()
+        page = bp.stock_page(s, {"generatedAt": "2026-12-29T00:00:00.000Z",
+                                 "market": {"score": 50.0}}, [], 329)
+        self.assertIn("Embed this badge", page)
+        self.assertIn("stocks/NVDA/badge.svg", page)
+        self.assertIn("&lt;a href=", page)
 
 
 if __name__ == "__main__":

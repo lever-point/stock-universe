@@ -1805,7 +1805,9 @@ def build_data(universe, previous, prices, price_failures, quality_results,
                              "lastSuccessAt": prev.get("asOf"),
                              "priceAsOf": prev.get("asOf")})
             entry = dict(prev) if prev else {
-                "ticker": ticker, "name": meta["name"], "galaxy": meta["galaxy"],
+                "ticker": ticker, "name": meta["name"],
+                "nameEn": meta.get("nameEn") or prev.get("nameEn"),
+                "galaxy": meta["galaxy"],
                 "cluster": meta["cluster"], "sectorTicker": meta["sectorTicker"],
                 "sectorLabel": meta["sectorLabel"], "price": None,
                 "changePercent": None, "currency": "USD", "volume": None,
@@ -1816,7 +1818,9 @@ def build_data(universe, previous, prices, price_failures, quality_results,
                 "priceHistory": [], "asOf": None, "businessSignals": signals,
             }
             entry.update({
-                "name": meta["name"], "galaxy": meta["galaxy"],
+                "name": meta["name"],
+                "nameEn": meta.get("nameEn") or prev.get("nameEn"),
+                "galaxy": meta["galaxy"],
                 "cluster": meta["cluster"], "sectorTicker": meta["sectorTicker"],
                 "sectorLabel": meta["sectorLabel"],
                 "logoUrl": LOGO_URL_TEMPLATE.format(ticker=ticker),
@@ -1859,7 +1863,9 @@ def build_data(universe, previous, prices, price_failures, quality_results,
             quality_error=quality_error, now=now_dt)
         rel["fetchedAt"] = now_iso
         stocks.append({
-            "ticker": ticker, "name": meta["name"], "galaxy": meta["galaxy"],
+            "ticker": ticker, "name": meta["name"],
+                "nameEn": meta.get("nameEn") or prev.get("nameEn"),
+                "galaxy": meta["galaxy"],
             "cluster": meta["cluster"], "sectorTicker": meta["sectorTicker"],
             "sectorLabel": meta["sectorLabel"],
             "logoUrl": LOGO_URL_TEMPLATE.format(ticker=ticker),

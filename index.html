@@ -145,6 +145,16 @@ section{margin-top:26px}
 .signal-row .tone.neutral{color:var(--muted);background:#ffffff12}
 .signal-row .sc2{color:var(--muted)}
 .signal-row a{margin-left:auto;color:var(--gold);text-decoration:none;white-space:nowrap;font-size:12.5px;font-weight:700}
+
+/* extreme share card */
+.extreme-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.extreme-col{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.extreme-col h3{margin:0 0 4px;font-size:16px}
+.extreme-col .sub3{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.share-btn{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid #e8c47655;
+  background:#e8c47618;color:var(--gold);font:inherit;font-weight:800;cursor:pointer;min-height:46px}
+.share-btn:active{background:#e8c47633}
+@media (max-width:560px){.extreme-grid{grid-template-columns:1fr}}
 /* ranking */
 .rank{display:flex;flex-direction:column;gap:6px}
 .rank-row{display:flex;align-items:center;gap:10px;background:#ffffff06;border:1px solid #ffffff10;
@@ -230,7 +240,7 @@ footer{margin-top:28px;color:var(--faint);font-size:12px;text-align:center;line-
 
   <div class="top-search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-    <input id="topSearch" type="search" placeholder="종목 검색 · 티커 또는 종목명 (예: NVDA, 엔비디아)" aria-label="종목 검색" autocomplete="off"
+    <input id="topSearch" type="search" placeholder="종목 검색 · 티커·종목명·영어명 (예: NVDA, 엔비디아, Nvidia)" aria-label="종목 검색" autocomplete="off"
       oninput="setQuery(this.value,'top')" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('ranking')?.scrollIntoView({behavior:'smooth'});}">
     <div class="top-results" id="topResults" aria-live="polite"></div>
   </div>
@@ -400,13 +410,20 @@ function render(){
   <section id="ranking">
     <div class="sec-head"><span class="no">04</span><h2>행성 순위</h2><span class="hint">검색 · 정렬</span></div>
     <div class="toolbar">
-      <input class="search" id="search" type="search" placeholder="종목명 · 티커 검색" value="${esc(query)}" oninput="setQuery(this.value,'rank')">
+      <input class="search" id="search" type="search" placeholder="종목명 · 티커 · 영어명 검색" value="${esc(query)}" oninput="setQuery(this.value,'rank')">
       <button class="chip on" data-chip="rank:fear" onclick="setRank('fear')">공포순</button>
       <button class="chip" data-chip="rank:greed" onclick="setRank('greed')">탐욕순</button>
     </div>
     <div class="rank" id="rankList"></div>
+  </section>
+
+  <section id="extreme">
+    <div class="sec-head"><span class="no">05</span><h2>극단 구간 공유 카드</h2>
+      <span class="hint">25 미만 극단적 공포 · 75 이상 극단적 탐욕</span></div>
+    <div class="extreme-grid" id="extremeGrid"></div>
+    <p class="note">극단 구간은 심리 표시일 뿐 매수·매도 신호가 아니에요. 공유 카드에는 기준 시각과 종목 페이지 링크가 함께 복사됩니다.</p>
   </section>`;
-  renderCandidates(); renderGalaxies(); renderRanking(); renderTopResults(); renderMethod();
+  renderCandidates(); renderGalaxies(); renderRanking(); renderExtreme(); renderTopResults(); renderMethod();
 }
 
 function markChips(){
@@ -427,9 +444,9 @@ function setQuery(v,source){
 function searchRows(){
   const q=query.trim().toLowerCase();
   if(!q)return[];
-  return DATA.stocks.filter(s=>s.score!=null&&(s.ticker.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)||(s.cluster||"").toLowerCase().includes(q)))
+  return DATA.stocks.filter(s=>s.score!=null&&(s.ticker.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)||(s.nameEn||"").toLowerCase().includes(q)||(s.cluster||"").toLowerCase().includes(q)))
     .sort((a,b)=>{
-      const rank=s=>s.ticker.toLowerCase()===q?0:s.ticker.toLowerCase().startsWith(q)?1:s.name.toLowerCase().startsWith(q)?2:3;
+      const rank=s=>s.ticker.toLowerCase()===q?0:s.ticker.toLowerCase().startsWith(q)?1:(s.name.toLowerCase().startsWith(q)||(s.nameEn||"").toLowerCase().startsWith(q))?2:3;
       return rank(a)-rank(b)||a.score-b.score;
     });
 }
@@ -442,10 +459,69 @@ function renderTopResults(){
   box.innerHTML=rows.length?rows.map(s=>`
     <button class="rank-row" onclick="openStock('${esc(s.ticker)}')">
       ${logoHTML(s,34)}
-      <span class="nm"><b>${esc(s.ticker)}</b> <small>${esc(s.name)} · ${esc(s.cluster)}</small></span>
+      <span class="nm"><b>${esc(s.ticker)}</b> <small>${esc(s.name)}${s.nameEn?" · "+esc(s.nameEn):""} · ${esc(s.cluster)}</small></span>
       ${s.quality?`<span class="q-pill" style="color:var(--green)">품질 ${esc(s.quality.grade)}</span>`:""}
       <span class="score-pill" style="color:${colorOf(s.score)};background:${hexOf(s.score)}22">${fmtScore(s.score)} ${labelOf(s.score)}</span>
     </button>`).join(""):'<p class="note">검색 결과가 없어요. 티커나 종목명을 다시 확인해 주세요.</p>';
+}
+
+function extremeStocks(kind){
+  const rows=DATA.stocks.filter(s=>s.score!=null&&(kind==="fear"?s.score<25:s.score>=75));
+  return rows.sort((a,b)=>kind==="fear"?a.score-b.score:b.score-a.score);
+}
+function shareLine(s){
+  const q=s.quality?` · 품질 ${s.quality.grade} ${fmtScore(s.quality.score)}`:" · 품질 평가 불가";
+  return `${s.ticker} ${s.name} — 공포탐욕 ${fmtScore(s.score)} ${labelOf(s.score)}${q}`;
+}
+function shareText(kind){
+  const rows=extremeStocks(kind).slice(0,5);
+  const title=kind==="fear"?"🔵 극단적 공포 행성":"🔴 극단적 탐욕 행성";
+  const when=fmtTime(DATA.dataMeta?.lastSuccessAt||DATA.generatedAt);
+  return [`${title} TOP ${rows.length} (${when} 기준)`,"",
+    ...rows.map((s,i)=>`${i+1}. ${shareLine(s)}\nhttps://lever-point.github.io/stock-universe/stocks/${s.ticker}/`),
+    "","남들이 두려워할 때, 우리는 별을 본다 — STOCK UNIVERSE",
+    "https://lever-point.github.io/stock-universe/",
+    "심리 지표이며 투자 권유가 아닙니다."].join("\n");
+}
+function stockShareText(s){
+  const when=fmtTime(s.asOf||DATA.generatedAt);
+  return [`${shareLine(s)} (${when} 기준)`,
+    `섹터 심리 ${fmtScore(s.sectorScore)} ${labelOf(s.sectorScore)} · 가격 ${fmtPrice(s.price)}`,
+    `https://lever-point.github.io/stock-universe/stocks/${s.ticker}/`,
+    "남들이 두려워할 때, 우리는 별을 본다 — STOCK UNIVERSE",
+    "심리 지표이며 투자 권유가 아닙니다."].join("\n");
+}
+async function copyText(text,btn){
+  const done=()=>{if(btn){const o=btn.textContent;btn.textContent="복사됐어요 ✓";setTimeout(()=>btn.textContent=o,1800);}};
+  try{await navigator.clipboard.writeText(text);done();}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(_){prompt("아래 텍스트를 복사하세요",text);}
+    ta.remove();
+  }
+}
+function copyExtremeShare(kind,btn){copyText(shareText(kind),btn);}
+function copyStockShare(ticker,btn){
+  const s=DATA.stocks.find(x=>x.ticker===ticker);if(s)copyText(stockShareText(s),btn);
+}
+function renderExtreme(){
+  const col=(kind,title,desc,color)=>{
+    const rows=extremeStocks(kind);
+    return `<div class="extreme-col"><h3 style="color:${color}">${title} ${rows.length}종목</h3>
+      <p class="sub3">${desc}</p>
+      <div class="cand">${rows.slice(0,5).map(s=>`
+        <button class="cand-row" onclick="openStock('${esc(s.ticker)}')">${logoHTML(s,38)}
+          <span class="nm"><b>${esc(s.ticker)} · ${esc(s.name)}</b>
+          <small>${esc(s.cluster)}${s.quality?" · 품질 "+esc(s.quality.grade):" · 품질 평가 불가"}</small></span>
+          <span class="score-pill" style="color:${colorOf(s.score)};background:${hexOf(s.score)}22">${fmtScore(s.score)} ${labelOf(s.score)}</span>
+        </button>`).join("")||'<p class="note">지금은 극단 구간 종목이 없어요.</p>'}</div>
+      ${rows.length?`<button class="share-btn" onclick="copyExtremeShare('${kind}',this)">Threads 공유 카드 복사</button>`:""}
+    </div>`;
+  };
+  $("#extremeGrid").innerHTML=
+    col("fear","🔵 극단적 공포","점수 25 미만 · 가장 두려워하는 행성부터","var(--fear)")+
+    col("greed","🔴 극단적 탐욕","점수 75 이상 · 가장 과열된 행성부터","var(--greed)");
 }
 
 function renderCandidates(){
@@ -492,7 +568,7 @@ function renderRanking(){
   $("#rankList").innerHTML=rows.slice(0,40).map((s,i)=>`
     <button class="rank-row" onclick="openStock('${esc(s.ticker)}')">
       <small style="width:26px">${i+1}</small>${logoHTML(s,34)}
-      <span class="nm"><b>${esc(s.ticker)}</b> <small>${esc(s.name)} · ${esc(s.cluster)}</small></span>
+      <span class="nm"><b>${esc(s.ticker)}</b> <small>${esc(s.name)}${s.nameEn?" · "+esc(s.nameEn):""} · ${esc(s.cluster)}</small></span>
       ${s.quality?`<span class="q-pill" style="color:var(--green)">품질 ${esc(s.quality.grade)}</span>`:""}
       <span class="score-pill" style="color:${colorOf(s.score)};background:${hexOf(s.score)}22">${fmtScore(s.score)}</span>
     </button>`).join("")||'<p class="note">검색 결과가 없어요.</p>';
@@ -552,6 +628,7 @@ function openStock(ticker){
       :'<p class="note">최근 1년 공시 기준 신호가 없어요.</p>'}
       <p class="note">초록은 고객이 돈을 내는 매출 계약, 빨강은 해지·자금조달·주식 발행 주의 신호, 회색(매입 약정·인수·기타 계약)은 중립입니다. 심리·품질 점수에 섞지 않으며, 보도자료로만 낸 계약은 잡히지 않아요.</p>
     </div>
+    <button class="share-btn" onclick="copyStockShare('${esc(s.ticker)}',this)">이 행성 공유 카드 복사 (Threads용)</button>
     <div class="kv">
       <div><small>시가총액 (행성 크기)</small><b>${fmtCap(s.marketCap)}</b></div>
       <div><small>거래량</small><b>${s.volume?Number(s.volume).toLocaleString("ko-KR"):"—"}</b></div>

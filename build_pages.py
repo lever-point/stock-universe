@@ -288,6 +288,26 @@ def spark_svg(spark):
             f'stroke="#5b9dff" stroke-width="2"/></svg>')
 
 
+def badge_svg(s):
+    """Embeddable static badge (backlink device): ticker, score, zone, date.
+    Regenerated daily by build_pages.py alongside the stock page."""
+    t = s["ticker"]
+    score = s["score"]
+    zlabel, zcolor = zone(score)
+    as_of = date_only(s.get("asOf"))
+    name_en = (s.get("nameEn") or "")[:34]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="340" height="104" viewBox="0 0 340 104" role="img" aria-label="{esc(t)} fear and greed {score:.1f} {esc(zlabel)}">
+<rect width="340" height="104" rx="16" fill="#0b1020"/>
+<rect x="1" y="1" width="338" height="102" rx="15" fill="none" stroke="{zcolor}" stroke-opacity=".55"/>
+<circle cx="34" cy="38" r="17" fill="{zcolor}" fill-opacity=".18" stroke="{zcolor}" stroke-width="2"/>
+<text x="34" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="{zcolor}">{esc(t[:2])}</text>
+<text x="62" y="34" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#e8ecf6">{esc(t)} · {esc(name_en)}</text>
+<text x="62" y="58" font-family="Arial,sans-serif" font-size="15" fill="#9aa7c2">Fear &amp; Greed <tspan font-size="21" font-weight="800" fill="{zcolor}">{score:.1f}</tspan> {esc(zlabel)}</text>
+<text x="62" y="82" font-family="Arial,sans-serif" font-size="11" fill="#6b7690">STOCK UNIVERSE · as of {esc(as_of)} · not investment advice</text>
+</svg>
+"""
+
+
 def stock_page(s, data, related, total):
     t = s["ticker"]
     score = s["score"]
@@ -299,12 +319,19 @@ def stock_page(s, data, related, total):
     market = data.get("market") or {}
     mzone, _ = zone(market["score"]) if market.get("score") is not None else ("", "")
     canonical = f"{BASE_URL}/stocks/{t}/"
-    title = f"{t} Fear and Greed Index Today: {score:.1f} ({zlabel}) | STOCK UNIVERSE"
-    desc = (f"{t} fear and greed index today is {score:.1f} ({zlabel}). "
+    name_en = s.get("nameEn") or ""
+    name_ko = s.get("name") or ""
+    title = (f"{name_en} ({t}) Fear and Greed Index Today: {score:.1f} ({zlabel})"
+             f" | STOCK UNIVERSE" if name_en else
+             f"{t} Fear and Greed Index Today: {score:.1f} ({zlabel}) | STOCK UNIVERSE")
+    desc = (f"{name_en or t} ({t}{f', {name_ko}' if name_ko else ''}) fear and greed "
+            f"index today is {score:.1f} ({zlabel}), score as of {as_of}. "
             f"Price {fmt_price(s)}, sector sentiment {s.get('sectorScore')}"
             f"{f' ({sector})' if sector else ''}. "
             f"Daily-updated sentiment score with momentum, RSI, 52-week position and more.")
-    sub_parts = [cluster] + ([f"{sector} sector"] if sector else []) + [f"Price as of {as_of}"]
+    sub_parts = ([name_en] if name_en else []) + ([name_ko] if name_ko else []) + \
+        [cluster] + ([f"{sector} sector"] if sector else []) + \
+        [f"Score and price as of {as_of}"]
 
     comp_rows = ""
     for c in s.get("components") or []:
@@ -381,12 +408,13 @@ No score is shown rather than estimating from stale data.</p>
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
+{f'<meta property="og:image" content="{esc(s["logoUrl"])}">' if s.get("logoUrl") else ""}
 <style>{CSS}</style>
 </head>
 <body>
 <div class="wrap">
 <header class="site"><a class="brand" href="../../en/">STOCK <i>UNIVERSE</i></a><nav><a href="../">All stocks</a><a href="../../" hreflang="ko">Korean</a></nav></header>
-<div class="title-row">{logo_html(s, "lg")}<h1>{t} Fear and Greed Index Today</h1></div>
+<div class="title-row">{logo_html(s, "lg")}<h1>{esc(name_en + " (" + t + ")" if name_en else t)} Fear and Greed Index Today</h1></div>
 <p class="sub">{esc(" · ".join(sub_parts))}</p>
 
 <div class="scorebox">
@@ -417,6 +445,10 @@ Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Ex
 </details>
 {quality_html}
 {hist_html}
+<h2>Embed this badge</h2>
+<p class="muted">Paste this HTML into a blog or site. The badge updates daily and links back to this page.</p>
+<p><a href="{canonical}"><img src="badge.svg" alt="{esc(t)} fear and greed index badge" width="340" height="104" loading="lazy"></a></p>
+<textarea readonly rows="3" style="width:100%;background:#0b1020;color:#c9d4ea;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12.5px" onclick="this.select()">&lt;a href="{canonical}"&gt;&lt;img src="{canonical}badge.svg" alt="{esc(t)} fear and greed index" width="340" height="104"&gt;&lt;/a&gt;</textarea>
 <h2>Related stocks</h2>
 <ul class="related">
 {rel_items}</ul>
@@ -436,9 +468,9 @@ def index_page(stocks, data):
     for s in sorted(stocks, key=lambda x: x["ticker"]):
         zlabel, zcolor = zone(s["score"])
         industry = en_label(CLUSTER_EN, s.get("cluster"), galaxy_en(s.get("galaxy")))
-        search_key = esc(f'{s["ticker"]} {s.get("name","")} {industry}'.lower())
+        search_key = esc(f'{s["ticker"]} {s.get("name","")} {s.get("nameEn","")} {industry}'.lower())
         rows += (f'<tr data-search="{search_key}"><td><a class="tickcell" href="{s["ticker"]}/">{logo_html(s)}'
-                 f'<strong>{s["ticker"]}</strong></a></td>'
+                 f'<strong>{s["ticker"]}</strong> <span class="muted">{esc(s.get("nameEn") or "")}</span></a></td>'
                  f'<td class="col-industry">{esc(industry)}</td>'
                  f'<td class="num">{fmt_price(s)}</td>'
                  f'<td class="num" style="color:{zcolor}"><strong>{s["score"]:.1f}</strong></td>'
@@ -466,8 +498,8 @@ def index_page(stocks, data):
 <h1>Stock Fear and Greed Index by Ticker</h1>
 <p class="sub">{len(stocks)} US stocks · updated {esc(date_only(data.get('generatedAt')))} · 0 = extreme fear, 100 = extreme greed</p>
 <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="q" type="search" inputmode="search" autocomplete="off"
-placeholder="Search ticker — e.g. NVDA" aria-label="Search by ticker"></div>
-<p class="noresult" id="noresult">No matching ticker.</p>
+placeholder="Search ticker or company — e.g. NVDA, Nvidia" aria-label="Search by ticker or company name"></div>
+<p class="noresult" id="noresult">No matching stock.</p>
 <div class="tablewrap"><table id="stocks"><tr><th>Ticker</th><th class="col-industry">Industry</th><th class="num">Price</th><th class="num">Score</th><th>Zone</th></tr>
 {rows}</table></div>
 <footer><p>For information only — not investment advice.</p></footer>
@@ -521,7 +553,7 @@ def en_page(stocks, data):
         for s in rows:
             cluster = en_label(CLUSTER_EN, s.get("cluster"), galaxy_en(s.get("galaxy")))
             items += (f'<li><a href="../stocks/{s["ticker"]}/">{logo_html(s)}'
-                      f'<span class="rt">{s["ticker"]} <span class="muted">{esc(cluster)}</span></span>'
+                      f'<span class="rt">{s["ticker"]} <span class="muted">{esc(s.get("nameEn") or cluster)}</span></span>'
                       f'{right(s)}</a></li>\n')
         return f'<ul class="rank">\n{items}</ul>'
 
@@ -621,6 +653,8 @@ def main():
         os.makedirs(page_dir, exist_ok=True)
         with open(os.path.join(page_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(stock_page(s, data, related, len(stocks)))
+        with open(os.path.join(page_dir, "badge.svg"), "w", encoding="utf-8") as f:
+            f.write(badge_svg(s))
 
     with open(os.path.join(stocks_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_page(stocks, data))
