@@ -191,6 +191,18 @@ details.fold summary:hover{color:var(--text)}
 .searchbox input:focus{border-color:var(--fear)}
 .searchbox input::placeholder{color:var(--muted)}
 .noresult{display:none;color:var(--muted);padding:20px 4px}
+.search-results{display:none;margin:-6px 0 18px}
+.search-results.open{display:block}
+.extreme-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.extreme-col{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px}
+.extreme-col h3{margin:0 0 4px;font-size:16px}
+.extreme-col .sub3{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.extreme-col ul.rank{margin:0;background:none;border:none;border-radius:0}
+.extreme-col ul.rank a{padding:9px 6px}
+.share-btn{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid rgba(232,196,118,.35);
+background:rgba(232,196,118,.09);color:var(--gold);font:inherit;font-weight:800;cursor:pointer;min-height:46px}
+.share-btn:active{background:rgba(232,196,118,.2)}
+@media (max-width:560px){.extreme-grid{grid-template-columns:1fr}}
 footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:13px}
 .pos{color:#4ade80}.neg{color:#ff8a7a}
 @media (max-width:560px){
@@ -306,6 +318,71 @@ def badge_svg(s):
 <text x="62" y="82" font-family="Arial,sans-serif" font-size="11" fill="#6b7690">STOCK UNIVERSE · as of {esc(as_of)} · not investment advice</text>
 </svg>
 """
+
+
+def share_line_en(s):
+    """One English share-card line: ticker, English name, score, quality."""
+    zlabel, _ = zone(s["score"])
+    q = s.get("quality") or {}
+    if q.get("score") is not None:
+        quality = f"Quality {q.get('grade', '')} {q['score']:.1f}"
+    else:
+        quality = "Quality not evaluated"
+    name = s.get("nameEn") or s.get("name") or ""
+    return (f"{s['ticker']} {name} — Fear & Greed {s['score']:.1f} {zlabel}"
+            f" · {quality}")
+
+
+def extreme_share_text(kind, stocks, updated):
+    """Threads share text for an extreme zone (fear <25 / greed >=75),
+    mirroring the Korean main page's share card in English."""
+    if kind == "fear":
+        rows = sorted((s for s in stocks if s["score"] < 25),
+                      key=lambda x: x["score"])[:5]
+        title = "🔵 Extreme Fear planets"
+    else:
+        rows = sorted((s for s in stocks if s["score"] >= 75),
+                      key=lambda x: -x["score"])[:5]
+        title = "🔴 Extreme Greed planets"
+    lines = [f"{title} TOP {len(rows)} (as of {updated})", ""]
+    for i, s in enumerate(rows, 1):
+        lines.append(f"{i}. {share_line_en(s)}")
+        lines.append(f"{BASE_URL}/stocks/{s['ticker']}/")
+    lines += ["", "When others are afraid, we look at the stars — STOCK UNIVERSE",
+              f"{BASE_URL}/en/",
+              "Sentiment indicator only — not investment advice."]
+    return "\n".join(lines)
+
+
+def stock_share_text(s):
+    """Threads share text for one stock page, mirroring the Korean detail
+    sheet's share button in English."""
+    sector = s.get("sectorScore")
+    sector_line = ""
+    if sector is not None:
+        sector_line = (f"Sector sentiment {sector} {zone(sector)[0]}"
+                       f" · Price {fmt_price(s)}\n")
+    return (f"{share_line_en(s)} (as of {date_only(s.get('asOf'))})\n"
+            f"{sector_line}"
+            f"{BASE_URL}/stocks/{s['ticker']}/\n"
+            "When others are afraid, we look at the stars — STOCK UNIVERSE\n"
+            "Sentiment indicator only — not investment advice.")
+
+
+COPY_JS = """
+function copyShareText(text,btn){var done=function(){if(btn){var o=btn.textContent;
+btn.textContent="Copied \\u2713";setTimeout(function(){btn.textContent=o;},1800);}};
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement("textarea");ta.value=text;
+ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");done();}catch(e){prompt("Copy this text",text);}ta.remove();}}
+"""
+
+
+def js_json(obj):
+    """JSON safe to inline in a <script> block."""
+    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
 def stock_page(s, data, related, total):
@@ -445,6 +522,7 @@ Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Ex
 </details>
 {quality_html}
 {hist_html}
+<p><button class="share-btn" onclick="copyShareText(STOCK_SHARE,this)">Copy share card (for Threads)</button></p>
 <h2>Embed this badge</h2>
 <p class="muted">Paste this HTML into a blog or site. The badge updates daily and links back to this page.</p>
 <p><a href="{canonical}"><img src="badge.svg" alt="{esc(t)} fear and greed index badge" width="340" height="104" loading="lazy"></a></p>
@@ -458,6 +536,7 @@ Reliability {esc(rel.get('score','—'))}/100 · <a href="../../en/">All {total}
 <p>For information only — not investment advice.</p>
 </footer>
 </div>
+<script>var STOCK_SHARE={js_json(stock_share_text(s))};{COPY_JS}</script>
 </body>
 </html>
 """
@@ -515,38 +594,385 @@ none.style.display=shown?'none':'block';}});}})();
 """
 
 
+# ---------------------------------------------------------------------------
+# English universe interface (en home): the universe IS the interface.
+# Planets are baked into static HTML (crawler-readable, work without JS);
+# JS only adds the preview sheet, search and share-card copying.
+# ---------------------------------------------------------------------------
+import math
+from datetime import date, timedelta
+
+SIGNAL_EN = {"revenue": "Revenue contract", "termination": "Contract terminated",
+             "financing": "Financing", "issuance": "Share issuance",
+             "acquisition": "Acquisition", "purchase": "Purchase commitment",
+             "other": "Contract filing"}
+
+
+def planet_size(market_cap):
+    """Planet diameter from market cap (log scale), mirroring the Korean map."""
+    if not market_cap:
+        return 44
+    return int(round(min(68, max(40, 40 + (math.log10(market_cap) - 9.5) * 7))))
+
+
+def planet_brightness(volume_ratio):
+    """Brightness from relative volume: quiet planets dim, busy ones glow."""
+    if volume_ratio is None:
+        return 1.0
+    return round(min(1.25, max(0.72, 0.72 + volume_ratio * 0.35)), 2)
+
+
+def _ref_date(data):
+    try:
+        return date.fromisoformat(date_only(data.get("generatedAt")))
+    except ValueError:
+        return date.today()
+
+
+def recent_signal(s, data, kinds=("revenue", "termination")):
+    """Most recent SEC business signal within 90 days of the data date.
+    Only revenue contracts (green) and contract terminations (red) get a
+    satellite badge; financing/issuance stay in lists and detail."""
+    cutoff = (_ref_date(data) - timedelta(days=90)).isoformat()
+    hits = [sig for sig in s.get("businessSignals") or []
+            if (sig.get("date") or "") >= cutoff and sig.get("kind") in kinds]
+    return max(hits, key=lambda x: x.get("date") or "") if hits else None
+
+
+def planet_html(s, data, link=True):
+    t = s["ticker"]
+    zlabel, zcolor = zone(s["score"])
+    size = planet_size(s.get("marketCap"))
+    bright = planet_brightness(s.get("volumeRatio"))
+    q = s.get("quality") or {}
+    qgrade = q.get("grade") if q.get("score") is not None else None
+    sig = recent_signal(s, data)
+    satellite = ""
+    if sig:
+        icon = "!" if sig["kind"] == "termination" else "✦"
+        cls = "negative" if sig["kind"] == "termination" else "positive"
+        satellite = (f'<span class="satellite {cls}" title="{esc(SIGNAL_EN.get(sig["kind"], sig["kind"]))} '
+                     f'{esc(sig.get("date") or "")} (SEC filing)">{icon}</span>')
+    img = ""
+    if s.get("logoUrl"):
+        img = (f'<img src="{esc(s["logoUrl"])}" alt="" width="{size}" height="{size}" '
+               f'loading="lazy" decoding="async" onerror="this.remove()">')
+    cls = "planet candidate" if s.get("candidate") else (
+        "planet overheat" if s["score"] >= 75 else "planet")
+    quality_txt = (f"Quality {qgrade} {q['score']:.1f}" if qgrade
+                   else "Quality not evaluated")
+    name_en = s.get("nameEn") or ""
+    open_tag = (f'<a class="{cls}" href="../stocks/{t}/" data-ticker="{t}" '
+                if link else f'<span class="{cls}" ')
+    close_tag = "</a>" if link else "</span>"
+    return (
+        f'{open_tag}'
+        f'style="--sz:{size}px;--glow:{zcolor};--bright:{bright}" '
+        f'aria-label="{esc(t)} {esc(name_en)} fear and greed {s["score"]:.1f} {zlabel}, '
+        f'{esc(quality_txt)}, as of {esc(date_only(s.get("asOf")))}">'
+        f'<span class="orb"><span class="initial" aria-hidden="true">{esc(t[:2])}</span>{img}{satellite}</span>'
+        f'<span class="tk">{t}</span>'
+        f'<span class="sc" style="color:{zcolor}">{s["score"]:.1f}</span>'
+        f'<span class="qg">{esc(qgrade) if qgrade else "—"}</span>'
+        f'<span class="sr-only">{esc(name_en)} {zlabel} {esc(quality_txt)} '
+        f'as of {esc(date_only(s.get("asOf")))}</span>{close_tag}')
+
+
+EN_CSS = """
+.wrap.wide{max-width:1120px;padding:0 16px 64px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero{position:relative;margin:0 -16px;border-radius:0 0 28px 28px;overflow:hidden;background:#08101f}
+.hero img.masters{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 38%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.72),transparent 34%,transparent 52%,rgba(5,7,15,.92) 97%)}
+.hero .top{position:absolute;top:0;left:0;right:0;padding:22px 20px 0;text-align:center}
+.hero .brand{letter-spacing:.42em;font-size:12px;color:var(--gold);font-weight:700}
+.hero h1{margin:8px 0 4px;font-size:clamp(27px,6vw,46px);line-height:1.15;font-weight:800;text-shadow:0 2px 24px #000}
+.hero .slogan{color:#d7deee;font-size:clamp(14px,3.4vw,18px);text-shadow:0 1px 12px #000}
+.masters-row{position:absolute;left:0;right:0;bottom:0;padding:0 12px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.masters-row b{display:block;font-size:clamp(11px,2.8vw,14px)}
+.masters-row span{display:block;color:var(--gold);font-size:clamp(10px,2.5vw,12px)}
+.cta{display:flex;gap:10px;margin:16px 0 6px}
+.cta a{flex:1;text-align:center;text-decoration:none;padding:15px 10px;border-radius:16px;font-weight:800;font-size:15px;min-height:52px;display:flex;align-items:center;justify-content:center}
+.cta .gold{background:linear-gradient(135deg,#f0d48a,#d9a94e);color:#241a05;box-shadow:0 6px 24px rgba(217,169,78,.27)}
+.cta .ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border)}
+.steps{display:flex;gap:8px;color:var(--muted);font-size:12.5px;margin:10px 2px 0;flex-wrap:wrap}
+.steps b{color:var(--text)}
+section.blk{margin-top:30px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 2px 12px;flex-wrap:wrap}
+.sec-head .no{color:var(--gold);font-weight:800;letter-spacing:.15em;font-size:13px}
+.sec-head h2{margin:0;font-size:21px}
+.sec-head .hint{margin-left:auto;color:#6b7690;font-size:12px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:18px}
+.market{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.mgauge{position:relative;width:200px;flex:none;margin:0 auto}
+.mgauge svg{width:100%;display:block}
+.mgauge .val{position:absolute;left:0;right:0;bottom:0;text-align:center}
+.mgauge .val b{font-size:46px;line-height:1}
+.mgauge .val span{display:block;font-weight:800;margin-top:2px}
+.market .say{flex:1;min-width:230px}
+.market .say p{margin:0 0 8px;font-size:17px;font-weight:700;line-height:1.45}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.opp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opp-card{background:#101830;border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center;color:var(--text);text-decoration:none;min-height:104px;display:block}
+.opp-card small{color:var(--muted);display:block}
+.opp-card .big{font-size:30px;font-weight:800;margin:4px 0}
+.opp-card .sub2{color:var(--muted);font-size:12.5px}
+.opp-card .planet{margin:2px auto 0}
+.toolbar{display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:42px;text-decoration:none;display:inline-flex;align-items:center}
+.chip.on{background:var(--gold);color:#241a05;border-color:transparent;font-weight:800}
+.cand{display:flex;flex-direction:column;gap:8px}
+.cand-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:8px 12px;color:var(--text);text-decoration:none;min-height:62px}
+.cand-row .nm{flex:1;min-width:0}
+.cand-row .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cand-row .nm small{color:var(--muted)}
+.cand-row .planet{width:62px;min-height:0;padding:4px 0}
+.cand-row .planet .orb{width:52px;height:52px}
+.cand-row .planet .tk,.cand-row .planet .sc,.cand-row .planet .qg{display:none}
+.opp-card .planet .tk,.opp-card .planet .sc,.opp-card .planet .qg{display:none}
+.opp-card .planet{min-height:0}
+.score-pill{font-weight:800;border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
+.q-pill{font-weight:800;white-space:nowrap;color:#52d273}
+.signal-chip{color:#52d273;font-weight:700}
+.signal-chip.negative{color:var(--greed)}
+.galaxy-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.galaxy-nav .chip{flex:none;white-space:nowrap}
+.galaxy-nav::-webkit-scrollbar{display:none}
+.galaxy-sec{margin-top:14px;border:1px solid var(--border);border-radius:20px;padding:16px 14px 10px;
+background:radial-gradient(560px 300px at 85% 0%,var(--nebula,transparent),transparent 65%),var(--panel)}
+.galaxy-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.galaxy-head h3{margin:0;font-size:18px}
+.galaxy-head .desc{color:var(--muted);font-size:12.5px}
+.galaxy-head .gscore{margin-left:auto;font-weight:800;font-size:18px}
+.cluster{margin:14px 0 4px}
+.cluster h4{margin:0 0 4px;color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.planets{display:flex;flex-wrap:wrap;gap:6px 2px}
+.planet{position:relative;color:var(--text);text-decoration:none;width:88px;padding:10px 2px 8px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:108px}
+.planet:hover,.planet:active{background:rgba(255,255,255,.05)}
+.planet .orb{position:relative;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;flex:none;
+background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.18),transparent 45%),#141c33;
+filter:brightness(var(--bright));box-shadow:0 0 26px color-mix(in srgb,var(--glow) 38%,transparent),inset -8px -10px 18px rgba(0,0,0,.6)}
+.planet .orb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;padding:11%}
+.planet .initial{font-weight:800;color:#dfe6f5;font-size:15px}
+.planet .orb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;pointer-events:none}
+.planet.candidate .orb::after{border-color:var(--gold);box-shadow:0 0 14px rgba(232,196,118,.4)}
+.planet.overheat .orb::after{border-color:var(--greed)}
+.planet .tk{font-size:12px;font-weight:700;line-height:1.1}
+.planet .sc{font-size:11.5px;font-weight:800;line-height:1.1}
+.planet .qg{font-size:10.5px;color:#52d273;font-weight:700;line-height:1}
+.satellite{position:absolute;top:-7px;right:-7px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;line-height:1;z-index:2;background:linear-gradient(135deg,#7be495,#2fae5f);color:#06280f;border:2px solid var(--bg);box-shadow:0 0 10px rgba(82,210,115,.53)}
+.satellite.negative{background:var(--greed);color:#fff;box-shadow:0 0 10px rgba(255,107,94,.53)}
+.howto{color:var(--muted);font-size:12.5px;margin:8px 2px 0;line-height:1.7}
+.sheet-back{position:fixed;inset:0;background:rgba(2,4,10,.8);z-index:40;display:none}
+.sheet-back.open{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#0b1122;border-top:1px solid var(--border);border-radius:24px 24px 0 0;max-height:88dvh;overflow-y:auto;padding:14px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s ease;max-width:760px;margin:0 auto}
+.sheet.open{transform:none}
+.grab{width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.2);margin:0 auto 14px}
+.sheet-head{display:flex;gap:14px;align-items:center}
+.sheet-head h3{margin:0;font-size:21px}
+.sheet-head .meta{color:var(--muted);font-size:13px}
+.sheet .close{margin-left:auto;background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--text);width:42px;height:42px;border-radius:50%;font-size:17px;cursor:pointer;flex:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.duo .box{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:14px}
+.duo h4{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.duo .huge{font-size:36px;font-weight:800;line-height:1.05}
+.sheet .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sheet .actions a,.sheet .actions button{text-align:center;text-decoration:none;padding:13px 10px;border-radius:12px;font-weight:800;font:inherit;cursor:pointer;min-height:48px}
+.sheet .actions .go{background:linear-gradient(135deg,#f0d48a,#d9a94e);color:#241a05;border:0}
+.sheet .actions .ghost2{background:rgba(255,255,255,.06);color:var(--gold);border:1px solid rgba(232,196,118,.35)}
+@media (max-width:560px){
+.hero img.masters{aspect-ratio:4/3.4;object-position:center 30%}
+.planet{width:calc(25% - 2px)}
+.duo{grid-template-columns:1fr}
+.sheet .actions{grid-template-columns:1fr}
+}
+"""
+
+
 def en_page(stocks, data):
-    """Static English home page (/en/): intro, market score, galaxy summary,
-    deepest-fear and highest-quality lists. All values baked in, no JS."""
+    """English home (/en/): the universe is the interface.
+
+    Flow: market temperature -> contrarian candidates -> galaxy exploration
+    (industry galaxies, company planets) -> planet tap preview sheet.
+    Every planet, score, as-of date and stock link is baked into static
+    HTML so crawlers read it and the page works without JS; JS only adds
+    the preview sheet, search, candidate sorting and share-card copying.
+    """
     market = data.get("market") or {}
     galaxies = [g for g in data.get("galaxies") or [] if g.get("score") is not None]
     evaluated = [s for s in stocks if (s.get("quality") or {}).get("score") is not None]
+    not_evaluated = [s["ticker"] for s in stocks
+                     if (s.get("quality") or {}).get("score") is None]
     updated = date_only(data.get("generatedAt"))
+    candidates = [s for s in stocks if s.get("candidate")]
+    cand_by_quality = sorted(
+        candidates,
+        key=lambda s: -((s.get("quality") or {}).get("score") or -1))
+    top = cand_by_quality[0] if cand_by_quality else None
+    b_plus = sum(1 for s in candidates
+                 if (s.get("quality") or {}).get("grade") in ("A", "B"))
 
+    # ---- 01 market temperature ----
     market_html = ""
     if market.get("score") is not None:
         mzlabel, mzcolor = zone(market["score"])
+        say = ("The market is afraid. Time to look for neglected planets."
+               if market["score"] < 45 else
+               "The market is neutral. Explore the galaxies for neglected planets."
+               if market["score"] <= 55 else
+               "The market leans greedy. Beware overheated planets; hunt the neglected ones.")
+        ang = math.pi * (1 - max(0, min(100, market["score"])) / 100)
+        dx, dy = 95 + 78 * math.cos(ang), 102 - 78 * math.sin(ang)
         market_html = f"""
-<h2>S&amp;P 500 (SPY) fear and greed index today</h2>
-<div class="scorebox">
-<div class="bignum" style="color:{mzcolor}">{market["score"]:.1f}</div>
-<div class="zone" style="color:{mzcolor}">{mzlabel}</div>
-<div class="gauge"><div class="marker" style="left:{max(0, min(100, market["score"])):.1f}%"></div></div>
-<div class="scale"><span>0 Extreme Fear</span><span>50 Neutral</span><span>100 Extreme Greed</span></div>
-<p class="muted">SPY {fmt_price(market)} ({fmt_change(market)}) · price as of {esc(date_only(market.get("asOf")))}</p>
-</div>
+<section class="blk" id="market">
+<div class="sec-head"><span class="no">01</span><h2>Market temperature</h2>
+<span class="hint">as of {esc(date_only(market.get("asOf")))}</span></div>
+<div class="panel market">
+<div class="mgauge" role="img" aria-label="S&amp;P 500 fear and greed {market["score"]:.1f} {mzlabel}">
+<svg viewBox="0 0 190 112"><defs><linearGradient id="gg" x1="0" x2="1">
+<stop offset="0" stop-color="#5b9dff"/><stop offset=".5" stop-color="#c7cede"/><stop offset="1" stop-color="#ff6b5e"/>
+</linearGradient></defs>
+<path d="M17 102 A78 78 0 0 1 173 102" fill="none" stroke="url(#gg)" stroke-width="15" stroke-linecap="round" opacity=".9"/>
+<circle cx="{dx:.1f}" cy="{dy:.1f}" r="10" fill="#fff" stroke="#0b1020" stroke-width="3"/></svg>
+<div class="val"><b style="color:{mzcolor}">{market["score"]:.0f}</b>
+<span style="color:{mzcolor}">{mzlabel}</span></div></div>
+<div class="say"><p>{say}</p>
+<small class="muted">S&amp;P 500 (SPY) sentiment {market["score"]:.1f} · {fmt_price(market)}
+({fmt_change(market)}) · {len(stocks)} planets · {len(galaxies)} galaxies · updated {esc(updated)}</small>
+<div class="legend">
+<span><i class="dot" style="background:#5b9dff"></i>Fear 0–44</span>
+<span><i class="dot" style="background:#c0c6d4"></i>Neutral 45–55</span>
+<span><i class="dot" style="background:#ff6b5e"></i>Greed 56–100</span>
+</div></div></div></section>
 """
 
-    galaxy_cards = ""
-    for g in sorted(galaxies, key=lambda x: x["score"]):
-        gzlabel, gzcolor = zone(g["score"])
-        count = sum(1 for s in stocks if s.get("galaxy") == g.get("key"))
-        galaxy_cards += f"""<div class="galaxy">
-<div class="name">{esc(galaxy_en(g.get("key")))}</div>
-<div class="gscore" style="color:{gzcolor}">{g["score"]:.1f}</div>
-<div class="meta">{gzlabel} · {count} stocks<br>Proxy {esc(g.get("proxyTicker") or "—")} ({fmt_change(g)})</div>
+    # ---- 02 contrarian candidates ----
+    def cand_row(s):
+        zlabel, zcolor = zone(s["score"])
+        q = s.get("quality") or {}
+        cluster = en_label(CLUSTER_EN, s.get("cluster"), galaxy_en(s.get("galaxy")))
+        sig = recent_signal(s, data, kinds=("revenue", "termination",
+                                            "financing", "issuance"))
+        chip = ""
+        if sig:
+            tone = "negative" if sig.get("tone") == "negative" else ""
+            icon = "!" if tone else "✦"
+            chip = (f' · <span class="signal-chip {tone}">{icon} '
+                    f'{esc(SIGNAL_EN.get(sig["kind"], sig["kind"]))} '
+                    f'{esc((sig.get("date") or "")[5:].replace("-", "."))}</span>')
+        qtxt = (f'<span class="q-pill">{esc(q.get("grade", ""))} {q["score"]:.1f}</span>'
+                if q.get("score") is not None else
+                '<span class="q-pill" style="color:var(--muted)">not evaluated</span>')
+        return (f'<a class="cand-row" href="../stocks/{s["ticker"]}/" data-ticker="{s["ticker"]}" '
+                f'data-quality="{q.get("score") if q.get("score") is not None else -1}" '
+                f'data-fear="{s["score"]}">'
+                f'{planet_html(s, data, link=False)}'
+                f'<span class="nm"><b>{s["ticker"]} · {esc(s.get("nameEn") or "")}</b>'
+                f'<small>{esc(cluster)} · sector sentiment {s.get("sectorScore")}{chip}</small></span>'
+                f'{qtxt}<span class="score-pill" style="color:{zcolor};background:{zcolor}22">'
+                f'{s["score"]:.1f} {zlabel}</span></a>')
+
+    cand_rows = "\n".join(cand_row(s) for s in cand_by_quality[:12])
+    top_card = ""
+    if top:
+        tq = top.get("quality") or {}
+        top_card = (f'<a class="opp-card" href="../stocks/{top["ticker"]}/" data-ticker="{top["ticker"]}">'
+                    f'<small>Highest-quality candidate</small>{planet_html(top, data, link=False)}'
+                    f'<div class="big">{top["ticker"]} <span style="color:#52d273">{esc(tq.get("grade", ""))}</span></div>'
+                    f'<span class="sub2">Sentiment {top["score"]:.1f} · {esc(top.get("nameEn") or "")}</span></a>')
+    candidates_html = f"""
+<section class="blk" id="candidates">
+<div class="sec-head"><span class="no">02</span><h2>Contrarian candidates</h2>
+<span class="hint">stock in fear · sector still alive</span></div>
+<div class="opp-grid">
+<a class="opp-card" href="#candList"><small>Contrarian candidates</small>
+<div class="big" style="color:#4fe3c1">{len(candidates)} planets</div>
+<span class="sub2">Quality B or better: {b_plus}</span></a>
+{top_card}</div>
+<div class="toolbar" role="group" aria-label="Candidate sorting">
+<button class="chip on" data-sort="quality" onclick="sortCand('quality',this)">By quality</button>
+<button class="chip" data-sort="fear" onclick="sortCand('fear',this)">By fear</button>
 </div>
+<div class="cand" id="candList">
+{cand_rows}</div>
+<p class="muted">Candidates pass a sentiment rule (final score below 35 with sector
+sentiment at least 45). A low quality grade can mean a value trap — always check
+fundamentals. Showing top {min(12, len(cand_by_quality))} of {len(candidates)} by quality;
+every candidate also wears a gold ring in its galaxy below.</p>
+</section>
 """
+
+    # ---- 03 galaxy exploration: the universe itself ----
+    nav = "".join(
+        f'<a class="chip" href="#gal-{esc(g["key"])}">{esc(galaxy_en(g["key"]))} '
+        f'{g["score"]:.1f}</a>' for g in galaxies)
+    galaxy_secs = ""
+    for g in galaxies:
+        gzlabel, gzcolor = zone(g["score"])
+        members = [s for s in stocks if s.get("galaxy") == g["key"]]
+        clusters = []
+        for s in members:
+            if s.get("cluster") not in clusters:
+                clusters.append(s.get("cluster"))
+        cluster_html = ""
+        for cl in clusters:
+            planets = sorted((s for s in members if s.get("cluster") == cl),
+                             key=lambda s: -(s.get("marketCap") or 0))
+            cluster_html += (f'<div class="cluster"><h4>{esc(en_label(CLUSTER_EN, cl, galaxy_en(g["key"])))}'
+                             f' · {len(planets)} planets</h4><div class="planets">'
+                             + "".join(planet_html(s, data) for s in planets)
+                             + "</div></div>")
+        galaxy_secs += f"""
+<div class="galaxy-sec" id="gal-{esc(g["key"])}" style="--nebula:{gzcolor}26">
+<div class="galaxy-head"><h3>{esc(galaxy_en(g["key"]))} Galaxy</h3>
+<span class="desc">{len(members)} planets · proxy {esc(g.get("proxyTicker") or "—")} ({fmt_change(g)})</span>
+<span class="gscore" style="color:{gzcolor}">{g["score"]:.1f} {gzlabel}</span></div>
+{cluster_html}</div>
+"""
+
+    explore_html = f"""
+<section class="blk" id="explore">
+<div class="sec-head"><span class="no">03</span><h2>Explore the galaxies</h2>
+<span class="hint">tap a planet for its preview</span></div>
+<div class="galaxy-nav">{nav}</div>
+<p class="howto">How to read a planet — <b>size</b> = market cap · <b>color</b> = fear &amp; greed
+(blue fear, silver neutral, red greed) · <b>brightness</b> = trading volume ·
+<b style="color:var(--gold)">gold ring</b> = contrarian candidate ·
+<b style="color:#52d273">✦ green satellite</b> = revenue contract in the last 90 days ·
+<b style="color:var(--greed)">! red satellite</b> = contract terminated (SEC filings).
+The letter under each planet is its company-quality grade.</p>
+{galaxy_secs}</section>
+"""
+
+    # ---- search + preview sheet data (baked in) ----
+    search_data = [
+        {"t": s["ticker"], "en": s.get("nameEn") or "", "ko": s.get("name") or "",
+         "score": round(s["score"], 1), "zone": zone(s["score"])[0],
+         "q": (s.get("quality") or {}).get("grade") or ""}
+        for s in sorted(stocks, key=lambda x: x["ticker"])
+    ]
+
+    def sheet_entry(s):
+        q = s.get("quality") or {}
+        sig = recent_signal(s, data, kinds=("revenue", "termination",
+                                            "financing", "issuance"))
+        return {
+            "t": s["ticker"], "en": s.get("nameEn") or "", "ko": s.get("name") or "",
+            "galaxy": galaxy_en(s.get("galaxy")),
+            "cluster": en_label(CLUSTER_EN, s.get("cluster"), galaxy_en(s.get("galaxy"))),
+            "score": round(s["score"], 1), "zone": zone(s["score"])[0],
+            "color": zone(s["score"])[1],
+            "quality": (round(q["score"], 1) if q.get("score") is not None else None),
+            "grade": q.get("grade") or "",
+            "price": fmt_price(s), "sector": s.get("sectorScore"),
+            "candidate": bool(s.get("candidate")),
+            "asOf": date_only(s.get("asOf")),
+            "signal": (f"{SIGNAL_EN.get(sig['kind'], sig['kind'])} · {sig.get('date')}"
+                       if sig else ""),
+            "share": stock_share_text(s),
+        }
+    sheet_data = {s["ticker"]: sheet_entry(s) for s in stocks}
 
     def rank_list(rows, right):
         items = ""
@@ -563,18 +989,44 @@ def en_page(stocks, data):
         quality = f'<span class="rq">Quality {q:.1f}</span>' if q is not None else ""
         return f'{quality}<span class="rs" style="color:{zcolor}">{s["score"]:.1f} · {zlabel}</span>'
 
-    def quality_right(s):
-        zlabel, zcolor = zone(s["score"])
-        return (f'<span class="rq" style="color:{zcolor}">Sentiment {s["score"]:.1f} · {zlabel}</span>'
-                f'<span class="rs" style="color:#e8c476">Quality {s["quality"]["score"]:.1f}</span>')
+    def extreme_col(kind, title, desc, color):
+        if kind == "fear":
+            rows = sorted((s for s in stocks if s["score"] < 25),
+                          key=lambda x: x["score"])
+        else:
+            rows = sorted((s for s in stocks if s["score"] >= 75),
+                          key=lambda x: -x["score"])
+        body = rank_list(rows[:5], fear_right) if rows else \
+            '<p class="muted">No stocks in this zone right now.</p>'
+        button = (f'<button class="share-btn" '
+                  f'onclick="copyShareText(EXTREME_SHARE.{kind},this)">'
+                  f'Copy Threads share card</button>') if rows else ""
+        return (f'<div class="extreme-col"><h3 style="color:{color}">'
+                f'{title} · {len(rows)} stocks</h3>'
+                f'<p class="sub3">{desc}</p>{body}{button}</div>')
 
-    fearful = sorted(stocks, key=lambda x: x["score"])[:10]
-    best_quality = sorted(evaluated, key=lambda x: -x["quality"]["score"])[:10]
+    extreme_html = f"""
+<section class="blk" id="extreme">
+<div class="sec-head"><span class="no">04</span><h2>Extreme-zone share cards</h2>
+<span class="hint">below 25 extreme fear · 75+ extreme greed</span></div>
+<p class="muted">Extreme zones are a sentiment display, not a buy or sell signal. The copied
+card includes the as-of date and stock page links.</p>
+<div class="extreme-grid">
+{extreme_col("fear", "🔵 Extreme Fear", "Score below 25 · most feared planets first", "#5b9dff")}
+{extreme_col("greed", "🔴 Extreme Greed", "Score 75 or above · most overheated planets first", "#ff6b5e")}
+</div></section>
+"""
+    extreme_share = {"fear": extreme_share_text("fear", stocks, updated),
+                     "greed": extreme_share_text("greed", stocks, updated)}
 
-    title = "STOCK UNIVERSE — Stock Fear and Greed Index by Ticker"
-    desc = (f"Explore {len(stocks)} US stocks as planets colored by fear and greed sentiment, "
-            f"across {len(galaxies)} industry galaxies. Daily sentiment scores plus a separate "
-            "fundamental quality score, built for contrarian long-term investors.")
+    missing_note = (f" — not evaluated: {esc(chr(44).join(not_evaluated))} "
+                    "(SEC financials missing or too old; no score is invented)"
+                    if not_evaluated else "")
+    title = "STOCK UNIVERSE — Explore Stock Fear and Greed as a Universe"
+    desc = (f"When others are afraid, we look at the stars. Explore {len(stocks)} US stocks "
+            f"as planets across {len(galaxies)} industry galaxies — size is market cap, "
+            "color is fear and greed sentiment, gold rings mark contrarian candidates. "
+            "Daily sentiment plus a separate fundamental quality score.")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -585,48 +1037,128 @@ def en_page(stocks, data):
 <link rel="canonical" href="{BASE_URL}/en/">
 <link rel="alternate" hreflang="en" href="{BASE_URL}/en/">
 <link rel="alternate" hreflang="ko" href="{BASE_URL}/">
+<meta name="theme-color" content="#05070f">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{BASE_URL}/en/">
-<style>{CSS}</style>
+<style>{CSS}{EN_CSS}</style>
 </head>
 <body>
-<div class="wrap">
-<header class="site"><a class="brand" href="./">STOCK <i>UNIVERSE</i></a><nav><a href="../stocks/">All stocks</a><a href="../" hreflang="ko">Korean</a></nav></header>
-<h1>Stock Fear and Greed Index, Mapped as a Universe</h1>
-<p class="sub">{len(stocks)} US stocks · {len(galaxies)} galaxies · updated {esc(updated)}</p>
-<p class="muted">Every stock is a planet: blue = fear, red = greed. Sentiment and company quality, scored separately.</p>
+<div class="wrap wide">
+<header class="hero">
+<img class="masters" id="mastersImg" alt="Constellation portrait of Benjamin Graham, Warren Buffett, Charlie Munger and Howard Marks">
+<div class="shade"></div>
+<div class="top"><div class="brand">STOCK UNIVERSE</div>
+<h1>Contrarian Long-Term Investing</h1>
+<div class="slogan">When others are afraid, we look at the stars</div></div>
+<div class="masters-row" aria-label="Principles of the four masters">
+<div><b>Benjamin Graham</b><span>Margin of safety</span></div>
+<div><b>Warren Buffett</b><span>Moat &amp; compounding</span></div>
+<div><b>Charlie Munger</b><span>Contrarian psychology</span></div>
+<div><b>Howard Marks</b><span>Cycles &amp; second-level thinking</span></div>
+</div></header>
+<div class="cta">
+<a class="gold" href="#candidates">See {len(candidates)} contrarian candidates</a>
+<a class="ghost" href="#explore">Explore the galaxies</a></div>
+<div class="steps"><span><b>1</b> Market temperature</span><span>→</span>
+<span><b>2</b> Contrarian candidates</span><span>→</span>
+<span><b>3</b> Tap a planet</span>
+<span style="margin-left:auto"><a href="../stocks/">All stocks</a> · <a href="../" hreflang="ko">한국어</a></span></div>
+<p class="muted" style="margin:12px 2px 0">{len(stocks)} US stocks as planets · {len(galaxies)} galaxies ·
+updated {esc(updated)} · Discover · Analyze · Verify · Track</p>
+<div class="searchbox" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="q" type="search" inputmode="search" autocomplete="off"
+placeholder="Search ticker or company — e.g. NVDA, Nvidia" aria-label="Search by ticker or company name"></div>
+<ul class="rank search-results" id="searchResults"></ul>
+<p class="noresult" id="noresult">No matching stock. Check the ticker or company name.</p>
 {market_html}
-<h2>Galaxies by sentiment</h2>
-<div class="galaxies">
-{galaxy_cards}</div>
-
-<h2>Deepest in the fear zone</h2>
-{rank_list(fearful, fear_right)}
-
-<h2>Highest company quality</h2>
-{rank_list(best_quality, quality_right)}
-
-<details class="fold"><summary>How the score works</summary>
+{candidates_html}
+{explore_html}
+{extreme_html}
+<details class="fold"><summary>How the score works — and what is missing</summary>
 <p class="muted">Six components — momentum vs. 125-day average, RSI, 52-week position, relative
 strength vs. SPY, volatility, volume sentiment — blended with sector ETF sentiment:
 <strong>final = stock × 0.8 + sector × 0.2</strong>.
 Zones: &lt;25 Extreme Fear, 25–44 Fear, 45–55 Neutral, 56–74 Greed, 75+ Extreme Greed.
-Quality is scored separately from SEC filings; {len(evaluated)} of {len(stocks)} stocks evaluated.</p>
+Contrarian candidate = final score below 35 with sector sentiment at least 45.
+Quality is scored separately from SEC filings (profitability, cash flow, growth, balance
+sheet, competitive edge, shareholder value, valuation); {len(evaluated)} of {len(stocks)}
+stocks evaluated{missing_note}.
+Business-signal satellites come from SEC filings only, so press-release-only contracts may be missed.
+Embeddable daily badges live on each stock page.</p>
 </details>
 <p><a href="../stocks/">Browse all {len(stocks)} stocks</a> ·
-<a href="../" hreflang="ko">Interactive map (Korean)</a></p>
-
+<a href="../" hreflang="ko">Korean universe</a></p>
 <footer>
 <p>Updated {esc(data.get("generatedAt", ""))} (UTC) · Prices: public market data · Fundamentals: SEC EDGAR</p>
 <p>For information only — not investment advice.</p>
 </footer>
 </div>
+<div class="sheet-back" id="sheetBack" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Planet preview">
+<div class="grab"></div><div id="sheetBody"></div></div>
+<script src="../assets/masters.js"></script>
+<script>
+document.getElementById("mastersImg").src = window.MASTERS_IMG || "";
+var SEARCH_DATA={js_json(search_data)};
+var EXTREME_SHARE={js_json(extreme_share)};
+var SHEET_DATA={js_json(sheet_data)};
+{COPY_JS}
+function escHtml(x){{return String(x).replace(/[&<>"']/g,function(c){{
+return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c];}});}}
+function openSheet(t){{var s=SHEET_DATA[t];if(!s)return;window.currentTicker=t;
+var q=s.quality===null?'<div class="huge" style="color:var(--muted)">—</div><div>Not evaluated<br><small class="muted">SEC financials missing or too old</small></div>'
+:'<div class="huge" style="color:#52d273">'+s.quality.toFixed(1)+'</div><div>Grade '+escHtml(s.grade)+'</div>';
+document.getElementById('sheetBody').innerHTML=
+'<div class="sheet-head"><div><h3>'+escHtml(s.t)+' · '+escHtml(s.en)+'</h3>'+
+'<div class="meta">'+escHtml(s.galaxy)+' Galaxy · '+escHtml(s.cluster)+
+(s.candidate?' · <b style="color:var(--gold)">✦ Contrarian candidate</b>':'')+
+'<br>Score and price as of '+escHtml(s.asOf)+'</div></div>'+
+'<button class="close" onclick="closeSheet()" aria-label="Close">✕</button></div>'+
+'<div class="duo"><div class="box"><h4>Fear &amp; Greed</h4>'+
+'<div class="huge" style="color:'+s.color+'">'+s.score.toFixed(1)+'</div><div style="color:'+s.color+';font-weight:800">'+escHtml(s.zone)+'</div>'+
+'<small class="muted">Sector sentiment '+s.sector+' · Price '+escHtml(s.price)+'</small></div>'+
+'<div class="box"><h4>Company quality</h4>'+q+'</div></div>'+
+(s.signal?'<p class="muted">Business signal (SEC filing): '+escHtml(s.signal)+'</p>':'')+
+'<div class="actions"><a class="go" href="../stocks/'+s.t+'/">Open planet page</a>'+
+'<button class="ghost2" onclick="copyShareText(SHEET_DATA[window.currentTicker].share,this)">Copy share card</button></div>'+
+'<p class="muted" style="margin-top:10px">Sentiment indicator only — not investment advice. '+
+'Embed badge: <a href="../stocks/'+s.t+'/">stock page</a></p>';
+document.getElementById('sheetBack').className='sheet-back open';
+document.getElementById('sheet').className='sheet open';}}
+function closeSheet(){{document.getElementById('sheetBack').className='sheet-back';
+document.getElementById('sheet').className='sheet';}}
+document.addEventListener('keydown',function(e){{if(e.key==='Escape')closeSheet();}});
+document.querySelectorAll('[data-ticker]').forEach(function(el){{
+el.addEventListener('click',function(e){{e.preventDefault();openSheet(el.getAttribute('data-ticker'));}});}});
+function sortCand(mode,btn){{document.querySelectorAll('[data-sort]').forEach(function(b){{
+b.className='chip'+(b===btn?' on':'');}});
+var list=document.getElementById('candList');
+var rows=Array.prototype.slice.call(list.children);
+rows.sort(function(a,b){{return mode==='quality'
+?parseFloat(b.getAttribute('data-quality'))-parseFloat(a.getAttribute('data-quality'))
+:parseFloat(a.getAttribute('data-fear'))-parseFloat(b.getAttribute('data-fear'));}});
+rows.forEach(function(r){{list.appendChild(r);}});}}
+(function(){{var q=document.getElementById('q'),box=document.getElementById('searchResults'),
+none=document.getElementById('noresult');
+q.addEventListener('input',function(){{var v=q.value.trim().toLowerCase();
+if(!v){{box.className='rank search-results';box.innerHTML='';none.style.display='none';return;}}
+var hits=SEARCH_DATA.map(function(s){{var t=s.t.toLowerCase(),en=s.en.toLowerCase(),ko=s.ko;
+var rank=t===v?0:t.indexOf(v)===0?1:en.indexOf(v)===0?2:
+(t.indexOf(v)>-1||en.indexOf(v)>-1||ko.indexOf(v)>-1)?3:-1;
+return {{s:s,rank:rank}};}}).filter(function(h){{return h.rank>-1;}})
+.sort(function(a,b){{return a.rank-b.rank||a.s.t.localeCompare(b.s.t);}}).slice(0,8);
+box.innerHTML=hits.map(function(h){{var s=h.s;
+return '<li><a href="../stocks/'+s.t+'/"><span class="rt">'+escHtml(s.t)+
+' <span class="muted">'+escHtml(s.en)+'</span></span>'+
+(s.q?'<span class="rq">Quality '+escHtml(s.q)+'</span>':'')+
+'<span class="rs">'+s.score.toFixed(1)+' · '+escHtml(s.zone)+'</span></a></li>';}}).join('');
+box.className='rank search-results'+(hits.length?' open':'');
+none.style.display=hits.length?'none':'block';}});}})();
+</script>
 </body>
 </html>
 """
-
 
 def main():
     with open(os.path.join(ROOT, "data.json"), encoding="utf-8") as f:

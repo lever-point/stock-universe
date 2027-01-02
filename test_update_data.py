@@ -833,5 +833,124 @@ class TestEmbedBadge(unittest.TestCase):
         self.assertIn("&lt;a href=", page)
 
 
+class TestEnglishHomeProposals(unittest.TestCase):
+    """영어판 제안 3개: 영어명 검색·극단 공유 카드·종목 공유 버튼."""
+
+    def _stocks(self):
+        base = TestSeoPagesEnglishNames()._stock()
+        fear = dict(base, ticker="FEAR", nameEn="Fearful Co.", score=12.3,
+                    quality={"score": 81.2, "grade": "A"})
+        greed = dict(base, ticker="GREED", nameEn="Greedy Co.", score=88.8,
+                     quality=None)
+        return [base, fear, greed]
+
+    def _en(self):
+        return bp.en_page(self._stocks(),
+                          {"generatedAt": "2026-12-29T00:00:00.000Z",
+                           "market": {"score": 50.0, "asOf": "2026-12-28"},
+                           "galaxies": []})
+
+    def test_en_home_english_name_search(self):
+        page = self._en()
+        self.assertIn('id="q"', page)
+        self.assertIn("Nvidia", page)
+        self.assertIn("NVIDIA Corp.", page)  # SEARCH_DATA baked in
+        self.assertIn("SEARCH_DATA", page)
+        self.assertIn("No matching stock", page)
+
+    def test_en_home_extreme_share_cards(self):
+        page = self._en()
+        self.assertIn("Extreme-zone share cards", page)
+        self.assertIn("Extreme Fear", page)
+        self.assertIn("Extreme Greed", page)
+        self.assertIn("Copy Threads share card", page)
+        self.assertIn("EXTREME_SHARE", page)
+        # share text: thresholds, links, slogan, disclaimer, quality honesty
+        self.assertIn("stocks/FEAR/", page)
+        self.assertIn("stocks/GREED/", page)
+        self.assertIn("When others are afraid, we look at the stars", page)
+        self.assertIn("not investment advice", page)
+        self.assertIn("Quality not evaluated", page)
+        self.assertIn("not a buy or sell signal", page)
+
+    def test_en_no_paywall_or_public_candidate_history(self):
+        page = self._en()
+        self.assertNotIn("candidateHistory", page)
+        for word in ("paywall", "subscribe to unlock", "premium plan"):
+            self.assertNotIn(word, page.lower())
+
+    def test_stock_page_share_button_english(self):
+        page = bp.stock_page(self._stocks()[0],
+                             {"generatedAt": "2026-12-29T00:00:00.000Z",
+                              "market": {"score": 50.0}}, [], 329)
+        self.assertIn("Copy share card (for Threads)", page)
+        self.assertIn("STOCK_SHARE", page)
+        self.assertIn("When others are afraid", page)
+        self.assertNotIn("candidateHistory", page)
+
+
+class TestEnglishUniverseInterface(unittest.TestCase):
+    """영어판 우주 인터페이스: 행성·은하·후보·신호·SEO 정적 HTML."""
+
+    def _data(self):
+        base = TestSeoPagesEnglishNames()._stock()
+        cand = dict(base, ticker="CAND", nameEn="Candidate Co.", score=20.0,
+                    candidate=True, volumeRatio=2.0,
+                    quality={"score": 81.2, "grade": "A"},
+                    businessSignals=[{"date": "2026-12-20", "kind": "revenue",
+                                      "tone": "positive"}])
+        term = dict(base, ticker="TERM", nameEn="Terminated Co.", score=80.0,
+                    candidate=False, volumeRatio=0.2, quality=None,
+                    businessSignals=[{"date": "2026-12-10", "kind": "termination",
+                                      "tone": "negative"}])
+        old = dict(base, ticker="OLD", nameEn="Old Signal Co.", score=50.0,
+                   candidate=False,
+                   businessSignals=[{"date": "2026-01-01", "kind": "revenue",
+                                     "tone": "positive"}])
+        data = {"generatedAt": "2026-12-29T00:00:00.000Z",
+                "market": {"score": 56.0, "price": 700.0, "changePercent": 0.1,
+                           "asOf": "2026-12-28"},
+                "galaxies": [{"key": "semiconductor", "score": 36.9,
+                              "proxyTicker": "SMH", "changePercent": 0.7}]}
+        return [base, cand, term, old], data
+
+    def test_planet_rules(self):
+        stocks, data = self._data()
+        page = bp.en_page(stocks, data)
+        # flow + brand
+        for text in ("When others are afraid, we look at the stars",
+                     "Market temperature", "Contrarian candidates",
+                     "Explore the galaxies", "Semiconductors Galaxy",
+                     "How to read a planet", "gold ring"):
+            self.assertIn(text, page)
+        # candidate gold ring, overheated ring, satellites recent-only
+        self.assertIn('class="planet candidate" href="../stocks/CAND/"', page)
+        self.assertIn('class="planet overheat" href="../stocks/TERM/"', page)
+        self.assertIn('class="satellite positive"', page)
+        self.assertIn('class="satellite negative"', page)
+        self.assertEqual(page.count('class="satellite positive"'), 3)  # CAND x3, OLD excluded
+        self.assertEqual(page.count('class="satellite negative"'), 1)
+        # size from market cap, brightness from volume
+        self.assertGreater(bp.planet_size(3_000_000_000_000), bp.planet_size(1_000_000_000))
+        self.assertGreater(bp.planet_brightness(2.0), bp.planet_brightness(0.2))
+        self.assertIn("--sz:", page)
+        self.assertIn("--bright:", page)
+
+    def test_static_seo_and_sheet(self):
+        stocks, data = self._data()
+        page = bp.en_page(stocks, data)
+        # every planet is a real link with score/date text for crawlers
+        for t in ("NVDA", "CAND", "TERM", "OLD"):
+            self.assertIn(f'href="../stocks/{t}/"', page)
+        self.assertIn("as of 2026-12-28", page)
+        self.assertIn("Quality not evaluated", page)
+        self.assertIn("SHEET_DATA", page)
+        self.assertIn("Open planet page", page)
+        self.assertIn("Copy share card", page)
+        self.assertIn("SHEET_DATA[window.currentTicker].share", page)
+        self.assertIn("Extreme-zone share cards", page)
+        self.assertNotIn("candidateHistory", page)
+
+
 if __name__ == "__main__":
     unittest.main()
